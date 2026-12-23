@@ -77,17 +77,3 @@ jobs:
       artifact_version_suffix: ${{ inputs.artifact_version_suffix }}
       extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
 
-  ci-macos:
-    name: Create installer (MacOS)
-    if: ${{ inputs.macos_builds != '' && inputs.macos_builds != '[]' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        run: ${{fromJSON(inputs.macos_builds)}}
-    uses: ./.github/workflows/make-installer-macos.yml
-    with:
-      runner: ${{ matrix.run.runner }}
-      displayed_name: ${{ matrix.run.displayed_name }}
-      head_sha: ${{ inputs.head_sha }}
-      artifact_version_suffix: ${{ inputs.artifact_version_suffix }}
-      extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
