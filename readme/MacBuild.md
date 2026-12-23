@@ -1,8 +1,8 @@
 # MacOS Build (.app)
 
-This file describes how to build and run Xournal++ and package Xournal++ into a `.app` bundle.
+This file describes how to build and run LumeNote and package LumeNote into a `.app` bundle.
 
-If you are only interested in building and running Xournal++ for local development, see
+If you are only interested in building and running LumeNote for local development, see
 the below sections on the dependency setup for Homebrew.
 
 For packaging into a `.app` bundle, see the section on gtk-osx.
@@ -17,7 +17,7 @@ tools.
 
 Run `xcode-select --install` in a terminal to install developer tools.
 
-## Xournal++ Mac Homebrew Build
+## LumeNote Mac Homebrew Build
 
 **Builds with Homebrew are for local development only. You won't be able to create an .app-bundle and distribute it.**
 
@@ -33,10 +33,10 @@ https://brew.sh/
 brew install cmake ninja pkg-config gtk+3 poppler librsvg adwaita-icon-theme libzip portaudio libsndfile gdk-pixbuf qpdf lua gtksourceview4
 ````
 
-### Build Xournal++:
+### Build LumeNote:
 ````sh
-git clone http://github.com/xournalpp/xournalpp.git
-cd xournalpp
+git clone https://github.com/plumbyte-dev/LumeNote.git
+cd lumenote
 mkdir build
 cd build
 cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=inst
@@ -44,15 +44,15 @@ ninja install
 ````
 
 
-### Run Xournal++:
+### Run LumeNote:
 
 From the build folder run:
 ```sh
-inst/bin/xournalpp
+inst/bin/lumenote
 ```
 or using the wrapper (in the development version):
 ```sh
-inst/bin/xournalpp-wrapper
+inst/bin/lumenote-wrapper
 ```
 
 ### Using plugins with LuaGObject:
@@ -69,7 +69,7 @@ export DYLD_LIBRARY_PATH="$(brew --prefix)/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRAR
 To make it permanent add that line to ~/.zshenv
 
 
-## Bundling Xournal++ into a `.app` with gtk-osx
+## Bundling LumeNote into a `.app` with gtk-osx
 
 This uses the official [gtk-osx][gtk-osx] project, which builds GTK using the
 jhbuild tool and a curated set of dependencies that allows GTK to work on macOS.
@@ -143,8 +143,8 @@ export PATH="$HOME"/.new_local/bin:"$PATH"
 Make sure you are in the home directory for this step.
 
 jhbuild uses "modulesets" to define what dependencies to use for its builds.
-The Xournal++ macOS build defines its own moduleset (in
-`mac-setup/xournalpp.modules`) that can be used to build Xournal++ dependencies
+The LumeNote macOS build defines its own moduleset (in
+`mac-setup/lumenote.modules`) that can be used to build LumeNote dependencies
 that are not already included in the `gtk-osx` project.
 
 First, clone the gtk-osx repository:
@@ -213,13 +213,13 @@ jhbuild bootstrap-gtk-osx
 jhbuild build meta-gtk-osx-gtk3 gtksourceview3
 ```
 
-### Step 4: Clone the Xournal++ code
+### Step 4: Clone the LumeNote code
 
-If you haven't already, you'll need to clone the Xournal++ code in order to
+If you haven't already, you'll need to clone the LumeNote code in order to
 compile it and its dependencies from source:
 
 ```sh
-git clone http://github.com/xournalpp/xournalpp.git
+git clone https://github.com/plumbyte-dev/LumeNote.git
 ```
 
 ### Step 5: Build required dependencies not in gtk-osx
@@ -229,13 +229,13 @@ We provide a jhbuild moduleset that defines how these dependencies will be
 downloaded and built.
 
 To build them, run the following command in the `mac-setup` folder of the
-`xournalpp` repository you just cloned:
+`lumenote` repository you just cloned:
 
 ```sh
-jhbuild -m xournalpp.modules build meta-xournalpp-deps
+jhbuild -m lumenote.modules build meta-lumenote-deps
 ```
 
-### Last step: build Xournal++ and package it as .app
+### Last step: build LumeNote and package it as .app
 
 From the `mac-setup` directory, this can be done completely automatically using:
 ```sh
@@ -258,7 +258,7 @@ cd mac-setup
 jhbuild run bash ./build-app.sh "$HOME"/gtk
 ```
 
-Once the `Xournal++.app` bundle is created, you can install it in your
+Once the `LumeNote.app` bundle is created, you can install it in your
 Applications directory and run it.
 
 If the application is installed in a different folder than $HOME/gtk/inst, 

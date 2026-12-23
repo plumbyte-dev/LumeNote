@@ -11,11 +11,11 @@
 #include "control/settings/Settings.h"           // for Settings
 #include "gui/Layout.h"                          // for Layout
 #include "gui/PageView.h"                        // for XojPageView
-#include "gui/XournalView.h"                     // for XournalView
-#include "gui/XournalppCursor.h"                 // for XournalppCursor
+#include "gui/LumeNoteView.h"                     // for LumeNoteView
+#include "gui/LumeNoteCursor.h"                 // for LumeNoteCursor
 #include "gui/inputdevices/InputEvents.h"        // for InputEvent
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
-#include "gui/widgets/XournalWidget.h"           // for GtkXournal
+#include "gui/widgets/LumeNoteWidget.h"           // for GtkLumeNote
 #include "model/Point.h"                         // for Point, Point::NO_PRE...
 #include "util/Assert.h"                         // for xoj_assert
 #include "util/safe_casts.h"                     // for round_cast
@@ -60,12 +60,12 @@ auto AbstractInputHandler::getPageAtCurrentPosition(InputEvent const& event) con
         return nullptr;
     }
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkLumeNote* lumenote = this->inputContext->getLumeNote();
 
     int x = round_cast<int>(event.relative.x);
     int y = round_cast<int>(event.relative.y);
 
-    return xournal->layout->getPageViewAt(x, y);
+    return lumenote->layout->getPageViewAt(x, y);
 }
 
 /**

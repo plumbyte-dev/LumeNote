@@ -5,7 +5,7 @@
 #include <gtk/gtk.h>      //
 
 #include "control/Control.h"                // for Control
-#include "control/jobs/XournalScheduler.h"  // for XournalScheduler
+#include "control/jobs/LumeNoteScheduler.h"  // for LumeNoteScheduler
 #include "control/settings/Settings.h"      // for Settings
 #include "gui/Shadow.h"                     // for Shadow
 #include "model/XojPage.h"                  // for XojPage

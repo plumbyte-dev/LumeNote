@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The main Control
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -28,7 +28,7 @@ public:
     virtual void clipboardPasteEnabled(bool enabled) = 0;
     virtual void clipboardPasteText(std::string text) = 0;
     virtual void clipboardPasteImage(GdkPixbuf* img) = 0;
-    virtual void clipboardPasteXournal(ObjectInputStream& in) = 0;
+    virtual void clipboardPasteLumeNote(ObjectInputStream& in) = 0;
     virtual void deleteSelection() = 0;
 
     virtual ~ClipboardListener();
@@ -70,7 +70,7 @@ private:
     EditSelection* selection = nullptr;
 
     bool containsText = false;
-    bool containsXournal = false;
+    bool containsLumeNote = false;
     bool containsImage = false;
     bool pastePending = false;
 };

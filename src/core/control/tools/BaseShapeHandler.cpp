@@ -10,7 +10,7 @@
 #include "control/settings/Settings.h"             // for Settings
 #include "control/tools/InputHandler.h"            // for InputHandler
 #include "control/tools/SnapToGridInputHandler.h"  // for SnapToGridInputHandler
-#include "gui/XournalppCursor.h"                   // for XournalppCursor
+#include "gui/LumeNoteCursor.h"                   // for LumeNoteCursor
 #include "gui/inputdevices/PositionInputData.h"    // for PositionInputData
 #include "model/Document.h"                        // for Document
 #include "model/Layer.h"                           // for Layer

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the LumeNote UnitTests
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -22,7 +22,7 @@ TEST(SettingsTest, testLoadDoesNotThrowForNonExistingFilePath) {
 TEST(SettingsTest, testReadWrite) {
     auto saveReloadTest = [&](const fs::path& dir) {
         std::cout << "Test saving in " << dir << std::endl;
-        const fs::path outPath = dir / "xournalpp-test-units_Settings_testReadWrite.xml";
+        const fs::path outPath = dir / "lumenote-test-units_Settings_testReadWrite.xml";
         if (fs::exists(outPath)) {
             std::cout << "Removing file (already exist): " << dir << std::endl;
             fs::remove(outPath);

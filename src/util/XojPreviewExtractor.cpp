@@ -10,7 +10,7 @@
 #include <zlib.h>     // for gzclose, gzread, gzFile
 
 #include "util/GzUtil.h"      // for GzUtil
-#include "util/PathUtil.h"    // for hasXournalFileExt
+#include "util/PathUtil.h"    // for hasLumeNoteFileExt
 #include "util/StringUtils.h"  // for char_cast
 #include "util/safe_casts.h"  // for as_signed
 
@@ -107,7 +107,7 @@ auto XojPreviewExtractor::readPreview(char* buffer, int len) -> PreviewExtractRe
  */
 auto XojPreviewExtractor::readFile(const fs::path& file) -> PreviewExtractResult {
     // check file extensions
-    if (!Util::hasXournalFileExt(file)) {
+    if (!Util::hasLumeNoteFileExt(file)) {
         return PREVIEW_RESULT_BAD_FILE_EXTENSION;
     }
     // read the new file format

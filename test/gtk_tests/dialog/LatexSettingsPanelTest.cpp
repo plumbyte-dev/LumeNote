@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the LumeNote UnitTests
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -45,7 +45,7 @@ class MissingLatexStyleTest: public GtkTest {
 protected:
     void runTest(GtkApplication* app) override {
         GtkSourceStyleSchemeManager* manager = gtk_source_style_scheme_manager_get_default();
-        const auto emptyDir = fs::temp_directory_path() / "xournalpp-empty-gtksourceview-styles";
+        const auto emptyDir = fs::temp_directory_path() / "lumenote-empty-gtksourceview-styles";
         fs::create_directories(emptyDir);
         std::string emptyDirString = emptyDir.string();
         std::array<gchar*, 2> searchPath{emptyDirString.data(), nullptr};

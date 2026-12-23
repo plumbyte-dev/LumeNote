@@ -31,70 +31,70 @@ endif (DEV_ENABLE_GCOV)
 add_subdirectory(util)
 
 ##############################
-# xournalpp-core
+# lumenote-core
 ##############################
 
 add_subdirectory(core)
 
 ##############################
-# xournalpp-wrapper: catches crashes
+# lumenote-wrapper: catches crashes
 ##############################
 
 # The crash dialog's ui file is stored as gresource to make sure the wrapper is standalone
 find_program(GLIB_COMPILE_RESOURCES NAMES glib-compile-resources REQUIRED)
 
-set(XOURNAL_WRAPPER_GRESOURCE_C   xournalpp-wrapper.gresource.c)
-set(XOURNAL_WRAPPER_GRESOURCE_XML exe/xournalpp-wrapper.gresource.xml)
+set(LUMENOTE_WRAPPER_GRESOURCE_C   lumenote-wrapper.gresource.c)
+set(LUMENOTE_WRAPPER_GRESOURCE_XML exe/lumenote-wrapper.gresource.xml)
 
 add_custom_command(
-    OUTPUT ${XOURNAL_WRAPPER_GRESOURCE_C}
+    OUTPUT ${LUMENOTE_WRAPPER_GRESOURCE_C}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMAND ${GLIB_COMPILE_RESOURCES}
     ARGS
         --generate-source
         --sourcedir=${CMAKE_SOURCE_DIR}
-        --target=${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
-        ${XOURNAL_WRAPPER_GRESOURCE_XML}
+        --target=${CMAKE_CURRENT_BINARY_DIR}/${LUMENOTE_WRAPPER_GRESOURCE_C}
+        ${LUMENOTE_WRAPPER_GRESOURCE_XML}
     VERBATIM
-    MAIN_DEPENDENCY ${XOURNAL_WRAPPER_GRESOURCE_XML}
+    MAIN_DEPENDENCY ${LUMENOTE_WRAPPER_GRESOURCE_XML}
     DEPENDS
         ${CMAKE_SOURCE_DIR}/ui/crashDialog.glade
 )
 
 add_custom_target(
-    xournalpp-wrapper-resource
-    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
+    lumenote-wrapper-resource
+    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${LUMENOTE_WRAPPER_GRESOURCE_C}
 )
 
-add_executable(xournalpp-wrapper exe/Xournalpp-wrapper.cpp ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C})
+add_executable(lumenote-wrapper exe/LumeNote-wrapper.cpp ${CMAKE_CURRENT_BINARY_DIR}/${LUMENOTE_WRAPPER_GRESOURCE_C})
 set_source_files_properties(
-    ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
+    ${CMAKE_CURRENT_BINARY_DIR}/${LUMENOTE_WRAPPER_GRESOURCE_C}
     PROPERTIES GENERATED TRUE
 )
 
-add_dependencies(xournalpp-wrapper xournalpp-wrapper-resource)
-target_link_libraries(xournalpp-wrapper
+add_dependencies(lumenote-wrapper lumenote-wrapper-resource)
+target_link_libraries(lumenote-wrapper
         PUBLIC xoj::defaults xoj::util xoj::external_modules)
-set_target_properties(xournalpp-wrapper PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+set_target_properties(lumenote-wrapper PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
         MACOSX_BUNDLE $<IF:$<PLATFORM_ID:Darwin>,TRUE,${CMAKE_MACOSX_BUNDLE}>
         WIN32_EXECUTABLE $<IF:$<PLATFORM_ID:Windows>,TRUE,${CMAKE_WIN32_EXECUTABLE}>
         )
-target_include_directories(xournalpp-wrapper PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(lumenote-wrapper PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 
 ##############################
-# xournalpp main program
+# lumenote main program
 ##############################
 
-add_executable(xournalpp exe/Xournalpp.cpp)
-target_link_libraries(xournalpp PRIVATE xoj::core xoj::util)
-set_target_properties(xournalpp PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+add_executable(lumenote exe/LumeNote.cpp)
+target_link_libraries(lumenote PRIVATE xoj::core xoj::util)
+set_target_properties(lumenote PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
         MACOSX_BUNDLE $<IF:$<PLATFORM_ID:Darwin>,TRUE,${CMAKE_MACOSX_BUNDLE}>
         WIN32_EXECUTABLE $<IF:$<PLATFORM_ID:Windows>,TRUE,${CMAKE_WIN32_EXECUTABLE}>
         )
 if (WIN32)
   # Make sure Windows executable has all symbols
-  target_link_options(xournalpp PRIVATE "-Wl,--export-all-symbols")
+  target_link_options(lumenote PRIVATE "-Wl,--export-all-symbols")
 endif()
 
 ###############################
@@ -111,9 +111,9 @@ endif()
 
 if (APPLE)
   # MacOS specific source files
-  file (GLOB xournalpp-sources-osx exe/osx/*.cpp exe/osx/*.h)
-  target_sources(xournalpp PRIVATE ${xournalpp-sources-osx})
-  target_include_directories(xournalpp PRIVATE exe)
+  file (GLOB lumenote-sources-osx exe/osx/*.cpp exe/osx/*.h)
+  target_sources(lumenote PRIVATE ${lumenote-sources-osx})
+  target_include_directories(lumenote PRIVATE exe)
 endif()
 
 if (WIN32)
@@ -121,31 +121,31 @@ if (WIN32)
   find_package(ImageMagick REQUIRED COMPONENTS magick)
   set (ICON_SIZES 16 32 48 256)
   foreach (SIZE IN LISTS ICON_SIZES)
-    set (RESIZED_ICON ${PROJECT_BINARY_DIR}/xournalpp-icon-${SIZE}.png)
+    set (RESIZED_ICON ${PROJECT_BINARY_DIR}/lumenote-icon-${SIZE}.png)
     add_custom_command (
                 OUTPUT ${RESIZED_ICON}
-                COMMAND rsvg-convert ${PROJECT_SOURCE_DIR}/ui/pixmaps/com.github.xournalpp.xournalpp.svg --width=${SIZE} --height=${SIZE} -o ${RESIZED_ICON}
+                COMMAND rsvg-convert ${PROJECT_SOURCE_DIR}/ui/pixmaps/com.github.lumenote.lumenote.svg --width=${SIZE} --height=${SIZE} -o ${RESIZED_ICON}
 	)
   set (ICON_DEPS ${ICON_DEPS} ${RESIZED_ICON})
   unset (RESIZED_ICON)
   endforeach()
   add_custom_command (
-    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/win32/xournalpp.ico
-                COMMAND magick ${ICON_DEPS} ${CMAKE_CURRENT_BINARY_DIR}/win32/xournalpp.ico
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/win32/lumenote.ico
+                COMMAND magick ${ICON_DEPS} ${CMAKE_CURRENT_BINARY_DIR}/win32/lumenote.ico
                 DEPENDS ${ICON_DEPS}
   )
   unset(ICON_SIZES)
   unset(ICON_DEPS)
-  add_custom_target(xournalpp_icon DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/win32/xournalpp.ico)
-  add_dependencies(xournalpp xournalpp_icon)
-  add_dependencies(xournalpp-wrapper xournalpp_icon)
+  add_custom_target(lumenote_icon DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/win32/lumenote.ico)
+  add_dependencies(lumenote lumenote_icon)
+  add_dependencies(lumenote-wrapper lumenote_icon)
   
   # windows specific source files
-  target_sources(xournalpp PRIVATE exe/win32/console.cpp)
-  target_sources(xournalpp-wrapper PRIVATE exe/win32/console.cpp)
+  target_sources(lumenote PRIVATE exe/win32/console.cpp)
+  target_sources(lumenote-wrapper PRIVATE exe/win32/console.cpp)
   if (MSVC)
-    target_sources(xournalpp PRIVATE exe/win32/gui_main.cpp)
-    target_sources(xournalpp-wrapper PRIVATE exe/win32/gui_main.cpp)
+    target_sources(lumenote PRIVATE exe/win32/gui_main.cpp)
+    target_sources(lumenote-wrapper PRIVATE exe/win32/gui_main.cpp)
   endif()
   
   # windows specific appinfo
@@ -156,19 +156,19 @@ if (WIN32)
   enable_language(RC)
 
   configure_file(exe/win32/xpp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
-  target_sources(xournalpp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
-  target_sources(xournalpp-wrapper PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
+  target_sources(lumenote PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
+  target_sources(lumenote-wrapper PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
 endif ()
 # Until here
 ################################
 
-install(TARGETS xournalpp-wrapper
+install(TARGETS lumenote-wrapper
         RUNTIME DESTINATION bin
-        COMPONENT xournalpp-wrapper
+        COMPONENT lumenote-wrapper
         )
-install(TARGETS xournalpp
+install(TARGETS lumenote
         RUNTIME DESTINATION bin
-        COMPONENT xournalpp
+        COMPONENT lumenote
         )
 
 add_subdirectory(xoj-preview-extractor)

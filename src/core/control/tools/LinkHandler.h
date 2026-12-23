@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Link handler (for Link Tool)
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -23,7 +23,7 @@
 #include "model/PageRef.h"              // for PageRef
 
 class Control;
-class XournalView;
+class LumeNoteView;
 class XojPageView;
 class LinkPopover;
 class Link;
@@ -46,7 +46,7 @@ class LinkHighlightView;
 
 class LinkHandler: public ZoomListener, public OverlayBase {
 public:
-    LinkHandler(XournalView* view);
+    LinkHandler(LumeNoteView* view);
     ~LinkHandler();
 
     /* Called on mouse double click event
@@ -73,7 +73,7 @@ public:
     std::optional<xoj::util::Rectangle<double>> getSelectRect() const;
 
 private:
-    XournalView* view;
+    LumeNoteView* view;
     Control* control;
 
     auto isHighlighted(const Link* link) const -> bool;

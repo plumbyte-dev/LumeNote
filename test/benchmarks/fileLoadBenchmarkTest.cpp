@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Fixed input benchmark test of the file loading process
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

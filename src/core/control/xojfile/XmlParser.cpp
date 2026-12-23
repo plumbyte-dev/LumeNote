@@ -193,14 +193,14 @@ void XmlParser::closeOpenNodes() {
 
 void XmlParser::parseUnknownTag(const XmlParserHelper::AttributeMap& attributeMap) {
     if (this->hierarchy.empty()) {
-        // Unknown tag at document root. Assume it's another application (like Xournal++ or MrWriter) that has
+        // Unknown tag at document root. Assume it's another application (like LumeNote or MrWriter) that has
         // its own tag name, but a similar structure. Attempt parsing anyways.
         this->builder.addDocument(u8"Unknown", 1);
         g_warning("XML parser: Attempting to parse unknown document type");
     }
 }
 
-void XmlParser::parseXournalTag(const XmlParserHelper::AttributeMap& attributeMap) {
+void XmlParser::parseLumeNoteTag(const XmlParserHelper::AttributeMap& attributeMap) {
     const auto optCreator = XmlParserHelper::getAttrib<c_string_utf8_view>(xoj::xml_attrs::CREATOR_STR, attributeMap);
     std::u8string creator;
     if (optCreator) {
@@ -209,7 +209,7 @@ void XmlParser::parseXournalTag(const XmlParserHelper::AttributeMap& attributeMa
         // Compatibility: the creator attribute exists since 7017b71. Before that, only a version string was written
         const auto optVersion = XmlParserHelper::getAttrib<string_utf8_view>(xoj::xml_attrs::VERSION_STR, attributeMap);
         if (optVersion) {
-            creator = u8"Xournal ";
+            creator = u8"LumeNote ";
             creator.append(optVersion->begin(), optVersion->end());
         } else {
             creator = u8"Unknown";
@@ -374,7 +374,7 @@ void XmlParser::parseStrokeTag(const XmlParserHelper::AttributeMap& attributeMap
         it = pressureSV->data();
         end = pressureSV->data() + pressureSV->size();
     }
-    // Xournal and Xournal++ use the width field. `it` and `end` pointers are already in place.
+    // LumeNote and LumeNote use the width field. `it` and `end` pointers are already in place.
 
     double pressure{};
     while (parseDouble(it, end, pressure)) {
@@ -581,8 +581,8 @@ void XmlParser::parseAttachmentTag(const XmlParserHelper::AttributeMap& attribut
 auto XmlParser::getTagType(c_string_utf8_view name) const -> TagType {
     if (this->hierarchy.empty()) {
         // Parser is at top level
-        if (TAG_NAMES[TagType::XOURNAL] == name)
-            return TagType::XOURNAL;
+        if (TAG_NAMES[TagType::LUMENOTE] == name)
+            return TagType::LUMENOTE;
         if (TAG_NAMES[TagType::MRWRITER] == name)
             return TagType::MRWRITER;
     } else if (!this->lastValidTag) {
@@ -597,7 +597,7 @@ auto XmlParser::getTagType(c_string_utf8_view name) const -> TagType {
             return TagType::AUDIO;
     } else {
         switch (*this->lastValidTag) {
-            case TagType::XOURNAL:
+            case TagType::LUMENOTE:
             case TagType::MRWRITER:
                 if (TAG_NAMES[TagType::TITLE] == name)
                     return TagType::TITLE;

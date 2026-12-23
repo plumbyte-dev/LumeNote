@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the LumeNote UnitTests
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -35,7 +35,7 @@ class UnrenderedPaletteTabTest: public GtkTest {
         GtkListBox* optionsList = nullptr;
         createAndSetupWidgets(app, &grid, &mainLabel, &optionsList);
 
-        const fs::path palettePath{GET_TESTFILE(u8"palettes/xournalpp.gpl")};
+        const fs::path palettePath{GET_TESTFILE(u8"palettes/lumenote.gpl")};
 
         GladeSearchpath gladeSearchPath{};
         gladeSearchPath.addSearchDirectory(GET_UI_FOLDER);
@@ -53,7 +53,7 @@ class RenderedPaletteTabTest: public GtkTest {
         GtkListBox* optionsList = nullptr;
         createAndSetupWidgets(app, &grid, &mainLabel, &optionsList);
 
-        const fs::path palettePath{GET_TESTFILE(u8"palettes/xournalpp.gpl")};
+        const fs::path palettePath{GET_TESTFILE(u8"palettes/lumenote.gpl")};
 
         GladeSearchpath gladeSearchPath{};
         gladeSearchPath.addSearchDirectory(GET_UI_FOLDER);

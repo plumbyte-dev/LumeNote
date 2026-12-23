@@ -40,7 +40,7 @@ size_t ObjectInputStream::pos() { return static_cast<size_t>(istream.tellg()); }
 
 auto ObjectInputStream::read(const char* data, size_t data_len) -> bool {
     if (data && data_len > 0) {
-        // std::string() constructor can throw is data == nullptr. cf https://github.com/xournalpp/xournalpp/issues/6964
+        // std::string() constructor can throw is data == nullptr. cf https://github.com/plumbyte-dev/LumeNote/issues/6964
         return read(std::stringstream(std::string(data, data_len)), data_len);
     }
     return false;
@@ -53,7 +53,7 @@ auto ObjectInputStream::read(std::stringstream stream, size_t length) -> bool {
     try {
         std::string version = readString();
         if (version != XML_VERSION_STR) {
-            g_warning("ObjectInputStream version mismatch... two different Xournal versions running? (%s / %s)",
+            g_warning("ObjectInputStream version mismatch... two different LumeNote versions running? (%s / %s)",
                       version.c_str(), XML_VERSION_STR);
             return false;
         }

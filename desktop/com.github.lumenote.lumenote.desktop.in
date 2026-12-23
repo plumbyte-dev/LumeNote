@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+
+Name=LumeNote
+GenericName=Note-taking application
+Comment=Write and highlight PDF files
+Keywords=tablet;Wacom;pen input;PDF Annotation;markup;journal;handwriting;diary;notes;
+
+Exec=lumenote-wrapper %f
+SingleMainWindow=false
+StartupWMClass=com.github.lumenote.lumenote
+Terminal=false
+StartupNotify=true
+MimeType=application/x-xoj;application/x-xojpp;application/x-xopp;application/x-xopt;application/pdf
+Icon=com.github.lumenote.lumenote
+Categories=Office;GNOME;GTK

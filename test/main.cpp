@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the LumeNote UnitTests
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -12,13 +12,13 @@
 #include <config-test.h>
 #include <gtest/gtest.h>
 
-#include "control/XournalMain.h"
+#include "control/LumeNoteMain.h"
 
 class TestEnvironment: public ::testing::Environment {
 public:
     virtual void SetUp() {
         std::cout << "Setting up localisation for tests" << std::endl;
-        XournalMain::initLocalisation();
+        LumeNoteMain::initLocalisation();
     }
 };
 

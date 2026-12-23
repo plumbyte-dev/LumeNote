@@ -1,11 +1,11 @@
 /**
- * Xournal++
+ * LumeNote
  *
  * @brief Type for parameters of points on a path.
  * Similar to std::pair<size_t, double>, but with named variables
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

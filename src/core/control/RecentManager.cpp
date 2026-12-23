@@ -30,7 +30,7 @@ inline auto operator>(GtkRecentInfo const& a, GtkRecentInfo const& b) -> bool {
 
 namespace {
 
-enum AcceptedFileType { UNSUPPORTED_FILE_TYPE, XOURNAL_FILE_TYPE, PDF_FILE_TYPE };
+enum AcceptedFileType { UNSUPPORTED_FILE_TYPE, LUMENOTE_FILE_TYPE, PDF_FILE_TYPE };
 auto getFileType(GtkRecentInfo& info) -> AcceptedFileType {
     const gchar* uri = gtk_recent_info_get_uri(&info);
     if (!uri) {  // issue #1071
@@ -40,8 +40,8 @@ auto getFileType(GtkRecentInfo& info) -> AcceptedFileType {
     if (!p) {  // Skip remote files
         return UNSUPPORTED_FILE_TYPE;
     }
-    if (Util::hasXournalFileExt(*p)) {
-        return XOURNAL_FILE_TYPE;
+    if (Util::hasLumeNoteFileExt(*p)) {
+        return LUMENOTE_FILE_TYPE;
     }
     if (Util::hasPdfFileExt(*p)) {
         return PDF_FILE_TYPE;
@@ -110,7 +110,7 @@ auto RecentManager::getMostRecent() -> GtkRecentInfoSPtr {
         if (as_signed(time) < 0) {
             continue;
         }
-        if (getFileType(recent) != XOURNAL_FILE_TYPE) {
+        if (getFileType(recent) != LUMENOTE_FILE_TYPE) {
             continue;
         }
         if (mostRecent == nullptr || *mostRecent < recent) {
@@ -135,7 +135,7 @@ auto RecentManager::getRecentFiles() -> RecentFiles {
         if (fileType == PDF_FILE_TYPE && res.recentPdfFiles.size() < MAX_RECENT) {
             res.recentPdfFiles.emplace_back(&recent, xoj::util::ref);
         }
-        if (fileType == XOURNAL_FILE_TYPE && res.recentXoppFiles.size() < MAX_RECENT) {
+        if (fileType == LUMENOTE_FILE_TYPE && res.recentXoppFiles.size() < MAX_RECENT) {
             res.recentXoppFiles.emplace_back(&recent, xoj::util::ref);
         }
     }

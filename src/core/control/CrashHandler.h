@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Error handler, prints a stacktrace if Xournal++ crashes
+ * Error handler, prints a stacktrace if LumeNote crashes
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

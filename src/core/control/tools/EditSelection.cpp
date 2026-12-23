@@ -18,8 +18,8 @@
 #include "control/zoom/ZoomControl.h"              // for ZoomControl
 #include "gui/Layout.h"                            // for Layout
 #include "gui/PageView.h"                          // for XojPageView
-#include "gui/XournalView.h"                       // for XournalView
-#include "gui/XournalppCursor.h"                   // for XournalppCursor
+#include "gui/LumeNoteView.h"                       // for LumeNoteView
+#include "gui/LumeNoteCursor.h"                   // for LumeNoteCursor
 #include "model/Document.h"                        // for Document
 #include "model/Element.h"                         // for Element::Index
 #include "model/ElementInsertionPosition.h"
@@ -233,8 +233,8 @@ EditSelection::EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& 
     this->contents->replaceInsertionOrder(std::move(elts));
 
     cairo_matrix_init_identity(&this->cmatrix);
-    this->view->getXournal()->getCursor()->setRotationAngle(0);
-    this->view->getXournal()->getCursor()->setMirror(false);
+    this->view->getLumeNote()->getCursor()->setRotationAngle(0);
+    this->view->getLumeNote()->getCursor()->setMirror(false);
 }
 
 
@@ -282,7 +282,7 @@ void EditSelection::finalizeSelection() {
     auto insertOrder = this->contents->makeMoveEffective(this->getRect(), this->snappedBounds);
 
 
-    auto* doc = view->getXournal()->getControl()->getDocument();
+    auto* doc = view->getLumeNote()->getControl()->getDocument();
     doc->lock();
 
     Layer* destinationLayer = this->view->getPage()->getSelectedLayer();
@@ -307,7 +307,7 @@ void EditSelection::finalizeSelection() {
     this->view->rerenderRect(this->x - addW / 2.0, this->y - addH / 2.0, this->width + addW, this->height + addH);
 
     // This is needed if the selection not was 100% on a page
-    this->view->getXournal()->repaintSelection(true);
+    this->view->getLumeNote()->repaintSelection(true);
 }
 
 auto EditSelection::makeMoveEffective() -> InsertionOrder {
@@ -494,7 +494,7 @@ auto EditSelection::rearrangeInsertionOrder(const OrderChange change) -> UndoAct
  */
 void EditSelection::mouseUp() {
     if (this->mouseDownType == CURSOR_SELECTION_DELETE) {
-        this->view->getXournal()->deleteSelection();
+        this->view->getLumeNote()->deleteSelection();
         return;
     }
 
@@ -520,7 +520,7 @@ void EditSelection::mouseUp() {
 }
 
 void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getLumeNote()->getZoom();
 
     this->mouseDownType = type;
 
@@ -536,7 +536,7 @@ void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
 }
 
 void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getLumeNote()->getZoom();
 
     if (this->mouseDownType == CURSOR_SELECTION_MOVE) {
         // compute translation (without snapping)
@@ -583,7 +583,7 @@ void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
 
         double angle = atan2(rdy, rdx);
         this->rotation = angle;
-        this->view->getXournal()->getCursor()->setRotationAngle(180 / M_PI * angle);
+        this->view->getLumeNote()->getCursor()->setRotationAngle(180 / M_PI * angle);
     } else {
         // Translate mouse position into rotated coordinate system:
         double rx = mouseX;
@@ -658,20 +658,20 @@ void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
                                                                                                                     f;
             scaleShift(xSide ? f : 1, ySide ? f : 1, xSide == -1, ySide == -1);
 
-            this->view->getXournal()->getCursor()->setMirror(this->width * this->height < 0);
+            this->view->getLumeNote()->getCursor()->setMirror(this->width * this->height < 0);
         }
     }
 
-    this->view->getXournal()->repaintSelection();
+    this->view->getLumeNote()->repaintSelection();
 
     if (this->mouseDownType == CURSOR_SELECTION_MOVE) {
         XojPageView* v = getPageViewUnderCursor();
 
         if (v && v != this->view) {
-            XournalView* xournal = this->view->getXournal();
-            const auto pageNr = xournal->getControl()->getDocument()->indexOf(v->getPage());
+            LumeNoteView* lumenote = this->view->getLumeNote();
+            const auto pageNr = lumenote->getControl()->getDocument()->indexOf(v->getPage());
 
-            xournal->pageSelected(pageNr);
+            lumenote->pageSelected(pageNr);
 
             translateToView(v);
         }
@@ -697,7 +697,7 @@ void EditSelection::scaleShift(double fx, double fy, bool changeLeft, bool chang
     double cx = this->snappedBounds.x + this->snappedBounds.width / 2;
     double cy = this->snappedBounds.y + this->snappedBounds.height / 2;
     // transform it back with old rotation center
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getLumeNote()->getZoom();
     double cxRot = cx * zoom;
     double cyRot = cy * zoom;
     cairo_matrix_t inv = this->cmatrix;
@@ -710,7 +710,7 @@ void EditSelection::scaleShift(double fx, double fy, bool changeLeft, bool chang
 }
 
 auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
-    double zoom = view->getXournal()->getZoom();
+    double zoom = view->getLumeNote()->getZoom();
 
     // get grabbing hand position
     auto p = this->view->getPixelPosition();
@@ -718,7 +718,7 @@ auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
     double hy = p.y + (this->snappedBounds.y + this->relMousePosY) * zoom;
 
 
-    Layout* layout = this->view->getXournal()->getLayout();
+    Layout* layout = this->view->getLumeNote()->getLayout();
     XojPageView* v = layout->getPageViewAt(static_cast<int>(hx), static_cast<int>(hy));
 
     return v;
@@ -729,7 +729,7 @@ auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
  * and set the attribute view to the new view
  */
 void EditSelection::translateToView(XojPageView* v) {
-    double zoom = view->getXournal()->getZoom();
+    double zoom = view->getLumeNote()->getZoom();
 
     double ox = this->snappedBounds.x - this->x;
     double oy = this->snappedBounds.y - this->y;
@@ -778,7 +778,7 @@ auto EditSelection::isDeleting() const -> bool { return this->mouseDownType == C
  */
 
 void EditSelection::updateMatrix() {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getLumeNote()->getZoom();
     // store rotation matrix for pointer use; the center of the rotation is the center of the bounding box
     double rx = (this->snappedBounds.x + this->snappedBounds.width / 2) * zoom;
     double ry = (this->snappedBounds.y + this->snappedBounds.height / 2) * zoom;
@@ -801,10 +801,10 @@ void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
         XojPageView* v = getPageViewUnderCursor();
 
         if (v && v != this->view) {
-            XournalView* xournal = this->view->getXournal();
-            const auto pageNr = xournal->getControl()->getDocument()->indexOf(v->getPage());
+            LumeNoteView* lumenote = this->view->getLumeNote();
+            const auto pageNr = lumenote->getControl()->getDocument()->indexOf(v->getPage());
 
-            xournal->pageSelected(pageNr);
+            lumenote->pageSelected(pageNr);
 
             translateToView(v);
         }
@@ -813,7 +813,7 @@ void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
                                       CURSOR_SELECTION_MOVE);
     }
 
-    this->view->getXournal()->repaintSelection();
+    this->view->getLumeNote()->repaintSelection();
 }
 
 void EditSelection::setEdgePan(bool pan) {
@@ -829,16 +829,16 @@ void EditSelection::setEdgePan(bool pan) {
 bool EditSelection::isEdgePanning() const { return this->edgePanHandler; }
 
 bool EditSelection::handleEdgePan(EditSelection* self) {
-    if (self->view->getXournal()->getControl()->getZoomControl()->isZoomPresentationMode()) {
+    if (self->view->getLumeNote()->getControl()->getZoomControl()->isZoomPresentationMode()) {
         self->edgePanHandler.consume();
         self->edgePanInhibitNext = false;
         return false;
     }
 
 
-    Layout* layout = self->view->getXournal()->getLayout();
-    const Settings* const settings = self->getView()->getXournal()->getControl()->getSettings();
-    const double zoom = self->view->getXournal()->getZoom();
+    Layout* layout = self->view->getLumeNote()->getLayout();
+    const Settings* const settings = self->getView()->getLumeNote()->getControl()->getSettings();
+    const double zoom = self->view->getLumeNote()->getZoom();
 
     // Helper function to compute scroll amount for a single dimension, based on visible region and selection bbox
     const auto computeScrollAmt = [&](double visMin, double visLen, double bboxMin, double bboxLen, double layoutSize,
@@ -911,8 +911,8 @@ bool EditSelection::handleEdgePan(EditSelection* self) {
         self->moveSelection(translateX, translateY);
 
         if (XojPageView* v = self->getPageViewUnderCursor(); v && v != self->view) {
-            XournalView* xournal = self->view->getXournal();
-            xournal->pageSelected(xournal->getControl()->getDocument()->indexOf(v->getPage()));
+            LumeNoteView* lumenote = self->view->getLumeNote();
+            lumenote->pageSelected(lumenote->getControl()->getDocument()->indexOf(v->getPage()));
 
             self->translateToView(v);
         }
@@ -933,7 +933,7 @@ bool EditSelection::handleEdgePan(EditSelection* self) {
 
 auto EditSelection::getBoundingBoxInView() const -> Rectangle<double> {
     auto viewpos = this->view->getPixelPosition();
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getLumeNote()->getZoom();
 
     double sin = std::sin(this->rotation);
     double cos = std::cos(this->rotation);
@@ -951,7 +951,7 @@ void EditSelection::ensureWithinVisibleArea() {
     const Rectangle<double> viewRect = this->getBoundingBoxInView();
     // need to modify this to take into account the position
     // of the object, plus typecast because XojPageView takes ints
-    this->view->getXournal()->ensureRectIsVisible(static_cast<int>(viewRect.x), static_cast<int>(viewRect.y),
+    this->view->getLumeNote()->ensureRectIsVisible(static_cast<int>(viewRect.x), static_cast<int>(viewRect.y),
                                                   static_cast<int>(viewRect.width), static_cast<int>(viewRect.height));
 }
 
@@ -1079,7 +1079,7 @@ void EditSelection::paint(cairo_t* cr, double zoom) {
     gdk_cairo_set_source_rgba(cr, &applied);
     cairo_fill(cr);
 
-    ToolHandler* toolHandler = view->getXournal()->getControl()->getToolHandler();
+    ToolHandler* toolHandler = view->getLumeNote()->getControl()->getToolHandler();
     if (toolHandler->getToolType() != TOOL_HAND) {
         cairo_set_dash(cr, nullptr, 0, 0);
         // top

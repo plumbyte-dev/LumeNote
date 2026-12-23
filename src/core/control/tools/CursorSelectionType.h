@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The cursor types for selections
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

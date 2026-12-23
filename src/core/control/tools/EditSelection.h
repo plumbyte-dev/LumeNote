@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A selection for editing, every selection (Rect, Lasso...) is
  * converted to this one if the selection is finished
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The recent opened files
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -27,7 +27,7 @@ class Control;
 namespace RecentManager {
 constexpr auto const* MIME = "application/x-xoj";
 constexpr auto const* MIME_PDF = "application/x-pdf";
-constexpr auto const* GROUP = "xournal++";
+constexpr auto const* GROUP = "lumenote++";
 constexpr int MAX_RECENT = 10;
 
 /**

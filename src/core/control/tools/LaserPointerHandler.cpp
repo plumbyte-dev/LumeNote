@@ -4,7 +4,7 @@
 #include <control/settings/Settings.h>
 #include <gui/MainWindow.h>
 #include <gui/PageView.h>
-#include <gui/XournalView.h>
+#include <gui/LumeNoteView.h>
 
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
 #include "model/Stroke.h"

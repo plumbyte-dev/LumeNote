@@ -13,7 +13,7 @@
 #include "control/settings/Settings.h"            // for Settings
 #include "control/tools/CursorSelectionType.h"    // for CURSOR_SELECTION_TO...
 #include "gui/PageView.h"                         // for XojPageView
-#include "gui/XournalView.h"                      // for XournalView
+#include "gui/LumeNoteView.h"                      // for LumeNoteView
 #include "model/Element.h"                        // for Element, Element::I...
 #include "model/Layer.h"                          // for Layer
 #include "model/LineStyle.h"                      // for LineStyle
@@ -54,7 +54,7 @@ EditSelectionContents::EditSelectionContents(Rectangle<double> bounds, Rectangle
         sourceView(sourceView) {
 
     this->restoreLineWidth =
-            this->getSourceView()->getXournal()->getControl()->getSettings()->getRestoreLineWidthEnabled();
+            this->getSourceView()->getLumeNote()->getControl()->getSettings()->getRestoreLineWidthEnabled();
 }
 
 EditSelectionContents::~EditSelectionContents() {
@@ -146,7 +146,7 @@ auto EditSelectionContents::setSize(double thicknessPen, double thicknessHighlig
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getLumeNote()->repaintSelection();
 
         return undo;
     }
@@ -191,7 +191,7 @@ auto EditSelectionContents::setFill(int alphaPen, int alphaHighligther) -> UndoA
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getLumeNote()->repaintSelection();
 
         return undo;
     }
@@ -218,7 +218,7 @@ auto EditSelectionContents::setFont(const XojFont& font) -> UndoActionPtr {
 
     if (foundOne) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getLumeNote()->repaintSelection();
         return undo;
     }
 
@@ -247,7 +247,7 @@ auto EditSelectionContents::setLineStyle(LineStyle style) -> UndoActionPtr {
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getLumeNote()->repaintSelection();
 
         return undo;
     }
@@ -276,7 +276,7 @@ auto EditSelectionContents::setColor(Color color) -> UndoActionPtr {
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getLumeNote()->repaintSelection();
 
         return undo;
     }
@@ -305,7 +305,7 @@ void EditSelectionContents::fillUndoItem(DeleteUndoAction* undo) {
 auto EditSelectionContents::repaintSelection(EditSelectionContents* selection) -> bool {
     // delete the selection buffer, force a redraw
     selection->deleteViewBuffer();
-    selection->sourceView->getXournal()->repaintSelection();
+    selection->sourceView->getLumeNote()->repaintSelection();
     selection->rescaleId = 0;
 
     return false;

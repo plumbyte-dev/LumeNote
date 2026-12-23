@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * get version info on various components and libraries
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -16,8 +16,8 @@ namespace xoj::util {
 /// Get the running GDK backend (or nullptr if none)
 const char* getGdkBackend();
 
-/// Get a string "Xournal++ a.b.c + commit info"
-std::string getXournalppVersion();
+/// Get a string "LumeNote a.b.c + commit info"
+std::string getLumeNoteVersion();
 
 /// Get a string describing the OS
 std::string getOsInfo();

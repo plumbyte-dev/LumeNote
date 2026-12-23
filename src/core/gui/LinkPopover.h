@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Link popover gui (displayed above a selected or highlighted link)
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -18,12 +18,12 @@
 
 #include "model/Link.h"  // for Link
 
-class XournalView;
+class LumeNoteView;
 class XojPageView;
 
 class LinkPopover {
 public:
-    LinkPopover(XournalView* view, bool markup);
+    LinkPopover(LumeNoteView* view, bool markup);
     ~LinkPopover();
     void hide();
     void show();
@@ -41,7 +41,7 @@ private:
     void updateLabel();
 
 private:
-    XournalView* view;
+    LumeNoteView* view;
     bool markup;
 
     GtkPopover* popover;

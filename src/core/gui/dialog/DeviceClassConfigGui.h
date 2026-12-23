@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The configuration for a button in the Settings Dialog
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

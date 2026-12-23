@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Extracts a preview of an .xoj file, used by xournalpp-thumbnailer and xournalpp
- * Because of this xournal type checks cannot be used
+ * Extracts a preview of an .xoj file, used by lumenote-thumbnailer and lumenote
+ * Because of this lumenote type checks cannot be used
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

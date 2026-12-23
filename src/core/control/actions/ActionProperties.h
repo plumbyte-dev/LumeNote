@@ -20,7 +20,7 @@
 #include "enums/Action.enum.h"
 #include "gui/MainWindow.h"
 #include "gui/SearchBar.h"
-#include "gui/XournalView.h"
+#include "gui/LumeNoteView.h"
 #include "gui/dialog/RenameLayerDialog.h"
 #include "gui/toolbarMenubar/ToolMenuHandler.h"
 #include "model/Document.h"
@@ -198,7 +198,7 @@ struct ActionProperties<Action::SELECT_ALL> {
 template <>
 struct ActionProperties<Action::DELETE> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        if (!ctrl->getWindow()->getXournal()->actionDelete()) {
+        if (!ctrl->getWindow()->getLumeNote()->actionDelete()) {
             ctrl->deleteSelection();
         }
     }

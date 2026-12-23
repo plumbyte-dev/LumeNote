@@ -2,7 +2,7 @@
 
 #include "control/Control.h"
 #include "control/layer/LayerController.h"
-#include "gui/XournalView.h"
+#include "gui/LumeNoteView.h"
 #include "model/Compass.h"
 #include "model/GeometryTool.h"
 #include "model/Stroke.h"
@@ -78,7 +78,7 @@ void CompassController::updateOutlineStroke(double x) {
     angleMax = std::max(this->angleMax, x);
     angleMin = std::min(this->angleMin, x);
     stroke->deletePointsFrom(0);
-    const auto h = view->getXournal()->getControl()->getToolHandler();
+    const auto h = view->getLumeNote()->getControl()->getToolHandler();
     const bool filled = (h->getFill() != -1);
     const xoj::util::Point<double>& c = this->getGeometryTool()->getOrigin();
 

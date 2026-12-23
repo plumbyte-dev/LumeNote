@@ -1,10 +1,10 @@
 /**
- * Xournal++
+ * LumeNote
  *
  * @brief Small structure for a square with a padding
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

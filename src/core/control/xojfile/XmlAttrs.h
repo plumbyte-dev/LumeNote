@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * constexpr names of the attributes used in .xoj and .xopp files
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 // Names of attributes
 namespace xoj::xml_attrs {
 
-// xournal
+// lumenote
 constexpr auto CREATOR_STR = u8"creator";
 constexpr auto VERSION_STR = u8"version";  // also in MrWriter
 constexpr auto FILEVERSION_STR = u8"fileversion";

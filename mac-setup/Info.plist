@@ -5,15 +5,15 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>
-    <string>Xournal++</string>
+    <string>LumeNote</string>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.business</string>
     <key>CFBundleIdentifier</key>
-    <string>com.github.xournalpp</string>
+    <string>com.github.lumenote</string>
     <key>CFBundleName</key>
-    <string>Xournal++</string>
+    <string>LumeNote</string>
     <key>CFBundleDisplayName</key>
-    <string>Xournal++</string>
+    <string>LumeNote</string>
 
     <key>CFBundleShortVersionString</key>
     <string>1.3.8+dev</string>
@@ -31,12 +31,12 @@
     <string>en-US</string>
 
     <key>CFBundleIconFile</key>
-    <string>xournalpp.icns</string>
+    <string>lumenote.icns</string>
     <key>NSHighResolutionCapable</key>
     <true />
 
     <key>CFBundleExecutable</key>
-    <string>xournalpp-wrapper</string>
+    <string>lumenote-wrapper</string>
     <key>NSSupportsSuddenTermination</key>
     <false />
 
@@ -59,9 +59,9 @@
           <string>xopp</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+	        <string>lumenote.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Xournal++ Document</string>
+        <string>LumeNote Document</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xopp</string>
@@ -75,9 +75,9 @@
           <string>xopt</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+	        <string>lumenote.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Xournal++ Template</string>
+        <string>LumeNote Template</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xopt</string>
@@ -91,9 +91,9 @@
           <string>xoj</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+	        <string>lumenote.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Xournal Document</string>
+        <string>LumeNote Document</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xojpp</string>
@@ -107,14 +107,14 @@
     <array>
       <dict>
         <key>UTTypeIdentifier</key>
-        <string>com.github.xournalpp.xopp</string>
+        <string>com.github.lumenote.xopp</string>
         <key>UTTypeConformsTo</key>
         <array>
           <string>public.data</string>
           <string>org.gnu.gnu-zip-archive</string>
         </array>
         <key>UTTypeDescription</key>
-        <string>Xournal++ Document</string>
+        <string>LumeNote Document</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>
@@ -129,14 +129,14 @@
       </dict>
       <dict>
         <key>UTTypeIdentifier</key>
-        <string>com.github.xournalpp.xopt</string>
+        <string>com.github.lumenote.xopt</string>
         <key>UTTypeConformsTo</key>
         <array>
           <string>public.data</string>
           <string>public.text</string>
         </array>
         <key>UTTypeDescription</key>
-        <string>Xournal++ Template</string>
+        <string>LumeNote Template</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>
@@ -151,14 +151,14 @@
       </dict>
       <dict>
         <key>UTTypeIdentifier</key>
-        <string>net.sourceforge.xournal.xoj</string>
+        <string>net.sourceforge.lumenote.xoj</string>
         <key>UTTypeConformsTo</key>
         <array>
           <string>public.data</string>
           <string>org.gnu.gnu-zip-archive</string>
         </array>
         <key>UTTypeDescription</key>
-        <string>Xournal Document</string>
+        <string>LumeNote Document</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>
@@ -181,7 +181,7 @@
     <key>LSEnvironment</key>
     <dict>
         <key>DYLD_LIBRARY_PATH</key>
-        <string>/Applications/Xournal++.app/Contents/Resources/lib</string>
+        <string>/Applications/LumeNote.app/Contents/Resources/lib</string>
     </dict>
 
     <key>NSHighResolutionCapable</key>

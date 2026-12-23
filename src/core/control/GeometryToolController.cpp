@@ -4,8 +4,8 @@
 
 #include "control/Control.h"
 #include "control/layer/LayerController.h"
-#include "gui/XournalView.h"
-#include "gui/XournalppCursor.h"
+#include "gui/LumeNoteView.h"
+#include "gui/LumeNoteCursor.h"
 #include "model/Document.h"
 #include "model/GeometryTool.h"
 #include "model/Stroke.h"
@@ -49,7 +49,7 @@ void GeometryToolController::scale(double f) {
 
 
 void GeometryToolController::markOrigin() {
-    const auto control = view->getXournal()->getControl();
+    const auto control = view->getLumeNote()->getControl();
     const auto h = control->getToolHandler();
     auto cross = std::make_unique<Stroke>();
     cross->setWidth(h->getToolThickness(TOOL_PEN)[TOOL_SIZE_FINE]);
@@ -78,8 +78,8 @@ void GeometryToolController::markOrigin() {
 }
 
 void GeometryToolController::addStrokeToLayer() {
-    const auto xournal = view->getXournal();
-    const auto control = xournal->getControl();
+    const auto lumenote = view->getLumeNote();
+    const auto control = lumenote->getControl();
     const auto doc = control->getDocument();
     const auto page = view->getPage();
 
@@ -94,11 +94,11 @@ void GeometryToolController::addStrokeToLayer() {
     const Rectangle<double>& rect = ptr->getBoundingBox();
     view->rerenderRect(rect.x, rect.y, rect.width, rect.height);
     geometryTool->setStroke(nullptr);
-    xournal->getCursor()->updateCursor();
+    lumenote->getCursor()->updateCursor();
 }
 
 void GeometryToolController::initializeStroke() {
-    const auto h = view->getXournal()->getControl()->getToolHandler();
+    const auto h = view->getLumeNote()->getControl()->getToolHandler();
     stroke = std::make_unique<Stroke>();
     geometryTool->setStroke(stroke.get());
     stroke->setWidth(h->getThickness());

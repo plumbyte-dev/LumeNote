@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A page range for PDF export etc. (e.g. 1-2,5,7)
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

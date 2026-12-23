@@ -19,25 +19,25 @@
 #include "util/Rectangle.h"             // for Rectangle
 #include "util/safe_casts.h"            // for strict_cast, as_signed, as_si...
 
-#include "XournalView.h"  // for XournalView
+#include "LumeNoteView.h"  // for LumeNoteView
 
 /**
  * Padding outside the pages, including shadow
  */
-constexpr auto const XOURNAL_PADDING = 10;
+constexpr auto const LUMENOTE_PADDING = 10;
 
 /**
  * Allowance for shadow between page pairs in paired page mode
  */
-constexpr auto const XOURNAL_ROOM_FOR_SHADOW = 3;
+constexpr auto const LUMENOTE_ROOM_FOR_SHADOW = 3;
 
 /**
  * Padding between the pages
  */
-constexpr auto const XOURNAL_PADDING_BETWEEN = 15;
+constexpr auto const LUMENOTE_PADDING_BETWEEN = 15;
 
 
-Layout::Layout(XournalView* view, ScrollHandling* scrollHandling): view(view), scrollHandling(scrollHandling) {
+Layout::Layout(LumeNoteView* view, ScrollHandling* scrollHandling): view(view), scrollHandling(scrollHandling) {
     g_signal_connect(scrollHandling->getHorizontal(), "value-changed",
                      xoj::util::wrap_for_g_callback_v<horizontalScrollChanged>, this);
     g_signal_connect(scrollHandling->getVertical(), "value-changed",
@@ -139,8 +139,8 @@ public:
          */
         value_type operator*() const {
             return *it * parent->zoom + parent->padding +
-                   XOURNAL_PADDING_BETWEEN * static_cast<double>(std::distance(parent->b, it)) +
-                   .5 * XOURNAL_PADDING_BETWEEN;
+                   LUMENOTE_PADDING_BETWEEN * static_cast<double>(std::distance(parent->b, it)) +
+                   .5 * LUMENOTE_PADDING_BETWEEN;
         }
 
         // input iterator
@@ -338,8 +338,8 @@ void Layout::computePrecalculated() {
                      std::back_inserter(pc.stretchableVerticalPixelsAfterRow));
 
     auto* settings = view->getControl()->getSettings();
-    pc.paddingTop = XOURNAL_PADDING;
-    pc.paddingBottom = XOURNAL_PADDING;
+    pc.paddingTop = LUMENOTE_PADDING;
+    pc.paddingBottom = LUMENOTE_PADDING;
     if (settings->getUnlimitedScrolling()) {
         pc.paddingTop += round_cast<int>(gtk_adjustment_get_page_size(scrollHandling->getVertical()));
         pc.paddingBottom = pc.paddingTop;
@@ -348,8 +348,8 @@ void Layout::computePrecalculated() {
         pc.paddingBottom += settings->getAddVerticalSpaceAmountBelow();
     }
 
-    pc.paddingLeft = XOURNAL_PADDING;
-    pc.paddingRight = XOURNAL_PADDING;
+    pc.paddingLeft = LUMENOTE_PADDING;
+    pc.paddingRight = LUMENOTE_PADDING;
     if (settings->getUnlimitedScrolling()) {
         pc.paddingLeft += round_cast<int>(gtk_adjustment_get_page_size(scrollHandling->getHorizontal()));
         pc.paddingRight = pc.paddingLeft;
@@ -402,18 +402,18 @@ void Layout::recalculate() {
 auto Layout::getFixedPaddingBeforePoint(const xoj::util::Point<double>& ref) const -> xoj::util::Point<int> {
     std::lock_guard g{pc.m};
     auto pos = getGridPositionAtUnsafe(ref);
-    int paddingY = strict_cast<int>(pos.row) * XOURNAL_PADDING_BETWEEN + pc.paddingTop;
+    int paddingY = strict_cast<int>(pos.row) * LUMENOTE_PADDING_BETWEEN + pc.paddingTop;
     int paddingX =
             [&](int col) {
                 if (!pc.mapper.isPairedPages()) {
                     // No page pairing or we haven't rendered enough pages in the row for page pairing to have an effect
-                    return col * XOURNAL_PADDING_BETWEEN;
+                    return col * LUMENOTE_PADDING_BETWEEN;
                 } else {
-                    auto columnPadding = XOURNAL_PADDING_BETWEEN + col * XOURNAL_PADDING_BETWEEN;
+                    auto columnPadding = LUMENOTE_PADDING_BETWEEN + col * LUMENOTE_PADDING_BETWEEN;
                     if (col % 2 == 0) {
-                        return columnPadding - XOURNAL_ROOM_FOR_SHADOW;
+                        return columnPadding - LUMENOTE_ROOM_FOR_SHADOW;
                     } else {
-                        return columnPadding + XOURNAL_ROOM_FOR_SHADOW;
+                        return columnPadding + LUMENOTE_ROOM_FOR_SHADOW;
                     }
                 }
             }(strict_cast<int>(pos.col)) +
@@ -507,7 +507,7 @@ auto Layout::getMinimalPixelHeight() const -> int {
 
 auto Layout::getMinimalPixelHeightUnsafe() const -> int {
     auto rowCount = pc.mapper.getRows();
-    return pc.paddingTop + pc.paddingBottom + strict_cast<int>(rowCount - 1) * XOURNAL_PADDING_BETWEEN +
+    return pc.paddingTop + pc.paddingBottom + strict_cast<int>(rowCount - 1) * LUMENOTE_PADDING_BETWEEN +
            ceil_cast<int>(pc.stretchableVerticalPixelsAfterRow.back() * view->getZoom());
 }
 
@@ -527,7 +527,7 @@ auto Layout::getMinimalPixelWidth() const -> int {
 
 auto Layout::getMinimalPixelWidthUnsafe() const -> int {
     auto colCount = pc.mapper.getColumns();
-    return pc.paddingLeft + pc.paddingRight + strict_cast<int>(colCount - 1) * XOURNAL_PADDING_BETWEEN +
+    return pc.paddingLeft + pc.paddingRight + strict_cast<int>(colCount - 1) * LUMENOTE_PADDING_BETWEEN +
            ceil_cast<int>(pc.stretchableHorizontalPixelsAfterColumn.back() * view->getZoom());
 }
 
@@ -546,12 +546,12 @@ static xoj::util::Point<int> getPixelCoords(const Layout::PreCalculated& pc, con
     return {floor_cast<int>(((pos.col == 0 ? 0. : pc.stretchableHorizontalPixelsAfterColumn[pos.col - 1]) +
                              .5 * (pc.widthCols[pos.col] - pv.getWidth())) *
                             zoom) +
-                    strict_cast<int>(pos.col) * XOURNAL_PADDING_BETWEEN + pc.paddingLeft +
+                    strict_cast<int>(pos.col) * LUMENOTE_PADDING_BETWEEN + pc.paddingLeft +
                     pc.horizontalCenteringPadding,
             floor_cast<int>(((pos.row == 0 ? 0. : pc.stretchableVerticalPixelsAfterRow[pos.row - 1]) +
                              .5 * (pc.heightRows[pos.row] - pv.getHeight())) *
                             zoom) +
-                    strict_cast<int>(pos.row) * XOURNAL_PADDING_BETWEEN + pc.paddingTop + pc.verticalCenteringPadding};
+                    strict_cast<int>(pos.row) * LUMENOTE_PADDING_BETWEEN + pc.paddingTop + pc.verticalCenteringPadding};
 }
 
 auto Layout::getPixelCoordinatesOfEntryUnsafe(xoj::util::Point<int> gridCoords) const -> xoj::util::Point<int> {

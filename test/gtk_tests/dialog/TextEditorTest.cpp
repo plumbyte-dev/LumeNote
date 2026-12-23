@@ -4,7 +4,7 @@
 #include "control/tools/TextEditor.h"
 #include "gui/GladeSearchpath.h"
 #include "gui/MainWindow.h"
-#include "gui/XournalView.h"
+#include "gui/LumeNoteView.h"
 #include "model/Layer.h"
 #include "model/Text.h"
 #include "model/XojPage.h"
@@ -36,7 +36,7 @@ class OverlappingTextEditorTest: public GtkTest {
         addText(20, "Front");
         addText(200, "Unrelated");
 
-        TextEditor editor(&control, page, window.getXournal()->getWidget(), 22, 22);
+        TextEditor editor(&control, page, window.getLumeNote()->getWidget(), 22, 22);
         EXPECT_EQ(editor.getTextElement()->getText(), "Front");
     }
 };

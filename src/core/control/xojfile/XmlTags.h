@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Enum and constexpr names for the tags used in .xoj and .xopp files
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@ namespace xoj::xml_tags {
 
 enum class Type : size_t {
     UNKNOWN,
-    XOURNAL,
+    LUMENOTE,
     MRWRITER,
     TITLE,
     PREVIEW,
@@ -41,7 +41,7 @@ enum class Type : size_t {
 
 // Names corresponding to the xoj::xml_tags::Type enum. They must imperatively correspond to the order of the enum!
 constexpr EnumIndexedArray<std::u8string_view, Type> NAMES = {
-        u8"[unknown]", u8"xournal",   u8"MrWriter", u8"title", u8"preview", u8"page",     u8"audio", u8"background",
+        u8"[unknown]", u8"lumenote",   u8"MrWriter", u8"title", u8"preview", u8"page",     u8"audio", u8"background",
         u8"layer",     u8"timestamp", u8"stroke",   u8"text",  u8"image",   u8"teximage", u8"link",  u8"attachment"};
 
 }  // namespace xoj::xml_tags

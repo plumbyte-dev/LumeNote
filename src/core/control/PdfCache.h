@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Caches PDF backgrounds for faster repaint
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -43,7 +43,7 @@ public:
      * @param cr the cairo context
      * @param pdfPageNo The page number (in the pdf document)
      * @param zoom The current zoom level
-     * @param pageWidth/pageHeight Xournal++ page dimensions
+     * @param pageWidth/pageHeight LumeNote page dimensions
      */
     void render(cairo_t* cr, size_t pdfPageNo, double zoom, double pageWidth, double pageHeight);
 

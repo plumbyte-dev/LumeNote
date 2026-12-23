@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Helper functions to add filters to GtkFileChooserDialogs
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -28,9 +28,9 @@ struct FileType {
 namespace FileTypes {
 // Use N_ for the descriptions so it is send to translators (but still constexpr)
 constexpr FileType PDF = {"pdf", "application/pdf", N_("PDF files")};
-constexpr FileType XOJ = {"xoj", "application/x-xojpp", N_("Xournal files")};
-constexpr FileType XOPP = {"xopp", "application/x-xopp", N_("Xournal++ files")};
-constexpr FileType XOPT = {"xopt", "application/x-xopt", N_("Xournal++ template")};
+constexpr FileType XOJ = {"xoj", "application/x-xojpp", N_("LumeNote files")};
+constexpr FileType XOPP = {"xopp", "application/x-xopp", N_("LumeNote files")};
+constexpr FileType XOPT = {"xopt", "application/x-xopt", N_("LumeNote template")};
 constexpr FileType SVG = {"svg", "image/svg+xml", N_("SVG graphics")};
 constexpr FileType PNG = {"png", "image/png", N_("PNG graphics")};
 constexpr FileType ZIP = {"zip", "application/zip", N_("ZIP archive")};

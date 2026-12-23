@@ -1,13 +1,13 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Controller for Latex stuff
  *
  * @author W Brenna
  * http://wbrenna.ca
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

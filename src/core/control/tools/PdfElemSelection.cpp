@@ -11,7 +11,7 @@
 #include "control/Control.h"      // for Control
 #include "control/ToolHandler.h"  // for ToolHandler
 #include "gui/PageView.h"         // for XojPageView
-#include "gui/XournalView.h"      // for XournalView
+#include "gui/LumeNoteView.h"      // for LumeNoteView
 #include "model/Document.h"       // for Document
 #include "model/PageRef.h"        // for PageRef
 #include "model/XojPage.h"        // for XojPage

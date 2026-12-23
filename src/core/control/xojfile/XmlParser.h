@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Parses the uncompressed XML of .xoj / .xopp documents
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -48,17 +48,17 @@ private:
     /**
      * UTF-8 Roadmap
      *
-     * Most internals of Xournal++ still use or accept std::string in
+     * Most internals of LumeNote still use or accept std::string in
      * constructors. When that changes, you should directly retrieve
      * xoj::util::utf8_view types or their aliases below from getAttrib<T>()
      * functions instead of converting it after you already obtained a
-     * std::string_view or similar, as shown in parseXournalTag().
+     * std::string_view or similar, as shown in parseLumeNoteTag().
      */
     using c_string_utf8_view = XmlParserHelper::c_string_utf8_view;
     using string_utf8_view = XmlParserHelper::string_utf8_view;
 
     void parseUnknownTag(const XmlParserHelper::AttributeMap& attributeMap);
-    void parseXournalTag(const XmlParserHelper::AttributeMap& attributeMap);
+    void parseLumeNoteTag(const XmlParserHelper::AttributeMap& attributeMap);
     void parseMrWriterTag(const XmlParserHelper::AttributeMap& attributeMap);
     void parsePageTag(const XmlParserHelper::AttributeMap& attributeMap);
     void parseAudioTag(const XmlParserHelper::AttributeMap& attributeMap);
@@ -107,7 +107,7 @@ private:
     static constexpr EnumIndexedArray<ParsingEntry, xoj::xml_tags::Type> parsingTable{
             EnumIndexedArray<ParsingEntry, xoj::xml_tags::Type>::underlying_array_type{{
                     {&XmlParser::parseUnknownTag, {}, {}},                                           // TagType::UNKNOWN
-                    {&XmlParser::parseXournalTag, {}, &DocumentBuilderInterface::finalizeDocument},  // TagType::XOURNAL
+                    {&XmlParser::parseLumeNoteTag, {}, &DocumentBuilderInterface::finalizeDocument},  // TagType::LUMENOTE
                     {&XmlParser::parseMrWriterTag,
                      {},
                      &DocumentBuilderInterface::finalizeDocument},  // TagType::MRWRITER

@@ -21,10 +21,10 @@
 #include "control/zoom/ZoomControl.h"           // for ZoomControl
 #include "gui/Layout.h"                         // for Layout
 #include "gui/PageView.h"                       // for XojPageView
-#include "gui/XournalView.h"                    // for XournalView
-#include "gui/XournalppCursor.h"                // for XournalppCursor
+#include "gui/LumeNoteView.h"                    // for LumeNoteView
+#include "gui/LumeNoteCursor.h"                // for LumeNoteCursor
 #include "gui/scroll/ScrollHandling.h"          // for ScrollHandling
-#include "gui/widgets/XournalWidget.h"          // for GtkXournal
+#include "gui/widgets/LumeNoteWidget.h"          // for GtkLumeNote
 #include "model/Point.h"                        // for Point, Point::NO_PRES...
 #include "util/Assert.h"                        // for xoj_assert
 #include "util/Point.h"                         // for Point
@@ -68,7 +68,7 @@ void PenInputHandler::handleScrollEvent(InputEvent const& event) {
         this->scrollOffsetVector = this->scrollStartPosition - event.absolute;
 
         Util::execInUiThread([&]() {
-            this->inputContext->getXournal()->layout->scrollRelative(this->scrollOffsetVector.x,
+            this->inputContext->getLumeNote()->layout->scrollRelative(this->scrollOffsetVector.x,
                                                                      this->scrollOffsetVector.y);
 
             // Scrolling done, so reset our counters
@@ -111,10 +111,10 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
     this->penInWidget = true;
     this->sequenceStartPage = currentPage;
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkLumeNote* lumenote = this->inputContext->getLumeNote();
 
     // hand tool don't change the selection, so you can scroll e.g. with your touchscreen without remove the selection
-    bool changeSelection = xournal->selection && toolType != TOOL_HAND;
+    bool changeSelection = lumenote->selection && toolType != TOOL_HAND;
     if ((event.state & GDK_SHIFT_MASK)) {
         // When tap single selection is enabled
         if (toolHandler->supportsTapFilter() && inputContext->getSettings()->getStrokeFilterEnabled()) {
@@ -126,25 +126,25 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
         }
     }
     if (changeSelection) {
-        EditSelection* selection = xournal->selection;
+        EditSelection* selection = lumenote->selection;
 
         XojPageView* view = selection->getView();
         PositionInputData selectionPos = this->getInputDataRelativeToCurrentPage(view, event);
 
         // Check if event modifies selection instead of page
         CursorSelectionType selType =
-                selection->getSelectionTypeForPos(selectionPos.x, selectionPos.y, xournal->view->getZoom());
+                selection->getSelectionTypeForPos(selectionPos.x, selectionPos.y, lumenote->view->getZoom());
         if (selType) {
 
             if (selType == CURSOR_SELECTION_MOVE && modifier3) {
                 selection->copySelection();
             }
 
-            xournal->selection->mouseDown(selType, selectionPos.x, selectionPos.y);
+            lumenote->selection->mouseDown(selType, selectionPos.x, selectionPos.y);
             return true;
         }
         if (currentPage) {
-            xournal->view->clearSelection();
+            lumenote->view->clearSelection();
             changeTool(event);
             // stop early to prevent drawing when clicking outside of the selection with the intention of deselecting
             if (toolHandler->isDrawingTool()) {
@@ -167,7 +167,7 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
         this->scrollStartPosition = event.absolute;
     }
 
-    XournalppCursor* cursor = xournal->view->getCursor();
+    LumeNoteCursor* cursor = lumenote->view->getCursor();
     cursor->setMouseDown(true);
 
     // Forward event to page
@@ -295,7 +295,7 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkLumeNote* lumenote = this->inputContext->getLumeNote();
     ToolHandler* toolHandler = this->inputContext->getToolHandler();
 
     // If this is a drag starting outside the page area, we'd have set active tool to HAND.
@@ -314,28 +314,28 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
     bool isShiftDown = (event.state & GDK_SHIFT_MASK);
-    bool handleSelectionMove = xournal->selection != nullptr;
+    bool handleSelectionMove = lumenote->selection != nullptr;
 
-    if (xournal->selection && isSelectToolTypeSingleLayer(toolHandler->getToolType()) &&
-        !xournal->selection->isMoving()) {
+    if (lumenote->selection && isSelectToolTypeSingleLayer(toolHandler->getToolType()) &&
+        !lumenote->selection->isMoving()) {
         if (isShiftDown || this->deviceClassPressed) {
             handleSelectionMove = false;
             // Cursor mode to match the multiple-selection mode
-            xournal->view->getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
+            lumenote->view->getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
         }
     }
 
     if (handleSelectionMove) {
-        EditSelection* selection = xournal->selection;
+        EditSelection* selection = lumenote->selection;
         XojPageView* view = selection->getView();
 
         PositionInputData pos = this->getInputDataRelativeToCurrentPage(view, event);
 
-        if (xournal->selection->isMoving()) {
+        if (lumenote->selection->isMoving()) {
             selection->mouseMove(pos.x, pos.y, pos.isAltDown());
         } else if (!isShiftDown) {
-            CursorSelectionType selType = selection->getSelectionTypeForPos(pos.x, pos.y, xournal->view->getZoom());
-            xournal->view->getCursor()->setMouseSelectionType(selType);
+            CursorSelectionType selType = selection->getSelectionTypeForPos(pos.x, pos.y, lumenote->view->getZoom());
+            lumenote->view->getCursor()->setMouseSelectionType(selType);
         }
         return true;
     }
@@ -377,7 +377,7 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
     // Update the cursor
-    xournal->view->getCursor()->setInsidePage(currentPage != nullptr);
+    lumenote->view->getCursor()->setInsidePage(currentPage != nullptr);
 
     // Selections and single-page elements will always work on one page so we need to handle them differently
     if (this->sequenceStartPage && toolHandler->isSinglePageTool()) {
@@ -414,10 +414,10 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
 }
 
 auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
-    GtkXournal* xournal = inputContext->getXournal();
-    XournalppCursor* cursor = xournal->view->getCursor();
+    GtkLumeNote* lumenote = inputContext->getLumeNote();
+    LumeNoteCursor* cursor = lumenote->view->getCursor();
     ToolHandler* toolHandler = inputContext->getToolHandler();
-    EditSelection* selection = xournal->view->getSelection();
+    EditSelection* selection = lumenote->view->getSelection();
 
     cursor->setMouseDown(false);
 
@@ -429,7 +429,7 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
     if (toolHandler->supportsTapFilter()) {
         if (inputContext->getSettings()->getStrokeFilterEnabled()) {
             // Tapping/Clicking in the selection delete button should still delete the selection
-            cancelAction |= (event.state & GDK_SHIFT_MASK) && xournal->selection != nullptr && !selection->isDeleting();
+            cancelAction |= (event.state & GDK_SHIFT_MASK) && lumenote->selection != nullptr && !selection->isDeleting();
         }
     }
 
@@ -482,8 +482,8 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
     }
 
     // Reset the selection
-    EditSelection* tmpSelection = xournal->selection;
-    xournal->selection = nullptr;
+    EditSelection* tmpSelection = lumenote->selection;
+    lumenote->selection = nullptr;
     this->sequenceStartPage = nullptr;
 
     if (toolHandler->pointActiveToolToToolbarTool()) {
@@ -492,7 +492,7 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
 
     // we need this workaround so it's possible to select something with the middle button
     if (tmpSelection) {
-        xournal->view->setSelection(tmpSelection);
+        lumenote->view->setSelection(tmpSelection);
     }
 
     this->inputRunning = false;
@@ -576,8 +576,8 @@ void PenInputHandler::actionLeaveWindow(InputEvent const& event) {
 
             while (!this->penInWidget) {
                 Util::execInUiThread([&]() {
-                    GtkXournal* xournal = this->inputContext->getXournal();
-                    xournal->layout->scrollRelative(offsetX, offsetY);
+                    GtkLumeNote* lumenote = this->inputContext->getLumeNote();
+                    lumenote->layout->scrollRelative(offsetX, offsetY);
                 });
 
                 // sleep for half a second until we scroll again

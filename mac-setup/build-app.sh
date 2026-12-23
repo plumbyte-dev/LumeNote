@@ -24,7 +24,7 @@ cd "$(dirname "$0")" || exit
 
 # delete old app, if there
 echo "clean old app"
-rm -rf ./Xournal++.app
+rm -rf ./LumeNote.app
 
 echo "prepare gtk-mac-bundler"
 GTK_MAC_BUNDLER_VENV="$PWD"/gtk-mac-bundler-venv
@@ -76,12 +76,12 @@ echo "create package"
 export GTKDIR="$1/inst"
 [ ! -d "$GTKDIR" ] && echo "$GTKDIR doesn't exist!" && exit 1
 
-"$GTK_MAC_BUNDLER" xournalpp.bundle
+"$GTK_MAC_BUNDLER" lumenote.bundle
 
 echo "Replace Ctrl by Meta in mainmenubar.xml"
-sed -i -e 's/Ctrl/Meta/g' ./Xournal++.app/Contents/Resources/ui/mainmenubar.xml
+sed -i -e 's/Ctrl/Meta/g' ./LumeNote.app/Contents/Resources/ui/mainmenubar.xml
 
 echo "Create zip"
-zip --filesync -r Xournal++.zip Xournal++.app
+zip --filesync -r LumeNote.zip LumeNote.app
 
 echo "finished"

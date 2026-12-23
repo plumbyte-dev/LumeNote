@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Helper which allows to switch between Xournal++ icons and stock icons
+ * Helper which allows to switch between LumeNote icons and stock icons
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

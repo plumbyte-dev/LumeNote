@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The main Control
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -45,7 +45,7 @@ class FullscreenHandler;
 class Sidebar;
 class GladeSearchpath;
 class MetadataManager;
-class XournalppCursor;
+class LumeNoteCursor;
 class ToolbarDragDropHandler;
 class MetadataEntry;
 class MetadataCallbackData;
@@ -64,7 +64,7 @@ class ScrollHandler;
 class SearchBar;
 class Settings;
 class TextEditor;
-class XournalScheduler;
+class LumeNoteScheduler;
 class ZoomControl;
 class ToolMenuHandler;
 class XojFont;
@@ -291,7 +291,7 @@ public:
 
     void disableSidebarTmp(bool disabled);
 
-    XournalScheduler* getScheduler() const;
+    LumeNoteScheduler* getScheduler() const;
 
     void block(const std::string& name);
     void unblock();
@@ -313,7 +313,7 @@ public:
     ScrollHandler* getScrollHandler() const;
     PageRef getCurrentPage();
     size_t getCurrentPageNo() const;
-    XournalppCursor* getCursor() const;
+    LumeNoteCursor* getCursor() const;
     Sidebar* getSidebar() const;
     SearchBar* getSearchBar() const;
     AudioController* getAudioController() const;
@@ -355,7 +355,7 @@ public:
     void clipboardPasteEnabled(bool enabled) override;
     void clipboardPasteText(std::string text) override;
     void clipboardPasteImage(GdkPixbuf* img) override;
-    void clipboardPasteXournal(ObjectInputStream& in) override;
+    void clipboardPasteLumeNote(ObjectInputStream& in) override;
     void deleteSelection() override;
 
     void clipboardPaste(ElementPtr e);
@@ -499,7 +499,7 @@ private:
     /**
      * The cursor handler
      */
-    XournalppCursor* cursor;
+    LumeNoteCursor* cursor;
 
     /**
      * Timeout id: the timeout watches the changes and actualizes the previews from time to time
@@ -527,7 +527,7 @@ private:
     guint autosaveTimeout = 0;
     fs::path lastAutosaveFilename;
 
-    XournalScheduler* scheduler;
+    LumeNoteScheduler* scheduler;
 
     /**
      * State / Blocking attributes
@@ -554,7 +554,7 @@ private:
     std::unique_ptr<NavigationHistory> navHistory;
 
     /**
-     * Manage all Xournal++ plugins
+     * Manage all LumeNote plugins
      */
     PluginController* pluginController;
 

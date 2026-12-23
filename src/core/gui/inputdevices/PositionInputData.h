@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Base class for device input handling
  * Data to do an input
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

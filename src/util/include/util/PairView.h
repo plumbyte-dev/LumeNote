@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * C++20-like view to iterate on pairs of consecutive elements
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

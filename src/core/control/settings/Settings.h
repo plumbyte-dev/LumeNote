@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Xournal Settings
+ * LumeNote Settings
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -736,7 +736,7 @@ private:
     double cursorHighlightBorderWidth{};
 
     /**
-     * If stock icons are used instead of Xournal++ icons when available
+     * If stock icons are used instead of LumeNote icons when available
      */
     bool useStockIcons{};
 
@@ -1031,7 +1031,7 @@ private:
     Color activeSelectionColor{};
 
     /**
-     * The color for Xournal page background
+     * The color for LumeNote page background
      */
     Color backgroundColor{};
 

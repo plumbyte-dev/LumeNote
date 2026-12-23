@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Class for render and repaint pages
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -12,11 +12,11 @@
 #pragma once
 
 class XojPageView;
-class XournalView;
+class LumeNoteView;
 
 class RepaintHandler {
 public:
-    RepaintHandler(XournalView* xournal);
+    RepaintHandler(LumeNoteView* lumenote);
     virtual ~RepaintHandler();
 
 public:
@@ -34,5 +34,5 @@ public:
     void repaintPageBorder(const XojPageView* view);
 
 private:
-    XournalView* xournal;
+    LumeNoteView* lumenote;
 };

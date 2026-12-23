@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the LumeNote UnitTests
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -197,14 +197,14 @@ TEST(UtilPath, normalizeAssetPath) {
     EXPECT_TRUE(!p.empty());
 
     // symlinks are not resolved
-    if (!fs::exists("xournalpp-test-symlink")) {
-        fs::create_directory_symlink("../dir", "xournalpp-test-symlink");
-        p = Util::normalizeAssetPath("xournalpp-test-symlink/file.txt", "base",
+    if (!fs::exists("lumenote-test-symlink")) {
+        fs::create_directory_symlink("../dir", "lumenote-test-symlink");
+        p = Util::normalizeAssetPath("lumenote-test-symlink/file.txt", "base",
                                      Util::PathStorageMode::AS_RELATIVE_PATH);
-        EXPECT_EQ(std::u8string_view(u8"../xournalpp-test-symlink/file.txt"), p.u8string());
-        fs::remove("xournalpp-test-symlink");
+        EXPECT_EQ(std::u8string_view(u8"../lumenote-test-symlink/file.txt"), p.u8string());
+        fs::remove("lumenote-test-symlink");
     } else {
-        FAIL() << "File named \"xournalpp-test-symlink\" already exists";
+        FAIL() << "File named \"lumenote-test-symlink\" already exists";
     }
 
 #endif

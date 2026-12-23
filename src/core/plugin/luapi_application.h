@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Lua API, application library
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -42,13 +42,13 @@
 #include "gui/Layout.h"
 #include "gui/MainWindow.h"
 #include "gui/PageView.h"
-#include "gui/XournalView.h"
+#include "gui/LumeNoteView.h"
 #include "gui/dialog/FileChooserFiltersHelper.h"
 #include "gui/dialog/XojOpenDlg.h"  // for XojO...
 #include "gui/dialog/XojSaveDlg.h"  // for XojS...
 #include "gui/sidebar/Sidebar.h"
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
-#include "gui/widgets/XournalWidget.h"
+#include "gui/widgets/LumeNoteWidget.h"
 #include "model/Document.h"
 #include "model/Element.h"
 #include "model/Font.h"
@@ -127,7 +127,7 @@ static std::tuple<std::optional<std::string>,       // Error
     };
 
     if (type == "all") {
-        auto* selection = control->getWindow()->getXournal()->getSelection();
+        auto* selection = control->getWindow()->getLumeNote()->getSelection();
         auto* doc = control->getDocument();
         for (size_t i = 0; i < doc->getPageCount(); i++) {
             PageRef p = doc->getPage(i);
@@ -140,7 +140,7 @@ static std::tuple<std::optional<std::string>,       // Error
             }
         }
     } else if (type == "page") {
-        auto* selection = control->getWindow()->getXournal()->getSelection();
+        auto* selection = control->getWindow()->getLumeNote()->getSelection();
         PageRef p = control->getCurrentPage();
         size_t layerID = 1;  // Layer 0 is for background and is not listed here
         for (const Layer* l: p->getLayersView()) {
@@ -151,12 +151,12 @@ static std::tuple<std::optional<std::string>,       // Error
             layerID++;
         }
     } else if (type == "layer") {
-        auto* selection = control->getWindow()->getXournal()->getSelection();
+        auto* selection = control->getWindow()->getLumeNote()->getSelection();
         PageRef p = control->getCurrentPage();
         Layer* layer = p->getSelectedLayer();
         collectLayerElements(layer, selectionInsertionOrderForLayer(selection, p, layer), std::nullopt, std::nullopt);
     } else if (type == "selection") {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getLumeNote()->getSelection();
         if (sel) {
             auto v = sel->getElementsView();
             for (auto e = v.begin(); e != v.end(); ++e) {
@@ -498,7 +498,7 @@ static int applib_openDialog(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
 
     const std::string& pluginName = plugin->getName();
-    auto header = (error ? std::string("<b>Error in </b>") : "") + std::string("Xournal++ Plugin «") + pluginName + "»";
+    auto header = (error ? std::string("<b>Error in </b>") : "") + std::string("LumeNote Plugin «") + pluginName + "»";
 
     XojMsgBox::askQuestionWithMarkup(nullptr, header, msg, buttons, [cb, plugin](int response) {
         if (cb != "" && response >= 1) {
@@ -682,7 +682,7 @@ void lua_push_gvariant(lua_State* L, GVariant* state, const GVariantType* typeHi
 /***
  * Change the action's state, triggering callbacks. Actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
- * table of constants for consistency between different versions of Xournal++
+ * table of constants for consistency between different versions of LumeNote
  * @param action Action
  * @param state any
  *
@@ -720,7 +720,7 @@ static int applib_changeActionState(lua_State* L) {
  * Get the action's state. For actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) the return value should
  * be compared to the app.C table of constants for consistency between different
- * versions of Xournal++
+ * versions of LumeNote
  * @param action Action
  *
  * Example 1: if app.getActionState("select-tool") == app.C.Tool_text then
@@ -755,7 +755,7 @@ static int applib_getActionState(lua_State* L) {
 /***
  * Activate the action, triggering callbacks. Actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
- * table of constants for consistency between different versions of Xournal++
+ * table of constants for consistency between different versions of LumeNote
  * @param action Action
  * @param state nil | any
  *
@@ -1809,8 +1809,8 @@ static int applib_getTexts(lua_State* L) {
  *
  * local refs = app.addLinks{links={
  *   {
- *     text="Xournal++ Website",
- *     url="https://xournalpp.github.io",
+ *     text="LumeNote Website",
+ *     url="https://github.com/plumbyte-dev/LumeNote",
  *     alignment=app.C.Alignment_left,
  *     font={name="Noto Sans Mono Medium", size=8.0},
  *     color=0x1259b9,
@@ -1984,8 +1984,8 @@ static int applib_addLinks(lua_State* L) {
  * possible return value:
  * {
  *   {
- *     text = "Xournal++ Website",
- *     url  = "https://xournalpp.github.io",
+ *     text = "LumeNote Website",
+ *     url  = "https://github.com/plumbyte-dev/LumeNote",
  *     alignment = 0,  -- app.C.Alignment_left
  *     font = {
  *             name = "Noto Sans Mono Medium",
@@ -2596,7 +2596,7 @@ static void pushRectangleHelper(lua_State* L, xoj::util::Rectangle<double> rect)
  *      "y"      = number
  *   }
  *   -- bounds used for snapping (doesn't include padding and doesn't account to line width)
- *   -- for more information see https://github.com/xournalpp/xournalpp/pull/4359#issuecomment-1304395011
+ *   -- for more information see https://github.com/plumbyte-dev/LumeNote/pull/4359#issuecomment-1304395011
  *   "snappedBounds" = {
  *      "width"  = number
  *      "height" = number
@@ -2799,7 +2799,7 @@ static int applib_getToolInfo(lua_State* L) {
         lua_setfield(L, -2, "color");                                // insert
         // results in {font={name="fontname", size=0}, color=0x0}
     } else if (strcmp(mode, "selection") == 0) {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getLumeNote()->getSelection();
         if (!sel) {
             return luaL_error(L, "There is no selection! ");
         }
@@ -3710,8 +3710,8 @@ static int applib_addImages(lua_State* L) {
  *     {
  *         ["x"] = number,
  *         ["y"] = number,
- *         ["width"] = number,    (width when inserted into Xournal++)
- *         ["height"] = number,   (height when inserted into Xournal++)
+ *         ["width"] = number,    (width when inserted into LumeNote)
+ *         ["height"] = number,   (height when inserted into LumeNote)
  *         ["data"] = string,
  *         ["format"] = string,
  *         ["imageWidth"] = integer,
@@ -3848,8 +3848,8 @@ static int applib_getFolder(lua_State* L) {
 static int applib_clearSelection(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
     Control* control = plugin->getControl();
-    XournalView* xournal = control->getWindow()->getXournal();
-    xournal->clearSelection();
+    LumeNoteView* lumenote = control->getWindow()->getLumeNote();
+    lumenote->clearSelection();
     return 0;
 }
 
@@ -3869,9 +3869,9 @@ static int applib_addToSelection(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
     Control* control = plugin->getControl();
     PageRef page = control->getCurrentPage();
-    XournalView* xournal = control->getWindow()->getXournal();
-    EditSelection* sel = xournal->getSelection();
-    XojPageView* view = xournal->getViewFor(control->getCurrentPageNo());
+    LumeNoteView* lumenote = control->getWindow()->getLumeNote();
+    EditSelection* sel = lumenote->getSelection();
+    XojPageView* view = lumenote->getViewFor(control->getCurrentPageNo());
 
     std::unordered_set<void*> refs;
     // stack now contains: -1 => table
@@ -3898,7 +3898,7 @@ static int applib_addToSelection(lua_State* L) {
 
     auto newSel = sel ? SelectionFactory::addElementsFromActiveLayer(control, sel, insertionOrder) :
                         SelectionFactory::createFromElementsOnActiveLayer(control, page, view, insertionOrder);
-    xournal->setSelection(newSel.release());
+    lumenote->setSelection(newSel.release());
 
     return 0;
 }

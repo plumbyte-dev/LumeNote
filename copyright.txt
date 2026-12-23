@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Xournal++
-Upstream-Contact: https://github.com/xournalpp/xournalpp/issues/
-Source: https://github.com/xournalpp/xournalpp/
+Upstream-Name: LumeNote
+Upstream-Contact: https://github.com/plumbyte-dev/LumeNote/issues/
+Source: https://github.com/plumbyte-dev/LumeNote/
 
 Files: *
 Copyright: 2010-2021, Andreas Butti <andreas.butti@gmail.com>
@@ -21,40 +21,40 @@ Copyright: 2010-2021, Andreas Butti <andreas.butti@gmail.com>
            2021-2025, Benjamin Hennion <benjamin.hennion@wanadoo.fr>
            2021-2022, Henry Heino <personalizedrefrigerator@gmail.com>
 License: GPL-2+
-Comment: Source of truth https://github.com/xournalpp/xournalpp/graphs/contributors
+Comment: Source of truth https://github.com/plumbyte-dev/LumeNote/graphs/contributors
          For a full and detailed list of contributors refer to the git log.
 
 Files: src/core/control/xojfile/LoadHandlerHelper.cpp
        src/core/control/xojfile/LoadHandlerHelper.h
        src/core/gui/widgets/ZoomCallib.cpp
        src/core/gui/widgets/ZoomCallib.h
-Copyright: 2015, Xournal Team
+Copyright: 2015, LumeNote Team
 License: GPL-2+
 Comment: The files were committed by Andreas Butti initially who was active for both
-         Xournal and Xournal++
+         LumeNote and LumeNote
 
 Files: ui/iconsColor-dark/*
        ui/iconsColor-light/*
 Copyright: 2020, Nararyans R.I.
 License: GPL-3+
-Comment: Source for the licensing information is https://github.com/xournalpp/xournalpp/issues/3103#issuecomment-847043386.
+Comment: Source for the licensing information is https://github.com/plumbyte-dev/LumeNote/issues/3103#issuecomment-847043386.
          These icons where heavily inspired by https://github.com/elementary/icons
 
 Files: ui/iconsColor-light/hicolor/scalable/actions/xopp-Tselect-pdf-text-area.svg
 Copyright: 2021, aeghn
 License: GPL-3+
-Comment: See https://github.com/xournalpp/xournalpp/pull/3326
+Comment: See https://github.com/plumbyte-dev/LumeNote/pull/3326
 
 Files: ui/iconsColor-light/hicolor/scalable/actions/xopp-Tselect-pdf-text-hd.svg
 Copyright: 2021, aeghn
 License: GPL-3+
-Comment: See https://github.com/xournalpp/xournalpp/pull/3326
+Comment: See https://github.com/plumbyte-dev/LumeNote/pull/3326
 
 Files: ui/iconsLucide-light/*
        ui/iconsLucide-dark/*
 Copyright: 2020, Lucide Contributors
 License: ISC
-Comment: See https://github.com/xournalpp/xournalpp/pull/4039
+Comment: See https://github.com/plumbyte-dev/LumeNote/pull/4039
 
 Files: ui/iconsLucide-light/hicolor/scalable/actions/xopp-floating-toolbox.svg
        ui/iconsLucide-dark/hicolor/scalable/actions/xopp-floating-toolbox.svg
@@ -62,7 +62,7 @@ Files: ui/iconsLucide-light/hicolor/scalable/actions/xopp-floating-toolbox.svg
        ui/iconsLucide-dark/hicolor/scalable/actions/xopp-draw-spline.svg
 Copyright: 2022, Friedrich Schriewer <friedrich.schriewer@gmx.net>
 License: ISC
-Comment: See https://github.com/xournalpp/xournalpp/pull/4039
+Comment: See https://github.com/plumbyte-dev/LumeNote/pull/4039
 
 Files: ui/iconsColor-dark/hicolor/scalable/actions/xopp-setsquare.svg
        ui/iconsColor-dark/hicolor/scalable/actions/xopp-compass.svg
@@ -73,8 +73,8 @@ Files: ui/iconsColor-dark/hicolor/scalable/actions/xopp-setsquare.svg
 Copyright: 2022, Mario Franzbonenkamp
 License: CC-BY-SA-4.0
 
-Files: ui/pixmaps/com.github.xournalpp.xournalpp.svg
-       ui/pixmaps/com.github.xournalpp.xournalpp.png
+Files: ui/pixmaps/com.github.lumenote.lumenote.svg
+       ui/pixmaps/com.github.lumenote.lumenote.png
        ui/pixmaps/application-x-xojpp.svg
        ui/pixmaps/application-x-xopp.svg
        ui/pixmaps/application-x-xopt.svg
@@ -83,11 +83,11 @@ Files: ui/pixmaps/com.github.xournalpp.xournalpp.svg
        ui/pixmaps/xopt.svg
 Copyright: 2020, Luya Tshimbalanga <luya@fedoraproject.org>
 License: CC-BY-SA-4.0
-Comment: See https://github.com/xournalpp/xournalpp/issues/3103#issuecomment-844556592
+Comment: See https://github.com/plumbyte-dev/LumeNote/issues/3103#issuecomment-844556592
 
 Files: cmake/include/Copyright.txt
 Copyright: 2015, Marek Pikuła <marpirk@gmail.com>
-           Xournal++ team
+           LumeNote team
 License: BSD-3-clause
 
 Files: cmake/include/GitRepo.cmake
@@ -102,7 +102,7 @@ Files: cmake/find/Gettext.cmake
 Copyright: 2012-2013, Valama development team
 License: GPL-3+
 
-Files: resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in
+Files: resources-templates/com.github.lumenote.lumenote.appdata.xml.in
 Copyright: 2019, Tobias Mueller <tobiasmue@gnome.org>
 License: CC0-1.0
 

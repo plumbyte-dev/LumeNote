@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * constexpr strings for special values in XML used in .xoj and .xopp files
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

@@ -9,8 +9,8 @@
 #include "control/zoom/ZoomControl.h"  // for ZoomControl
 #include "gui/LinkPopover.h"           // for LinkPopover
 #include "gui/PageView.h"              // for PageView
-#include "gui/XournalView.h"           // for XournalView
-#include "gui/XournalppCursor.h"       // for XournalppCursor
+#include "gui/LumeNoteView.h"           // for LumeNoteView
+#include "gui/LumeNoteCursor.h"       // for LumeNoteCursor
 #include "gui/dialog/LinkDialog.h"     // for LinkDialog
 #include "model/Document.h"            // for Document
 #include "model/Link.h"                // for Link
@@ -26,7 +26,7 @@
 #include "view/overlays/LinkHighlightView.h"
 
 
-LinkHandler::LinkHandler(XournalView* view):
+LinkHandler::LinkHandler(LumeNoteView* view):
         view(view),
         control(view->getControl()),
         highlightPopover(std::make_unique<LinkPopover>(view, false)),

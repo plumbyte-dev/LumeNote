@@ -12,7 +12,7 @@
 #include "control/DeviceListHelper.h"                   // for getSourceMapping
 #include "control/ScrollHandler.h"                      // for ScrollHandler
 #include "control/actions/ActionDatabase.h"             // for ActionDatabase
-#include "control/jobs/XournalScheduler.h"              // for XournalScheduler
+#include "control/jobs/LumeNoteScheduler.h"              // for LumeNoteScheduler
 #include "control/layer/LayerController.h"              // for LayerController
 #include "control/settings/Settings.h"                  // for Settings
 #include "control/settings/SettingsEnums.h"             // for SCROLLBAR_HIDE_HO...
@@ -30,7 +30,7 @@
 #include "gui/toolbarMenubar/model/ToolbarData.h"       // for ToolbarData
 #include "gui/toolbarMenubar/model/ToolbarModel.h"      // for ToolbarModel
 #include "gui/widgets/SpinPageAdapter.h"                // for SpinPageAdapter
-#include "gui/widgets/XournalWidget.h"                  // for gtk_xournal_get_l...
+#include "gui/widgets/LumeNoteWidget.h"                  // for gtk_lumenote_get_l...
 #include "util/GListView.h"                             // for GListView, GListV...
 #include "util/GtkUtil.h"                               // for getWidgetDPI
 #include "util/PathUtil.h"                              // for getConfigFile
@@ -44,7 +44,7 @@
 
 #include "GladeSearchpath.h"     // for GladeSearchpath
 #include "ToolbarDefinitions.h"  // for TOOLBAR_DEFINITIO...
-#include "XournalView.h"         // for XournalView
+#include "LumeNoteView.h"         // for LumeNoteView
 #include "config-dev.h"          // for TOOLBAR_CONFIG
 #include "filesystem.h"          // for path, exists
 
@@ -72,7 +72,7 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
     mainContentWidget.reset(get("boxContents"), xoj::util::ref);
     sidebarWidget.reset(get("sidebar"), xoj::util::ref);
 
-    loadMainCSS(gladeSearchPath, "xournalpp.css");
+    loadMainCSS(gladeSearchPath, "lumenote.css");
 
     GtkOverlay* overlay = GTK_OVERLAY(get("mainOverlay"));
     this->pdfFloatingToolBox = std::make_unique<PdfFloatingToolbox>(this, overlay);
@@ -82,7 +82,7 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
         this->toolbarWidgets[i].reset(get(TOOLBAR_DEFINITIONS[i].guiName), xoj::util::ref);
     }
 
-    initXournalWidget();
+    initLumeNoteWidget();
 
     setSidebarVisible(control->getSettings()->isSidebarVisible());
 
@@ -306,19 +306,19 @@ void MainWindow::updateColorscheme() {
                                       this);
 }
 
-void MainWindow::initXournalWidget() {
-    winXournal = gtk_scrolled_window_new();
+void MainWindow::initLumeNoteWidget() {
+    winLumeNote = gtk_scrolled_window_new();
 
     setGtkTouchscreenScrollingForDeviceMapping();
 
-    gtk_box_append(GTK_BOX(get("boxContents")), winXournal);
+    gtk_box_append(GTK_BOX(get("boxContents")), winLumeNote);
 
-    scrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(winXournal));
+    scrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(winLumeNote));
 
-    this->xournal = std::make_unique<XournalView>(GTK_SCROLLED_WINDOW(winXournal), control, scrollHandling.get());
+    this->lumenote = std::make_unique<LumeNoteView>(GTK_SCROLLED_WINDOW(winLumeNote), control, scrollHandling.get());
 
-    control->getZoomControl()->initZoomHandler(this->window, winXournal, xournal.get(), control);
-    gtk_widget_show_all(winXournal);
+    control->getZoomControl()->initZoomHandler(this->window, winLumeNote, lumenote.get(), control);
+    gtk_widget_show_all(winLumeNote);
 }
 
 void MainWindow::setGtkTouchscreenScrollingForDeviceMapping() {
@@ -333,10 +333,10 @@ void MainWindow::setGtkTouchscreenScrollingEnabled(bool enabled) {
     if (!control->getSettings()->getGtkTouchInertialScrollingEnabled()) {
         enabled = false;
     }
-    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winXournal), enabled);
+    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winLumeNote), enabled);
 }
 
-auto MainWindow::getLayout() const -> Layout* { return this->xournal->getLayout(); }
+auto MainWindow::getLayout() const -> Layout* { return this->lumenote->getLayout(); }
 
 auto cancellable_cancel(GCancellable* cancel) -> bool {
     g_cancellable_cancel(cancel);
@@ -422,8 +422,8 @@ auto MainWindow::getControl() const -> Control* { return control; }
 
 void MainWindow::updateScrollbarSidebarPosition() {
     // Part 1: update scrollbar position
-    if (winXournal != nullptr) {
-        GtkScrolledWindow* scrolledWindow = GTK_SCROLLED_WINDOW(winXournal);
+    if (winLumeNote != nullptr) {
+        GtkScrolledWindow* scrolledWindow = GTK_SCROLLED_WINDOW(winLumeNote);
 
         ScrollbarHideType type = this->getControl()->getSettings()->getScrollbarHideType();
 
@@ -631,7 +631,7 @@ auto MainWindow::setFullscreen(bool enabled) const -> void {
 
 auto MainWindow::isDarkTheme() const -> bool { return this->darkMode; }
 
-auto MainWindow::getXournal() const -> XournalView* { return xournal.get(); }
+auto MainWindow::getLumeNote() const -> LumeNoteView* { return lumenote.get(); }
 
 auto MainWindow::windowMaximizedCallback(GObject* window, GParamSpec*, MainWindow* win) -> void {
     win->setMaximized(gtk_window_is_maximized(GTK_WINDOW(window)));

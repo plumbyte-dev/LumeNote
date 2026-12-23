@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Navigation history for jumping back/forward between document positions
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

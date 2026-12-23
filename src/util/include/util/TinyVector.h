@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A tiny vector stored in the stack, with a small maximal size
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

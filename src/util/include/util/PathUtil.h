@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Helper for reading / writing files
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -49,7 +49,7 @@ namespace Util {
 /**
  * @return true if this file has .xopp or .xoj extension
  */
-[[maybe_unused]] [[nodiscard]] bool hasXournalFileExt(const fs::path& path);
+[[maybe_unused]] [[nodiscard]] bool hasLumeNoteFileExt(const fs::path& path);
 
 /**
  * @return true if this file has a pdf extension
@@ -70,7 +70,7 @@ namespace Util {
 [[nodiscard]] bool isAbsolute(const fs::path& path);
 
 /**
- * Clear the xournal extensions ignoring case (.xoj, .xopp)
+ * Clear the lumenote extensions ignoring case (.xoj, .xopp)
  *
  * @param ext An extension to clear additionally, eg .pdf (would also clear
  *  .PDF.xopp etc.)
@@ -121,7 +121,7 @@ private:
 
 enum class PathStorageMode { AS_ABSOLUTE_PATH, AS_RELATIVE_PATH };
 /**
- * A Xournalpp file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
+ * A LumeNote file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
  * to a string destined for storage (e.g. in a .xopp file).
  *
  * If mode == ABSOLUTE, the path is made absolute before being converted to string

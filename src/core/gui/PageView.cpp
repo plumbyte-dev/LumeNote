@@ -25,7 +25,7 @@
 #include "control/Tool.h"                           // for Tool
 #include "control/ToolEnums.h"                      // for DRAWING_TYPE_SPLINE
 #include "control/ToolHandler.h"                    // for ToolHandler
-#include "control/jobs/XournalScheduler.h"          // for XournalScheduler
+#include "control/jobs/LumeNoteScheduler.h"          // for LumeNoteScheduler
 #include "control/layer/LayerController.h"          // for LayerControl
 #include "control/settings/Settings.h"              // for Settings
 #include "control/tools/ArrowHandler.h"             // for ArrowHandler
@@ -89,8 +89,8 @@
 
 #include "PageViewFindObjectHelper.h"  // for SelectObject, Pla...
 #include "RepaintHandler.h"            // for RepaintHandler
-#include "XournalView.h"               // for XournalView
-#include "XournalppCursor.h"           // for XournalppCursor
+#include "LumeNoteView.h"               // for LumeNoteView
+#include "LumeNoteCursor.h"           // for LumeNoteCursor
 #include "filesystem.h"                // for path
 
 class OverlayBase;
@@ -98,13 +98,13 @@ class OverlayBase;
 using std::string;
 using xoj::util::Rectangle;
 
-XojPageView::XojPageView(XournalView* xournal, const PageRef& page):
+XojPageView::XojPageView(LumeNoteView* lumenote, const PageRef& page):
         page(page),
-        xournal(xournal),
-        settings(xournal->getControl()->getSettings()),
-        eraser(std::make_unique<EraseHandler>(xournal->getControl()->getUndoRedoHandler(),
-                                              xournal->getControl()->getDocument(), this->page,
-                                              xournal->getControl()->getToolHandler(), this)),
+        lumenote(lumenote),
+        settings(lumenote->getControl()->getSettings()),
+        eraser(std::make_unique<EraseHandler>(lumenote->getControl()->getUndoRedoHandler(),
+                                              lumenote->getControl()->getDocument(), this->page,
+                                              lumenote->getControl()->getToolHandler(), this)),
         oldtext(nullptr) {
     this->registerToHandler(this->page);
 }
@@ -112,7 +112,7 @@ XojPageView::XojPageView(XournalView* xournal, const PageRef& page):
 XojPageView::~XojPageView() {
     this->unregisterFromHandler();
 
-    this->xournal->getControl()->getScheduler()->removePage(this);
+    this->lumenote->getControl()->getScheduler()->removePage(this);
 
     this->overlayViews.clear();
     endText();
@@ -150,7 +150,7 @@ auto XojPageView::searchTextOnPage(const std::string& text, size_t index, size_t
         auto pNr = this->page->getPdfPageNr();
         XojPdfPageSPtr pdf = nullptr;
         if (pNr != npos) {
-            Document* doc = xournal->getControl()->getDocument();
+            Document* doc = lumenote->getControl()->getDocument();
 
             doc->lock_shared();
             pdf = doc->getPdfPage(pNr);
@@ -173,8 +173,8 @@ void XojPageView::endText() { this->textEditor.reset(); }
 void XojPageView::endLink() { this->linkHandler.reset(); }
 
 void XojPageView::startText(double x, double y) {
-    this->xournal->endTextAllPages(this);
-    this->xournal->getControl()->getSearchBar()->showSearchBar(false);
+    this->lumenote->endTextAllPages(this);
+    this->lumenote->getControl()->getSearchBar()->showSearchBar(false);
 
     if (this->textEditor != nullptr) {
         if (!this->textEditor->isEventInEditor(x, y)) {
@@ -185,15 +185,15 @@ void XojPageView::startText(double x, double y) {
     }
 
     if (this->textEditor == nullptr) {
-        this->textEditor = std::make_unique<TextEditor>(xournal->getControl(), page, xournal->getWidget(), x, y);
+        this->textEditor = std::make_unique<TextEditor>(lumenote->getControl(), page, lumenote->getWidget(), x, y);
         this->overlayViews.emplace_back(std::make_unique<xoj::view::TextEditionView>(this->textEditor.get(), this));
     }
 }
 
 void XojPageView::startLink() {
-    this->xournal->endLinkAllPages(this);
+    this->lumenote->endLinkAllPages(this);
     if (this->linkHandler == nullptr) {
-        this->linkHandler = std::make_unique<LinkHandler>(xournal);
+        this->linkHandler = std::make_unique<LinkHandler>(lumenote);
         this->overlayViews.emplace_back(this->linkHandler->createView(this));
     }
 }
@@ -212,7 +212,7 @@ static void eraseViewsOf(std::vector<std::unique_ptr<xoj::view::OverlayView>>& v
 }
 
 auto XojPageView::addsToSelection(const PositionInputData& pos) const -> bool {
-    const EditSelection* selection = xournal->getSelection();
+    const EditSelection* selection = lumenote->getSelection();
     return pos.isShiftDown() && selection && selection->getSourcePage() == this->page;
 }
 
@@ -236,7 +236,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     }
     currentSequenceDeviceId = pos.deviceId;
 
-    Control* control = xournal->getControl();
+    Control* control = lumenote->getControl();
 
     if (!this->selected) {
         control->firePageSelected(this->page);
@@ -251,11 +251,11 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         return false;
     }
 
-    double zoom = xournal->getZoom();
+    double zoom = lumenote->getZoom();
     x /= zoom;
     y /= zoom;
 
-    XournalppCursor* cursor = xournal->getCursor();
+    LumeNoteCursor* cursor = lumenote->getCursor();
     cursor->setMouseDown(true);
 
     if (((h->getToolType() == TOOL_PEN || h->getToolType() == TOOL_HIGHLIGHTER) &&
@@ -264,7 +264,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
 
         if (this->inputHandler) {
             /**
-             * Due to https://github.com/xournalpp/xournalpp/issues/4377
+             * Due to https://github.com/plumbyte-dev/LumeNote/issues/4377
              * some devices under some configurations can start an action while another one has already started
              * This is a workaround to avoid mem leaks and segfaults
              * This `if` statement can probably be replaced by an `assert` once #4377 is fixed
@@ -274,7 +274,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
             this->inputHandler.reset();
         }
 
-        Control* control = this->xournal->getControl();
+        Control* control = this->lumenote->getControl();
         switch (h->getDrawingType()) {
             case DRAWING_TYPE_LINE:
                 this->inputHandler = std::make_unique<RulerHandler>(control, getPage());
@@ -303,7 +303,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     } else if ((h->getToolType() == TOOL_PEN || h->getToolType() == TOOL_HIGHLIGHTER) &&
                h->getDrawingType() == DRAWING_TYPE_SPLINE) {
         if (!this->inputHandler) {
-            this->inputHandler = std::make_unique<SplineHandler>(this->xournal->getControl(), getPage());
+            this->inputHandler = std::make_unique<SplineHandler>(this->lumenote->getControl(), getPage());
             this->inputHandler->onButtonPressEvent(pos, zoom);
             this->overlayViews.emplace_back(this->inputHandler->createView(this));
         } else {
@@ -325,8 +325,8 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
             control->getUndoRedoHandler()->addUndoAction(this->verticalSpace->finalize());
             this->verticalSpace.reset();
         }
-        auto* zoomControl = this->getXournal()->getControl()->getZoomControl();
-        this->verticalSpace = std::make_unique<VerticalToolHandler>(this->page, this->getXournal()->getControl(), y,
+        auto* zoomControl = this->getLumeNote()->getControl()->getZoomControl();
+        this->verticalSpace = std::make_unique<VerticalToolHandler>(this->page, this->getLumeNote()->getControl(), y,
                                                                     pos.isControlDown());
         this->overlayViews.emplace_back(this->verticalSpace->createView(this, zoomControl, this->settings));
     } else if (h->getToolType() == TOOL_SELECT_RECT || h->getToolType() == TOOL_SELECT_REGION ||
@@ -413,7 +413,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
                 auto& status = *play.playbackStatus;
                 if (!status.success) {
                     string message = FS(_F("Unable to play audio recording {1}") % status.filename.u8string());
-                    XojMsgBox::showErrorToUser(this->xournal->getControl()->getGtkWindow(), message);
+                    XojMsgBox::showErrorToUser(this->lumenote->getControl()->getGtkWindow(), message);
                 }
             }
         }
@@ -435,7 +435,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
 }
 
 auto XojPageView::onButtonClickEvent(const PositionInputData& pos) -> bool {
-    Control* control = xournal->getControl();
+    Control* control = lumenote->getControl();
     double x = pos.x;
     double y = pos.y;
 
@@ -455,18 +455,18 @@ auto XojPageView::onButtonClickEvent(const PositionInputData& pos) -> bool {
 auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool {
     // This method assumes that it is called after onButtonPressEvent but before
     // onButtonReleaseEvent
-    double zoom = this->xournal->getZoom();
+    double zoom = this->lumenote->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
     if (x < 0 || y < 0) {
         return false;
     }
 
-    ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+    ToolHandler* toolHandler = this->lumenote->getControl()->getToolHandler();
     ToolType toolType = toolHandler->getToolType();
     DrawingType drawingType = toolHandler->getDrawingType();
 
-    EditSelection* selection = xournal->getSelection();
+    EditSelection* selection = lumenote->getSelection();
     bool hasNoModifiers = !pos.isShiftDown() && !pos.isControlDown();
 
     if (hasNoModifiers && selection != nullptr) {
@@ -484,7 +484,7 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
             const Element* object = *it;
             ElementType elemType = object->getType();
             if (elemType == ELEMENT_TEXT) {
-                this->xournal->clearSelection();
+                this->lumenote->clearSelection();
                 toolHandler->selectTool(TOOL_TEXT);
                 toolHandler->fireToolChanged();
                 // Simulate a button press; there's too many things that we
@@ -503,7 +503,7 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
         this->startText(x, y);
         this->textEditor->selectAtCursor(TextEditor::SelectType::WORD);
     } else if (toolType == TOOL_SELECT_PDF_TEXT_LINEAR || toolType == TOOL_SELECT_PDF_TEXT_RECT) {
-        auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+        auto* pdfToolbox = this->lumenote->getControl()->getWindow()->getPdfToolbox();
         if (auto* selection = pdfToolbox->getSelection()) {
             pdfToolbox->selectionStyle = XojPdfPageSelectionStyle::Word;
             selection->currentPos(x, y, pdfToolbox->selectionStyle);
@@ -524,21 +524,21 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
 auto XojPageView::onButtonTriplePressEvent(const PositionInputData& pos) -> bool {
     // This method assumes that it is called after onButtonDoubleEvent but before
     // onButtonReleaseEvent
-    double zoom = this->xournal->getZoom();
+    double zoom = this->lumenote->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
     if (x < 0 || y < 0) {
         return false;
     }
 
-    ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+    ToolHandler* toolHandler = this->lumenote->getControl()->getToolHandler();
     ToolType toolType = toolHandler->getToolType();
 
     if (toolType == TOOL_TEXT) {
         this->startText(x, y);
         this->textEditor->selectAtCursor(TextEditor::SelectType::PARAGRAPH);
     } else if (toolType == TOOL_SELECT_PDF_TEXT_LINEAR || toolType == TOOL_SELECT_PDF_TEXT_RECT) {
-        auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+        auto* pdfToolbox = this->lumenote->getControl()->getWindow()->getPdfToolbox();
         if (auto* selection = pdfToolbox->getSelection()) {
             pdfToolbox->selectionStyle = XojPdfPageSelectionStyle::Line;
             selection->currentPos(x, y, pdfToolbox->selectionStyle);
@@ -553,12 +553,12 @@ auto XojPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
         return false;
     }
 
-    double zoom = xournal->getZoom();
+    double zoom = lumenote->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
 
-    ToolHandler* h = xournal->getControl()->getToolHandler();
-    auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+    ToolHandler* h = lumenote->getControl()->getToolHandler();
+    auto* pdfToolbox = this->lumenote->getControl()->getWindow()->getPdfToolbox();
 
     if (this->inputHandler && this->inputHandler->onMotionNotifyEvent(pos, zoom)) {
         // input handler used this event
@@ -571,7 +571,7 @@ auto XojPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
     } else if (this->verticalSpace) {
         this->verticalSpace->currentPos(x, y);
     } else if (this->textEditor) {
-        XournalppCursor* cursor = getXournal()->getCursor();
+        LumeNoteCursor* cursor = getLumeNote()->getCursor();
         cursor->setInvisible(false);
 
         this->textEditor->mouseMoved(x, y);
@@ -630,10 +630,10 @@ void XojPageView::onTapEvent(const PositionInputData& pos) {
         return;
     }
 
-    auto* settings = xournal->getControl()->getSettings();
+    auto* settings = lumenote->getControl()->getSettings();
     bool doAction = settings->getDoActionOnStrokeFiltered();
     if (settings->getTrySelectOnStrokeFiltered()) {
-        double zoom = xournal->getZoom();
+        double zoom = lumenote->getZoom();
         SelectObject select(this);
         if (addsToSelection(pos)) {
             if (select.atAggregate(pos.x / zoom, pos.y / zoom)) {
@@ -654,10 +654,10 @@ void XojPageView::onTapEvent(const PositionInputData& pos) {
 
 auto XojPageView::showPdfToolbox(const PositionInputData& pos) -> void {
     // Convert to the widget-coordinate system
-    auto p = xoj::util::Point{pos.x, pos.y} - this->xournal->getScrollHandling()->getPosition();
+    auto p = xoj::util::Point{pos.x, pos.y} - this->lumenote->getScrollHandling()->getPosition();
     auto q = xoj::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
 
-    this->getXournal()->getControl()->getWindow()->getPdfToolbox()->show(q.x, q.y);
+    this->getLumeNote()->getControl()->getWindow()->getPdfToolbox()->show(q.x, q.y);
 }
 
 void XojPageView::deleteView(xoj::view::OverlayView* view) {
@@ -669,15 +669,15 @@ void XojPageView::deleteView(xoj::view::OverlayView* view) {
 }
 
 auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
-    double zoom = xournal->getZoom();
+    double zoom = lumenote->getZoom();
     auto x = round_cast<int>(pos.x / zoom);
     auto y = round_cast<int>(pos.y / zoom);
 
     if (this->startEditingOnButtonRelease) {
         this->startEditingOnButtonRelease = false;
-        if (this->xournal->getSelection()) {
-            this->xournal->clearSelection();
-            ToolHandler* h = this->xournal->getControl()->getToolHandler();
+        if (this->lumenote->getSelection()) {
+            this->lumenote->clearSelection();
+            ToolHandler* h = this->lumenote->getControl()->getToolHandler();
             h->selectTool(TOOL_LINK);
             h->fireToolChanged();
         }
@@ -691,10 +691,10 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
     }
     currentSequenceDeviceId.reset();
 
-    Control* control = xournal->getControl();
+    Control* control = lumenote->getControl();
 
     if (this->inputHandler) {
-        double zoom = xournal->getZoom();
+        double zoom = lumenote->getZoom();
         this->inputHandler->onButtonReleaseEvent(pos, zoom);
 
         ToolHandler* h = control->getToolHandler();
@@ -705,7 +705,7 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
         }
     } else if (auto tt = control->getToolHandler()->getToolType();
                this->laserPointer && (tt == TOOL_LASER_POINTER_PEN || tt == TOOL_LASER_POINTER_HIGHLIGHTER)) {
-        this->laserPointer->onButtonReleaseEvent(pos, xournal->getZoom());
+        this->laserPointer->onButtonReleaseEvent(pos, lumenote->getZoom());
     } else if (control->getToolHandler()->getToolType() == TOOL_LINK) {
         startLink();
         this->linkHandler->select(this->getPage(), x, y, pos.isControlDown(), this);
@@ -713,24 +713,24 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
 
     if (this->inEraser) {
         this->inEraser = false;
-        Document* doc = this->xournal->getControl()->getDocument();
+        Document* doc = this->lumenote->getControl()->getDocument();
         doc->lock();
         this->eraser->finalize();
         doc->unlock();
     }
     if (this->inLatex) {
         this->inLatex = false;
-        const double zoom = xournal->getZoom();
+        const double zoom = lumenote->getZoom();
         LatexController::insertLatex(this->page, control, pos.x / zoom, pos.y / zoom);
     }
     if (this->inLatexDoubleClick) {
         this->inLatexDoubleClick = false;
-        this->xournal->clearSelection();
-        const double zoom = xournal->getZoom();
-        ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+        this->lumenote->clearSelection();
+        const double zoom = lumenote->getZoom();
+        ToolHandler* toolHandler = this->lumenote->getControl()->getToolHandler();
         toolHandler->selectTool(TOOL_LATEX);
         toolHandler->fireToolChanged();
-        LatexController::insertLatex(this->page, this->xournal->getControl(), pos.x / zoom, pos.y / zoom);
+        LatexController::insertLatex(this->page, this->lumenote->getControl(), pos.x / zoom, pos.y / zoom);
     }
 
     if (this->verticalSpace) {
@@ -748,9 +748,9 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
 
     ToolType toolType = control->getToolHandler()->getActiveTool()->getToolType();
     if (xoj::tool::isPdfSelectionTool(toolType)) {
-        const double zoom = xournal->getZoom();
+        const double zoom = lumenote->getZoom();
         // Attempt PDF selection
-        auto& pdfDoc = this->xournal->getDocument()->getPdfDocument();
+        auto& pdfDoc = this->lumenote->getDocument()->getPdfDocument();
         if (this->getPage()->getPdfPageNr() != npos) {
             auto page = pdfDoc.getPage(this->getPage()->getPdfPageNr());
 
@@ -766,20 +766,20 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
         size_t layerOfFinalizedSel = this->selector->finalize(this->page, aggregate, control->getDocument());
 
         if (layerOfFinalizedSel) {
-            xournal->setSelection([&]() {
+            lumenote->setSelection([&]() {
                 if (aggregate) {
                     // Aggregate selection
                     auto sel = selector->releaseElements();
-                    return SelectionFactory::addElementsFromActiveLayer(control, xournal->getSelection(), sel);
+                    return SelectionFactory::addElementsFromActiveLayer(control, lumenote->getSelection(), sel);
                 } else {
                     // if selection->multiLayer == true, the selected objects might be on another layer
-                    xournal->getControl()->getLayerController()->switchToLay(layerOfFinalizedSel);
+                    lumenote->getControl()->getLayerController()->switchToLay(layerOfFinalizedSel);
                     return SelectionFactory::createFromElementsOnActiveLayer(control, page, this,
                                                                              selector->releaseElements());
                 }
             }()
                                           .release());
-        } else if (const double zoom = xournal->getZoom(); selector->userTapped(zoom)) {
+        } else if (const double zoom = lumenote->getZoom(); selector->userTapped(zoom)) {
             if (aggregate) {
                 SelectObject(this).atAggregate(pos.x / zoom, pos.y / zoom);
             } else {
@@ -838,7 +838,7 @@ auto XojPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
     }
 
     if (this->inputHandler && this->inputHandler->onKeyReleaseEvent(event)) {
-        DrawingType drawingType = this->xournal->getControl()->getToolHandler()->getDrawingType();
+        DrawingType drawingType = this->lumenote->getControl()->getToolHandler()->getDrawingType();
         if (drawingType == DRAWING_TYPE_SPLINE) {  // Spline drawing has been finalized
             if (this->inputHandler) {
                 xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
@@ -859,14 +859,14 @@ auto XojPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
 void XojPageView::rerenderPage(bool sizeChanged) {
     this->rerenderComplete = true;
     this->sizeChanged = sizeChanged;
-    this->xournal->getControl()->getScheduler()->addRerenderPage(this);
+    this->lumenote->getControl()->getScheduler()->addRerenderPage(this);
 }
 
-void XojPageView::repaintPage() const { xournal->getRepaintHandler()->repaintPage(this); }
+void XojPageView::repaintPage() const { lumenote->getRepaintHandler()->repaintPage(this); }
 
 void XojPageView::repaintArea(double x1, double y1, double x2, double y2) const {
-    double zoom = xournal->getZoom();
-    xournal->getRepaintHandler()->repaintPageArea(this, floor_cast<int>(x1 * zoom), floor_cast<int>(y1 * zoom),
+    double zoom = lumenote->getZoom();
+    lumenote->getRepaintHandler()->repaintPageArea(this, floor_cast<int>(x1 * zoom), floor_cast<int>(y1 * zoom),
                                                   ceil_cast<int>(x2 * zoom), ceil_cast<int>(y2 * zoom));
 }
 
@@ -894,12 +894,12 @@ void XojPageView::deleteOverlayView(xoj::view::OverlayView* v, const Range& rg) 
     }
 }
 
-double XojPageView::getZoom() const { return xournal->getZoom(); }
+double XojPageView::getZoom() const { return lumenote->getZoom(); }
 
-ZoomControl* XojPageView::getZoomControl() const { return this->getXournal()->getControl()->getZoomControl(); }
+ZoomControl* XojPageView::getZoomControl() const { return this->getLumeNote()->getControl()->getZoomControl(); }
 
 Range XojPageView::getVisiblePart() const {
-    std::unique_ptr<xoj::util::Rectangle<double>> rect(xournal->getVisibleRect(this));
+    std::unique_ptr<xoj::util::Rectangle<double>> rect(lumenote->getVisibleRect(this));
     if (rect) {
         return Range(*rect);
     }
@@ -915,13 +915,13 @@ cairo_operator_t XojPageView::getHighlighterOperator() const { return page->getH
 auto XojPageView::toWidgetCoordinates(const xoj::util::Point<double>& q) const -> xoj::util::Point<double> {
     double zoom = this->getZoom();
     auto p = this->getPixelPosition();
-    auto scrollDelta = this->getXournal()->getScrollHandling()->getPosition();
+    auto scrollDelta = this->getLumeNote()->getScrollHandling()->getPosition();
     return {q.x * zoom + p.x - scrollDelta.x, q.y * zoom + p.y - scrollDelta.y};
 }
 auto XojPageView::toWidgetCoordinates(const xoj::util::Rectangle<double>& r) const -> xoj::util::Rectangle<double> {
     double zoom = this->getZoom();
     auto p = this->getPixelPosition();
-    auto scrollDelta = this->getXournal()->getScrollHandling()->getPosition();
+    auto scrollDelta = this->getLumeNote()->getScrollHandling()->getPosition();
     return {r.x * zoom + p.x - scrollDelta.x, r.y * zoom + p.y - scrollDelta.y, r.width * zoom, r.height * zoom};
 }
 
@@ -948,15 +948,15 @@ void XojPageView::rerenderRect(double x, double y, double width, double height) 
     this->rerenderRects.push_back(rect);
     this->repaintRectMutex.unlock();
 
-    this->xournal->getControl()->getScheduler()->addRerenderPage(this);
+    this->lumenote->getControl()->getScheduler()->addRerenderPage(this);
 }
 
 void XojPageView::setSelected(bool selected) {
     this->selected = selected;
 
     if (selected) {
-        this->xournal->requestFocus();
-        this->xournal->getRepaintHandler()->repaintPageBorder(this);
+        this->lumenote->requestFocus();
+        this->lumenote->getRepaintHandler()->repaintPageBorder(this);
     } else {
         this->endSpline();
     }
@@ -1044,7 +1044,7 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
         } else {
             size_t pdfPage = dest->getPdfPage();
 
-            Document* doc = xournal->getControl()->getDocument();
+            Document* doc = lumenote->getControl()->getDocument();
             doc->lock_shared();
             const size_t pageId = doc->findPdfPage(pdfPage);
             doc->unlock_shared();
@@ -1065,7 +1065,7 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
                                       GtkWidget* popover;
                                       std::tie(self, dest, popover) = *static_cast<State*>(state);
 
-                                      self->getXournal()->getControl()->getScrollHandler()->scrollToLinkDest(*dest);
+                                      self->getLumeNote()->getControl()->getScrollHandler()->scrollToLinkDest(*dest);
                                       gtk_popover_popdown(GTK_POPOVER(popover));
                                   }),
                                   new State(this, dest, popover), xoj::util::closure_notify_cb<State>,
@@ -1081,13 +1081,13 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
 }
 
 GtkWidget* XojPageView::makePopover(const XojPdfRectangle& rect, GtkWidget* child) {
-    double zoom = xournal->getZoom();
+    double zoom = lumenote->getZoom();
 
-    GtkWidget* popover = gtk_popover_new(this->getXournal()->getWidget());
+    GtkWidget* popover = gtk_popover_new(this->getLumeNote()->getWidget());
     gtk_popover_set_child(GTK_POPOVER(popover), child);
 
     auto p = getPixelPosition();
-    auto q = this->getXournal()->getScrollHandling()->getPosition();
+    auto q = this->getLumeNote()->getScrollHandling()->getPosition();
     auto x = floor_cast<int>(p.x - q.x + rect.x1 * zoom);
     auto y = floor_cast<int>(p.y - q.y + rect.y1 * zoom);
     auto w = ceil_cast<int>((rect.x2 - rect.x1) * zoom);
@@ -1102,7 +1102,7 @@ GtkWidget* XojPageView::makePopover(const XojPdfRectangle& rect, GtkWidget* chil
 
 auto XojPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
 
-    double zoom = xournal->getZoom();
+    double zoom = lumenote->getZoom();
     xoj::util::CairoSaveGuard saveGuard(cr);
     cairo_scale(cr, zoom, zoom);
 
@@ -1148,25 +1148,25 @@ auto XojPageView::getSelectionColor() -> GdkRGBA { return Util::rgb_to_GdkRGBA(s
 auto XojPageView::getTextEditor() -> TextEditor* { return textEditor.get(); }
 
 auto XojPageView::getPixelPosition() const -> xoj::util::Point<int> {
-    return this->xournal->getLayout()->getPixelCoordinatesOfEntry(this->gridCoordinates);
+    return this->lumenote->getLayout()->getPixelCoordinatesOfEntry(this->gridCoordinates);
 }
 
 auto XojPageView::getPage() const -> const PageRef { return page; }
 
-auto XojPageView::getXournal() const -> XournalView* { return this->xournal; }
+auto XojPageView::getLumeNote() const -> LumeNoteView* { return this->lumenote; }
 
 auto XojPageView::getDisplayWidth() const -> int {
-    return round_cast<int>(this->page->getWidth() * this->xournal->getZoom());
+    return round_cast<int>(this->page->getWidth() * this->lumenote->getZoom());
 }
 
 auto XojPageView::getDisplayHeight() const -> int {
-    return round_cast<int>(this->page->getHeight() * this->xournal->getZoom());
+    return round_cast<int>(this->page->getHeight() * this->lumenote->getZoom());
 }
 
-auto XojPageView::getDisplayWidthDouble() const -> double { return this->page->getWidth() * this->xournal->getZoom(); }
+auto XojPageView::getDisplayWidthDouble() const -> double { return this->page->getWidth() * this->lumenote->getZoom(); }
 
 auto XojPageView::getDisplayHeightDouble() const -> double {
-    return this->page->getHeight() * this->xournal->getZoom();
+    return this->page->getHeight() * this->lumenote->getZoom();
 }
 
 void XojPageView::rectChanged(Rectangle<double>& rect) { rerenderRect(rect.x, rect.y, rect.width, rect.height); }
@@ -1201,10 +1201,10 @@ void XojPageView::elementsChanged(const std::vector<const Element*>& elements, c
 
 void XojPageView::showFloatingToolbox(const PositionInputData& pos) {
     // Convert to the widget-coordinate system
-    auto p = xoj::util::Point{pos.x, pos.y} - this->xournal->getScrollHandling()->getPosition();
+    auto p = xoj::util::Point{pos.x, pos.y} - this->lumenote->getScrollHandling()->getPosition();
     auto q = xoj::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
 
-    this->getXournal()->getControl()->getWindow()->getFloatingToolbox()->show(q.x, q.y);
+    this->getLumeNote()->getControl()->getWindow()->getFloatingToolbox()->show(q.x, q.y);
 }
 
 void XojPageView::setGridCoordinates(xoj::util::Point<int> coords) { this->gridCoordinates = coords; }

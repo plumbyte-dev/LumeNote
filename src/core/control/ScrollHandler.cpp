@@ -7,7 +7,7 @@
 #include "control/NavigationHistory.h"    // for NavigationHistory
 #include "control/zoom/ZoomControl.h"     // for ZoomControl
 #include "gui/MainWindow.h"               // for MainWindow
-#include "gui/XournalView.h"              // for XournalView
+#include "gui/LumeNoteView.h"              // for LumeNoteView
 #include "gui/sidebar/Sidebar.h"          // for Sidebar
 #include "gui/widgets/SpinPageAdapter.h"  // for SpinPageAdapter
 #include "model/Document.h"               // for Document
@@ -23,13 +23,13 @@ ScrollHandler::~ScrollHandler() = default;
 
 void ScrollHandler::goToPreviousPage() {
     if (this->control->getWindow()) {
-        scrollToPage(this->control->getWindow()->getXournal()->getCurrentPage() - 1);
+        scrollToPage(this->control->getWindow()->getLumeNote()->getCurrentPage() - 1);
     }
 }
 
 void ScrollHandler::goToNextPage() {
     if (this->control->getWindow()) {
-        scrollToPage(this->control->getWindow()->getXournal()->getCurrentPage() + 1);
+        scrollToPage(this->control->getWindow()->getLumeNote()->getCurrentPage() + 1);
     }
 }
 
@@ -71,7 +71,7 @@ void ScrollHandler::scrollToPage(size_t page, XojPdfRectangle rect) {
         return;
     }
 
-    win->getXournal()->scrollTo(page, rect);
+    win->getLumeNote()->scrollTo(page, rect);
 }
 
 void ScrollHandler::jumpToPage(const PageRef& page, XojPdfRectangle rect) {
@@ -139,7 +139,7 @@ auto ScrollHandler::isPageVisible(size_t page, int* visibleHeight) -> bool {
         return false;
     }
 
-    return this->control->getWindow()->getXournal()->isPageVisible(page, visibleHeight);
+    return this->control->getWindow()->getLumeNote()->isPageVisible(page, visibleHeight);
 }
 
 void ScrollHandler::pageChanged(size_t page) {

@@ -23,7 +23,7 @@ static inline std::array<GdkRGBA, 9> background1 = {
         Util::rgb_to_GdkRGBA(Colors::xopp_snow)   //
 };
 
-static inline std::array<GdkRGBA, 6> backgroundXournal = {
+static inline std::array<GdkRGBA, 6> backgroundLumeNote = {
         Util::rgb_to_GdkRGBA(Colors::white),  //
         Util::rgb_to_GdkRGBA(Colors::xopp_paleturqoise),  //
         Util::rgb_to_GdkRGBA(Colors::xopp_aquamarine),  //
@@ -65,8 +65,8 @@ SelectBackgroundColorDialog::SelectBackgroundColorDialog(Control* control, std::
 
     gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, background1.size(), background1.data());
 
-    gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, backgroundXournal.size(),
-                                  backgroundXournal.data());
+    gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, backgroundLumeNote.size(),
+                                  backgroundLumeNote.data());
 
     // Last used colors (only by background, the general last used are shared with the
     // pen and highlighter etc.)

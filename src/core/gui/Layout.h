@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Handles the layout of the pages within a Xournal document
+ * Handles the layout of the pages within a LumeNote document
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -22,7 +22,7 @@
 #include "LayoutMapper.h"  // for LayoutMapper
 
 class XojPageView;
-class XournalView;
+class LumeNoteView;
 class ScrollHandling;
 class Range;
 
@@ -34,14 +34,14 @@ class Rectangle;
 };  // namespace xoj::util
 
 /**
- * @brief The Layout manager for the XournalWidget
+ * @brief The Layout manager for the LumeNoteWidget
  *
  * This class manages the layout of the XojPageView's contained
- * in the XournalWidget
+ * in the LumeNoteWidget
  */
 class Layout final {
 public:
-    Layout(XournalView* view, ScrollHandling* scrollHandling);
+    Layout(LumeNoteView* view, ScrollHandling* scrollHandling);
 
 public:
     // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
@@ -56,7 +56,7 @@ public:
      */
     void scrollAbs(double x, double y);
 
-    // Todo(Fabian): move to XournalView
+    // Todo(Fabian): move to LumeNoteView
     /**
      * Changes the adjustments in such a way as to make sure that
      * the given Rectangle is visible
@@ -78,7 +78,7 @@ public:
     /// Returns the width of the entire Layout - excluding centering padding
     int getMinimalPixelWidth() const;
 
-    // Todo(Fabian): move to XournalView this must not depend on Layout directly
+    // Todo(Fabian): move to LumeNoteView this must not depend on Layout directly
     /**
      * Returns the Rectangle which is currently visible - in pixel coordinates
      */
@@ -90,7 +90,7 @@ public:
 
     /**
      * Recompute the centering paddings (to center the content if the allocation is too big)
-     * @params the size of the GtkAllocation of the GtkXournal instance - or -1 for computation from the GtkAdjustments
+     * @params the size of the GtkAllocation of the GtkLumeNote instance - or -1 for computation from the GtkAdjustments
      */
     void recomputeCenteringPadding(int allocWidth = -1, int allocHeight = -1);
 
@@ -191,7 +191,7 @@ public:
 private:
     struct PixelCounter;  ///< Used to get the pixel coordinates of entries
 
-    XournalView* view = nullptr;
+    LumeNoteView* view = nullptr;
     ScrollHandling* scrollHandling = nullptr;
 
     std::vector<size_t> previouslyVisiblePages;  ///< indexes of pages with XojPageView::isVisible() == true

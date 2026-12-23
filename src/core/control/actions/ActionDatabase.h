@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A database for GSimpleAction corresponding to enum/Action.enum.h
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

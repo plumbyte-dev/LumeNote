@@ -11,8 +11,8 @@
 #include "control/ToolHandler.h"        // for ToolHandler
 #include "control/jobs/Job.h"           // for JOB_TYPE_RENDER, JobType
 #include "gui/PageView.h"               // for XojPageView
-#include "gui/XournalView.h"            // for XournalView
-#include "gui/widgets/XournalWidget.h"  // for gtk_xournal_repaint_area
+#include "gui/LumeNoteView.h"            // for LumeNoteView
+#include "gui/widgets/LumeNoteWidget.h"  // for gtk_lumenote_repaint_area
 #include "model/Document.h"             // for Document
 #include "model/XojPage.h"              // for Page
 #include "util/Assert.h"                // for xoj_assert
@@ -46,7 +46,7 @@ void RenderJob::rerenderRectangle(Rectangle<double> const& rect) {
 
     Range maskRange(rect);
     maskRange.addPadding(RENDER_PADDING);
-    xoj::view::Mask newMask(view->xournal->getDpiScaleFactor(), maskRange, view->xournal->getZoom(),
+    xoj::view::Mask newMask(view->lumenote->getDpiScaleFactor(), maskRange, view->lumenote->getZoom(),
                             CAIRO_CONTENT_COLOR_ALPHA);
 
     renderToBuffer(newMask.get());
@@ -70,8 +70,8 @@ void RenderJob::run() {
     this->view->repaintRectMutex.unlock();
 
     if (rerenderComplete) {
-        xoj::view::Mask newMask(view->xournal->getDpiScaleFactor(),
-                                Range(0, 0, view->page->getWidth(), view->page->getHeight()), view->xournal->getZoom(),
+        xoj::view::Mask newMask(view->lumenote->getDpiScaleFactor(),
+                                Range(0, 0, view->page->getWidth(), view->page->getHeight()), view->lumenote->getZoom(),
                                 CAIRO_CONTENT_COLOR_ALPHA);
 
         renderToBuffer(newMask.get());
@@ -81,7 +81,7 @@ void RenderJob::run() {
         }
         if (sizeChanged) {
             // We do not have any control on what portion of the widget needs to be redrawn. Redraw it all.
-            Util::execInUiThread([w = view->xournal->getWidget()]() { gtk_widget_queue_draw(w); });
+            Util::execInUiThread([w = view->lumenote->getWidget()]() { gtk_widget_queue_draw(w); });
         } else {
             repaintPage();
         }
@@ -94,25 +94,25 @@ void RenderJob::run() {
 }
 
 static void repaintWidgetArea(GtkWidget* widget, int x1, int y1, int x2, int y2) {
-    Util::execInUiThread([=]() { gtk_xournal_repaint_area(widget, x1, y1, x2, y2); });
+    Util::execInUiThread([=]() { gtk_lumenote_repaint_area(widget, x1, y1, x2, y2); });
 }
 
 void RenderJob::repaintPage() const { repaintPageArea(0, 0, view->getWidth(), view->getHeight()); }
 
 void RenderJob::repaintPageArea(double x1, double y1, double x2, double y2) const {
-    double zoom = view->xournal->getZoom();
+    double zoom = view->lumenote->getZoom();
     auto p = this->view->getPixelPosition();
-    repaintWidgetArea(view->xournal->getWidget(), p.x + floor_cast<int>(zoom * x1), p.y + floor_cast<int>(zoom * y1),
+    repaintWidgetArea(view->lumenote->getWidget(), p.x + floor_cast<int>(zoom * x1), p.y + floor_cast<int>(zoom * y1),
                       p.x + ceil_cast<int>(zoom * x2), p.y + ceil_cast<int>(zoom * y2));
 }
 
 void RenderJob::renderToBuffer(cairo_t* cr) const {
     DocumentView localView;
-    localView.setMarkAudioStroke(this->view->getXournal()->getControl()->getToolHandler()->getToolType() ==
+    localView.setMarkAudioStroke(this->view->getLumeNote()->getControl()->getToolHandler()->getToolType() ==
                                  TOOL_PLAY_OBJECT);
-    localView.setPdfCache(this->view->xournal->getCache());
+    localView.setPdfCache(this->view->lumenote->getCache());
 
-    std::shared_lock<Document> lock(*this->view->xournal->getDocument());
+    std::shared_lock<Document> lock(*this->view->lumenote->getDocument());
     localView.drawPage(this->view->page, cr, false);
 }
 

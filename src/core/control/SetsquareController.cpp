@@ -2,7 +2,7 @@
 
 #include "control/Control.h"
 #include "control/layer/LayerController.h"
-#include "gui/XournalView.h"
+#include "gui/LumeNoteView.h"
 #include "model/GeometryTool.h"
 #include "model/Setsquare.h"
 #include "model/Stroke.h"

@@ -11,7 +11,7 @@
 #include "control/settings/PageTemplateSettings.h"       // for PageTemplate...
 #include "control/settings/Settings.h"                   // for Settings
 #include "gui/MainWindow.h"                              // for MainWindow
-#include "gui/XournalView.h"                             // for XournalView
+#include "gui/LumeNoteView.h"                             // for LumeNoteView
 #include "gui/dialog/backgroundSelect/ImagesDialog.h"    // for ImagesDialog
 #include "gui/dialog/backgroundSelect/PdfPagesDialog.h"  // for PdfPagesDialog
 #include "gui/menus/menubar/Menubar.h"                   // for Menubar
@@ -112,7 +112,7 @@ void PageBackgroundChangeController::changePdfPagesBackground(const fs::path& fi
         XojMsgBox::showErrorToUser(this->control->getGtkWindow(), msg);
         return;
     }
-    this->control->getWindow()->getXournal()->recreatePdfCache();
+    this->control->getWindow()->getLumeNote()->recreatePdfCache();
 
     this->control->fireDocumentChanged(DOCUMENT_CHANGE_COMPLETE);
 

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Helper classes to find / select objects
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -27,7 +27,7 @@
 #include "model/XojPage.h"
 #include "util/safe_casts.h"
 
-#include "XournalView.h"
+#include "LumeNoteView.h"
 
 class BaseSelectObject {
 public:
@@ -40,7 +40,7 @@ public:
         this->x = x;
         this->y = y;
 
-        Control* ctrl = this->view->getXournal()->getControl();
+        Control* ctrl = this->view->getLumeNote()->getControl();
 
         if (clearSelection) {
             ctrl->clearSelection();
@@ -82,9 +82,9 @@ public:
         findAt(x, y, multiLayer);
 
         if (match) {
-            Control* ctrl = view->getXournal()->getControl();
+            Control* ctrl = view->getLumeNote()->getControl();
             auto sel = SelectionFactory::createFromElementOnActiveLayer(ctrl, view->getPage(), view, match, matchIndex);
-            view->xournal->setSelection(sel.release());
+            view->lumenote->setSelection(sel.release());
             view->repaintPage();
             return true;
         }
@@ -93,14 +93,14 @@ public:
     }
 
     bool atAggregate(double x, double y) {
-        EditSelection* previousSelection = view->getXournal()->getSelection();
+        EditSelection* previousSelection = view->getLumeNote()->getSelection();
         xoj_assert(previousSelection && previousSelection->getSourcePage() == view->getPage());
 
         findAt(x, y, false, false);
         if (match) {
-            auto sel = SelectionFactory::addElementFromActiveLayer(view->getXournal()->getControl(), previousSelection,
+            auto sel = SelectionFactory::addElementFromActiveLayer(view->getLumeNote()->getControl(), previousSelection,
                                                                    match, matchIndex);
-            view->getXournal()->setSelection(sel.release());
+            view->getLumeNote()->setSelection(sel.release());
             view->repaintPage();
 
             return true;
@@ -186,7 +186,7 @@ protected:
                 // Assume path exists
                 fn = path / fn;
             }
-            auto* audioController = view->getXournal()->getControl()->getAudioController();
+            auto* audioController = view->getLumeNote()->getControl()->getAudioController();
             if (!audioController) {
                 g_warning("Audio has been disabled");
                 return false;

@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * PDF Document Export Abstraction Interface - uses cairo for the annotations and overlay them on the original PDF using
  * another PDF library
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

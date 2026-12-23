@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Save-name parsing utility, does wildcard-string to save-name conversions
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

@@ -13,7 +13,7 @@
 #include "gui/Layout.h"                 // for Layout
 #include "gui/MainWindow.h"
 #include "gui/PageView.h"               // for XojPageView
-#include "gui/XournalView.h"            // for XournalView
+#include "gui/LumeNoteView.h"            // for LumeNoteView
 #include "gui/scroll/ScrollHandling.h"  // for ScrollHandling
 #include "util/Assert.h"                // for xoj_assert
 #include "util/Util.h"                  // for execInUiThread
@@ -193,7 +193,7 @@ auto ZoomControl::getScrollPositionAfterZoom() const -> xoj::util::Point<double>
     //  If we aren't in a zoomSequence, `unscaledPixels`, `scrollPosition`, and `zoomWidgetPos
     // can't be used to determine the scroll position! Return now.
     // NOTE: this case should never happen currently.
-    //       getScrollPositionAfterZoom is called from XournalView after setZoom() fired the ZoomListeners
+    //       getScrollPositionAfterZoom is called from LumeNoteView after setZoom() fired the ZoomListeners
     if (!this->isZoomSequenceActive()) {
         xoj_assert_message(false, "ZoomControl::getScrollPositionAfterZoom() was called outside of a zoom sequence.");
         return {0, 0};
@@ -212,7 +212,7 @@ void ZoomControl::removeZoomListener(ZoomListener* l) {
     }
 }
 
-void ZoomControl::initZoomHandler(GtkWidget* window, GtkWidget* widget, XournalView* v, Control* c) {
+void ZoomControl::initZoomHandler(GtkWidget* window, GtkWidget* widget, LumeNoteView* v, Control* c) {
     this->control = c;
     this->view = v;
     gtk_widget_add_events(widget, GDK_TOUCHPAD_GESTURE_MASK);

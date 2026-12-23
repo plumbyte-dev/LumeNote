@@ -60,7 +60,7 @@ void SaveHandler::prepareSave(const Document* doc, const fs::path& target) {
     this->firstPdfPageVisited = false;
     this->attachBgId = 1;
 
-    root.reset(new XmlNode(TAG_NAMES[TagType::XOURNAL]));
+    root.reset(new XmlNode(TAG_NAMES[TagType::LUMENOTE]));
 
     writeHeader();
 
@@ -86,7 +86,7 @@ void SaveHandler::writeHeader() {
     this->root->setAttrib(xoj::xml_attrs::CREATOR_STR, PROJECT_STRING);
     this->root->setAttrib(xoj::xml_attrs::FILEVERSION_STR, FILE_FORMAT_VERSION);
     this->root->addChild(new XmlTextNode(TAG_NAMES[TagType::TITLE],
-                                         std::string{"Xournal++ document - see "} + PROJECT_HOMEPAGE_URL));
+                                         std::string{"LumeNote document - see "} + PROJECT_HOMEPAGE_URL));
 }
 
 auto SaveHandler::getColorStr(Color c, unsigned char alpha) -> std::string {
@@ -312,7 +312,7 @@ void SaveHandler::visitPage(XmlNode* root, ConstPageRef p, const Document* doc, 
 
     if (p->getBackgroundType().isPdfPage()) {
         /**
-         * ATTENTION! The original xournal can only read the XML if the attributes are in the right order!
+         * ATTENTION! The original lumenote can only read the XML if the attributes are in the right order!
          * DO NOT CHANGE THE ORDER OF THE ATTRIBUTES!
          */
 
@@ -381,7 +381,7 @@ void SaveHandler::visitPage(XmlNode* root, ConstPageRef p, const Document* doc, 
         writeSolidBackground(background, p);
     }
 
-    // no layer, but we need to write one layer, else the old Xournal cannot read the file
+    // no layer, but we need to write one layer, else the old LumeNote cannot read the file
     if (p->getLayerCount() == 0) {
         auto* layer = new XmlNode(TAG_NAMES[TagType::LAYER]);
         page->addChild(layer);
@@ -399,7 +399,7 @@ void SaveHandler::writeSolidBackground(XmlNode* background, ConstPageRef p) {
     background->setAttrib(xoj::xml_attrs::STYLE_STR,
                           PageTypeHandler::getStringForPageTypeFormat(p->getBackgroundType().format));
 
-    // Not compatible with Xournal, so the background needs
+    // Not compatible with LumeNote, so the background needs
     // to be changed to a basic one!
     if (!p->getBackgroundType().config.empty()) {
         background->setAttrib(xoj::xml_attrs::CONFIG_STR, p->getBackgroundType().config);

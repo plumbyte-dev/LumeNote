@@ -21,7 +21,7 @@
 #include "gui/Layout.h"                      // for Layout
 #include "gui/MainWindow.h"                  // for MainWindow
 #include "gui/PageView.h"                    // for XojPageView
-#include "gui/XournalView.h"                 // for XournalView
+#include "gui/LumeNoteView.h"                 // for LumeNoteView
 #include "gui/dialog/ExtEdLatexDialog.h"     // for ExtEdLatexDialog
 #include "gui/dialog/IntEdLatexDialog.h"     // for IntEdLatexDialog
 #include "model/Document.h"                  // for Document
@@ -263,9 +263,9 @@ void LatexController::insertTexImage() {
 
     auto lock = std::shared_lock(*doc);
     Layer* layer = page->getSelectedLayer();
-    XournalView* xournal = this->control->getWindow()->getXournal();
-    auto pageNr = xournal->getCurrentPage();
-    auto* view = xournal->getViewFor(pageNr);
+    LumeNoteView* lumenote = this->control->getWindow()->getLumeNote();
+    auto pageNr = lumenote->getCurrentPage();
+    auto* view = lumenote->getViewFor(pageNr);
 
     if (view->getPage() != page) {
         g_warning("Active page changed while you edited the tex code. Aborting.");
@@ -307,7 +307,7 @@ void LatexController::insertTexImage() {
     // Select the element
     auto selection =
             SelectionFactory::createFromFloatingElement(control, page, layer, view, std::move(this->temporaryRender));
-    view->getXournal()->setSelection(selection.release());
+    view->getLumeNote()->setSelection(selection.release());
 }
 
 void LatexController::cancelEditing() {

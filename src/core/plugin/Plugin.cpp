@@ -44,7 +44,7 @@ Plugin::Plugin(Control* control, std::string name, fs::path path):
 }
 
 auto Plugin::getPluginFromLua(lua_State* lua) -> Plugin* {
-    lua_getfield(lua, LUA_REGISTRYINDEX, "Xournalpp_Plugin");
+    lua_getfield(lua, LUA_REGISTRYINDEX, "LumeNote_Plugin");
 
     if (lua_islightuserdata(lua, -1)) {
         auto* data = static_cast<Plugin*>(lua_touserdata(lua, -1));
@@ -228,7 +228,7 @@ void Plugin::loadIni() {
     LOAD_FROM_INI(version, "about", "version");
     LOAD_FROM_INI(description, "about", "description");
 
-    if (version == "<xournalpp>") {
+    if (version == "<lumenote>") {
         version = PROJECT_VERSION;
     }
 
@@ -245,7 +245,7 @@ void Plugin::loadIni() {
     this->valid = true;
 }
 
-void Plugin::registerXournalppLibs(lua_State* luaPtr) {
+void Plugin::registerLumeNoteLibs(lua_State* luaPtr) {
     for (auto const& lib: loadedlibs) {
         luaL_requiref(luaPtr, lib.name, lib.func, 1);
         // remove lib
@@ -317,9 +317,9 @@ void Plugin::loadScript() {
 
     // Register Plugin object to Lua instance
     lua_pushlightuserdata(lua.get(), this);
-    lua_setfield(lua.get(), LUA_REGISTRYINDEX, "Xournalpp_Plugin");
+    lua_setfield(lua.get(), LUA_REGISTRYINDEX, "LumeNote_Plugin");
 
-    registerXournalppLibs(lua.get());
+    registerLumeNoteLibs(lua.get());
 
     addPluginToLuaPath();
 

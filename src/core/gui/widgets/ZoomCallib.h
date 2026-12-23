@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Control to callibrate the zoom to fit the display DPI
  *
- * @author Xournal Team
- * http://xournal.sf.net
+ * @author LumeNote Team
+ * http://lumenote.sf.net
  *
  * @license GPL
  */

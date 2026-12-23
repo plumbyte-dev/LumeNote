@@ -16,7 +16,7 @@
 #include "control/ToolHandler.h"  // for ToolHandler
 #include "control/tools/PdfElemSelection.h"
 #include "gui/PageView.h"           // for XojPageView
-#include "gui/XournalView.h"        // for XournalView
+#include "gui/LumeNoteView.h"        // for LumeNoteView
 #include "model/Document.h"         // for Document
 #include "model/Layer.h"            // for Layer
 #include "model/PageRef.h"          // for PageRef
@@ -69,7 +69,7 @@ void PdfFloatingToolbox::show(int x, int y) {
     this->show();
 
     // Record the color now: the active tool may change while the toolbox is up (e.g. if the tool is linked to a button)
-    this->color = theMainWindow->getXournal()->getControl()->getToolHandler()->getColor();
+    this->color = theMainWindow->getLumeNote()->getControl()->getToolHandler()->getColor();
 }
 
 void PdfFloatingToolbox::hide() {
@@ -95,7 +95,7 @@ auto PdfFloatingToolbox::getOverlayPosition(GtkOverlay* overlay, GtkWidget* widg
         // If the toolbox will go out of the window, then we'll flip the corresponding directions.
 
         GtkWidget* scrolledWindow =
-                gtk_widget_get_ancestor(self->theMainWindow->getXournal()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
+                gtk_widget_get_ancestor(self->theMainWindow->getLumeNote()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
 
         bool rightOK = self->position.x + allocation->width + gap <= gtk_widget_get_allocated_width(scrolledWindow);
         bool bottomOK = self->position.y + allocation->height + gap <= gtk_widget_get_allocated_height(scrolledWindow);
@@ -152,7 +152,7 @@ void PdfFloatingToolbox::copyTextToClipboard() {
 
 void PdfFloatingToolbox::createStrokes(PdfMarkerStyle position, PdfMarkerStyle width, int markerOpacity) {
     const size_t pdfPageNo = this->pdfElemSelection->getSelectionPageNr();
-    const size_t currentPage = theMainWindow->getXournal()->getCurrentPage();
+    const size_t currentPage = theMainWindow->getLumeNote()->getCurrentPage();
 
     // Get the PDF page that the current page corresponds to.
     // It should be the same as the PDF page of the selection.

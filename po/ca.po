@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xournalpp\n"
+"Project-Id-Version: lumenote\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 17:25+0000\n"
 "PO-Revision-Date: 2026-11-29 04:22\n"
@@ -11,10 +11,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Crowdin-Project: xournalpp\n"
+"X-Crowdin-Project: lumenote\n"
 "X-Crowdin-Project-ID: 363247\n"
 "X-Crowdin-Language: ca\n"
-"X-Crowdin-File: /master/xournalpp.pot\n"
+"X-Crowdin-File: /master/lumenote.pot\n"
 "X-Crowdin-File-ID: 38\n"
 
 #: ../src/core/control/AudioController.cpp:120
@@ -142,8 +142,8 @@ msgid "File version mismatch"
 msgstr "La versió del fitxer és incompatible."
 
 #: ../src/core/control/Control.cpp:1680
-msgid "The file being loaded has a file format version newer than the one currently supported by this version of Xournal++, so it may not load properly. Open anyways?"
-msgstr "El fitxer que s'ha carregat té un format de fitxer amb una versió posterior a la que suporta aquesta versió del Xournal++ i potser no es pugui carregar bé. Voleu obrir-lo igualment?"
+msgid "The file being loaded has a file format version newer than the one currently supported by this version of LumeNote, so it may not load properly. Open anyways?"
+msgstr "El fitxer que s'ha carregat té un format de fitxer amb una versió posterior a la que suporta aquesta versió del LumeNote i potser no es pugui carregar bé. Voleu obrir-lo igualment?"
 
 #: ../src/core/control/Control.cpp:1703
 #, c++-format
@@ -328,7 +328,7 @@ msgid "Could not load LaTeX PDF file"
 msgstr "El fitxer PDF de LaTeX no s'ha pogut carregar."
 
 #: ../src/core/control/PageBackgroundChangeController.cpp:111
-#: ../src/core/control/XournalMain.cpp:231
+#: ../src/core/control/LumeNoteMain.cpp:231
 #: ../src/core/control/xojfile/LoadHandler.cpp:262
 #: ../src/core/control/xojfile/LoadHandler.cpp:281
 #, c++-format
@@ -350,57 +350,57 @@ msgstr "Falta el fons de PDF."
 msgid "Running print operation failed with {1}"
 msgstr "L'operació d'impressió en execució ha fallat amb {1}."
 
-#: ../src/core/control/XournalMain.cpp:124
+#: ../src/core/control/LumeNoteMain.cpp:124
 #, c++-format
 msgid "Failed to delete file: {1}"
 msgstr "El fitxer no s'ha pogut esborrar: {1}"
 
-#: ../src/core/control/XournalMain.cpp:126
+#: ../src/core/control/LumeNoteMain.cpp:126
 msgid "Please delete the file manually"
 msgstr "Esborreu el fitxer a mà."
 
-#: ../src/core/control/XournalMain.cpp:138
-msgid "Xournal++ crashed last time. Would you like to restore the last edited file?"
-msgstr "El Xournal++ es va tancar de sobte l'última vegada que es va executar. Voleu restaurar l'últim fitxer editat?"
+#: ../src/core/control/LumeNoteMain.cpp:138
+msgid "LumeNote crashed last time. Would you like to restore the last edited file?"
+msgstr "El LumeNote es va tancar de sobte l'última vegada que es va executar. Voleu restaurar l'últim fitxer editat?"
 
-#: ../src/core/control/XournalMain.cpp:141
+#: ../src/core/control/LumeNoteMain.cpp:141
 msgid "Recovery file detected"
 msgstr "S'ha detectat un fitxer de recuperació."
 
-#: ../src/core/control/XournalMain.cpp:142
+#: ../src/core/control/LumeNoteMain.cpp:142
 msgid "Delete file"
 msgstr "Esborra el fitxer"
 
-#: ../src/core/control/XournalMain.cpp:142
+#: ../src/core/control/LumeNoteMain.cpp:142
 msgid "Restore file"
 msgstr "Restaura el fitxer"
 
-#: ../src/core/control/XournalMain.cpp:162
+#: ../src/core/control/LumeNoteMain.cpp:162
 #, c++-format
 msgid "The background file \"{1}\" could not be found. It might have been moved, renamed or deleted."
 msgstr "El fitxer de fons «{1}» no s'ha trobat. Potser s'ha mogut, se li ha canviat el nom o s'ha esborrat."
 
-#: ../src/core/control/XournalMain.cpp:177
+#: ../src/core/control/LumeNoteMain.cpp:177
 #, c++-format
 msgid "Error loading document: {1}"
 msgstr "S'ha produït un error al carregar el document: {1}"
 
-#: ../src/core/control/XournalMain.cpp:210
+#: ../src/core/control/LumeNoteMain.cpp:210
 #, c++-format
 msgid "Error exporting image: {1}"
 msgstr "S'ha produït un error quan s'exportava la imatge: {1}"
 
-#: ../src/core/control/XournalMain.cpp:239
+#: ../src/core/control/LumeNoteMain.cpp:239
 #, c++-format
 msgid "Error saving document: {1}"
 msgstr "S'ha produït un error al desar el document: {1}"
 
-#: ../src/core/control/XournalMain.cpp:269
+#: ../src/core/control/LumeNoteMain.cpp:269
 #, c++-format
 msgid "Error exporting PDF: {1}"
 msgstr "S'ha produït un error quan s'exportava el PDF: {1}"
 
-#: ../src/core/control/XournalMain.cpp:375
+#: ../src/core/control/LumeNoteMain.cpp:375
 #, c++-format
 msgid "<span foreground='red' size='x-large'>Missing the needed UI file:\n"
 "<b>{1}</b></span>\n"
@@ -415,56 +415,56 @@ msgstr "<span foreground='red' size='x-large'>Falta el fitxer d'interfície grà
 "  ni a la ruta de treball,\n"
 "  ni a {2}."
 
-#: ../src/core/control/XournalMain.cpp:380
+#: ../src/core/control/LumeNoteMain.cpp:380
 msgid "\n\n"
 "Will now attempt to run without this file."
 msgstr "\n\n"
 "S'intentarà executar sense aquest fitxer."
 
-#: ../src/core/control/XournalMain.cpp:402
-#: ../src/core/control/XournalMain.cpp:463
-msgid "Sorry, Xournal++ can only open one file at once.\n"
+#: ../src/core/control/LumeNoteMain.cpp:402
+#: ../src/core/control/LumeNoteMain.cpp:463
+msgid "Sorry, LumeNote can only open one file at once.\n"
 "Others are ignored."
-msgstr "El Xournal++ només pot tenir un fitxer obert.\n"
+msgstr "El LumeNote només pot tenir un fitxer obert.\n"
 "Els altres s'ignoraran."
 
-#: ../src/core/control/XournalMain.cpp:413
+#: ../src/core/control/LumeNoteMain.cpp:413
 #, c++-format
 msgid "File {1} does not exist."
 msgstr "El fitxer {1} no existeix."
 
-#: ../src/core/control/XournalMain.cpp:417
+#: ../src/core/control/LumeNoteMain.cpp:417
 #, c++-format
 msgid "Filesystem error: {1}\n"
-"Sorry, Xournal++ cannot open the file: {2}\n"
+"Sorry, LumeNote cannot open the file: {2}\n"
 "Consider copying the file to a local directory."
 msgstr "Error del sistema de fitxers: {1}\n"
-"El Xournal++ no pot obrir el fitxer: {2}\n"
+"El LumeNote no pot obrir el fitxer: {2}\n"
 "Potser ho podrà fer si copieu el fitxer a una carpeta local."
 
-#: ../src/core/control/XournalMain.cpp:619
+#: ../src/core/control/LumeNoteMain.cpp:619
 msgid "Jump to Page (first Page: 1)"
 msgstr "Vés a la pàgina (primera pàgina: 1)"
 
-#: ../src/core/control/XournalMain.cpp:623
-msgid "Get version of xournalpp"
-msgstr "Obté la versió del xournalapp"
+#: ../src/core/control/LumeNoteMain.cpp:623
+msgid "Get version of lumenote"
+msgstr "Obté la versió del lumenoteapp"
 
-#: ../src/core/control/XournalMain.cpp:625
+#: ../src/core/control/LumeNoteMain.cpp:625
 msgid "Disable audio for this session"
 msgstr "Desactiva el so durant aquesta sessió"
 
-#: ../src/core/control/XournalMain.cpp:627
+#: ../src/core/control/LumeNoteMain.cpp:627
 msgid "Open PDF in attach mode\n"
 "                                       Ignored if no PDF file is specified."
 msgstr "Obre el PDF en mode adjunt\n"
 "                                 S'ignora si no s'especifica un fitxer PDF."
 
-#: ../src/core/control/XournalMain.cpp:631
+#: ../src/core/control/LumeNoteMain.cpp:631
 msgid "Save xopp-file with the background PDF specified as FILE"
 msgstr "Desa el fitxer xopp amb el fons PDF especificat com a FITXER"
 
-#: ../src/core/control/XournalMain.cpp:636
+#: ../src/core/control/LumeNoteMain.cpp:636
 #, c++-format
 msgid "Use the provided backend for PDF exports.\n"
 "                                       Available backends: {1}\n"
@@ -473,11 +473,11 @@ msgstr "Fes servir l'aplicació de fons indicada per a l'exportació de PDF.\n"
 "                                       Aplicacions de fons disponibles: {1}\n"
 "                                       No té efecte sense -p/--create-pdf=foo.pdf"
 
-#: ../src/core/control/XournalMain.cpp:645
+#: ../src/core/control/LumeNoteMain.cpp:645
 msgid "Export FILE as PDF"
 msgstr "Exporta el FITXER com a PDF"
 
-#: ../src/core/control/XournalMain.cpp:648
+#: ../src/core/control/LumeNoteMain.cpp:648
 msgid "Export FILE as image files (one per page)\n"
 "                                       Guess the output format from the extension of IMGFILE\n"
 "                                       Supported formats: .png, .svg"
@@ -485,7 +485,7 @@ msgstr "Exporta el FITXER com a fitxers d'imatge (un per pàgina)\n"
 "                                 Determina el format de sortida en base a l'extensió del fitxer de la imatge.\n"
 "                                 Formats suportats: .png i .svg"
 
-#: ../src/core/control/XournalMain.cpp:654
+#: ../src/core/control/LumeNoteMain.cpp:654
 msgid "Export without background\n"
 "                                       The exported file has transparent or white background,\n"
 "                                       depending on what its format supports\n"
@@ -493,13 +493,13 @@ msgstr "Exporta sense fons\n"
 "                                 El fitxer exportat té un fons transparent o blanc,\n"
 "                                 depenent del que suporti el seu format.\n"
 
-#: ../src/core/control/XournalMain.cpp:659
+#: ../src/core/control/LumeNoteMain.cpp:659
 msgid "Export without ruling\n"
 "                                       The exported file has no paper ruling\n"
 msgstr "Exporta sense línies\n"
 "                                 El fitxer exportat no té les línies de quadrícula\n"
 
-#: ../src/core/control/XournalMain.cpp:664
+#: ../src/core/control/LumeNoteMain.cpp:664
 msgid "Export layers progressively\n"
 "                                       In PDF export, Render layers progressively one by one.\n"
 "                                       This results in N export pages per page with N layers,\n"
@@ -511,25 +511,25 @@ msgstr "Exporta les capes progressivament\n"
 "                                 augmentant progressivament la pila de capes.\n"
 "                                 El fitxer PDF resultant es pot fer servir per a presentacions.\n"
 
-#: ../src/core/control/XournalMain.cpp:673
+#: ../src/core/control/LumeNoteMain.cpp:673
 msgid "Only export the pages specified by RANGE (e.g. \"2-3,5,7-\")\n"
 "                                       No effect without -p/--create-pdf or -i/--create-img"
 msgstr "Exporta només les pàgines especificades de l'INTERVAL (p. ex: «2-3,5,7-»)\n"
 "                                 No té efecte sense -p/--create-pdf o -i/--create-img"
 
-#: ../src/core/control/XournalMain.cpp:678
+#: ../src/core/control/LumeNoteMain.cpp:678
 msgid "Only export the layers specified by RANGE (e.g. \"2-3,5,7-\")\n"
 "                                       No effect without -p/--create-pdf or -i/--create-img"
 msgstr "Exporta només les capes especificades de l'INTERVAL (p. ex: «2-3,5,7-»)\n"
 "                                 No té efecte sense -p/--create-pdf o -i/--create-img"
 
-#: ../src/core/control/XournalMain.cpp:682
+#: ../src/core/control/LumeNoteMain.cpp:682
 msgid "Set DPI for PNG exports. Default is 300\n"
 "                                       No effect without -i/--create-img=foo.png"
 msgstr "Estableix els ppp per a exportar a PNG. El valor per defecte és 300.\n"
 "                                 No té efecte sense -i/--create-img=foo.png"
 
-#: ../src/core/control/XournalMain.cpp:686
+#: ../src/core/control/LumeNoteMain.cpp:686
 msgid "Set page width for PNG exports\n"
 "                                       No effect without -i/--create-img=foo.png\n"
 "                                       Ignored if --export-png-dpi is used"
@@ -537,7 +537,7 @@ msgstr "Estableix l'amplada de pàgina per a l'exportació a PNG.\n"
 "                                 No té efecte sense -i/--create-img=foo.png\n"
 "                                 S'ignora si es fa servir --export-png-dpi."
 
-#: ../src/core/control/XournalMain.cpp:691
+#: ../src/core/control/LumeNoteMain.cpp:691
 msgid "Set page height for PNG exports\n"
 "                                       No effect without -i/--create-img=foo.png\n"
 "                                       Ignored if --export-png-dpi or --export-png-width is used"
@@ -545,11 +545,11 @@ msgstr "Estableix l'alçària de pàgina per a l'exportació a PNG.\n"
 "                                 No té efecte sense -i/--create-img=foo.png\n"
 "                                 S'ignora si es fa servir --export-png-dpi o --export-png-width"
 
-#: ../src/core/control/XournalMain.cpp:699
+#: ../src/core/control/LumeNoteMain.cpp:699
 msgid "Advanced export options"
 msgstr "Opcions avançades d'exportació"
 
-#: ../src/core/control/XournalMain.cpp:700
+#: ../src/core/control/LumeNoteMain.cpp:700
 msgid "Display advanced export options"
 msgstr "Mostra les opcions d'exportació avançades"
 
@@ -1194,8 +1194,8 @@ msgid "LaTeX editor theme:"
 msgstr "Tema d'editor LaTeX:"
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:75
-msgid "GtkSourceView was disabled when building Xournal++! Some options will not be available."
-msgstr "GtkSourceView no estava activat quan es va compilar aquesta versió del Xournal++! Algunes opcions no estaran disponibles."
+msgid "GtkSourceView was disabled when building LumeNote! Some options will not be available."
+msgstr "GtkSourceView no estava activat quan es va compilar aquesta versió del LumeNote! Algunes opcions no estaran disponibles."
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:164
 #, c++-format
@@ -1502,12 +1502,12 @@ msgid "Clear list"
 msgstr "Esborra la llista"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:190
-msgctxt "In the submenu for removing recent documents, this will display on top of the list xournal++ files to separate them from PDF files"
-msgid "Xournal++ Files"
-msgstr "Fitxers Xournal++"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list lumenote++ files to separate them from PDF files"
+msgid "LumeNote Files"
+msgstr "Fitxers LumeNote"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:199
-msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from xournal++ files"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from lumenote++ files"
 msgid "PDF Files"
 msgstr "Fitxers PDF"
 
@@ -1583,8 +1583,8 @@ msgstr "No s'ha pogut processar el fitxer «toolbar.ini» personalitzat: {1}\n"
 "Les barres d'eines no estaran disponibles"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:280
-msgid "New Xournal"
-msgstr "Xournal nou"
+msgid "New LumeNote"
+msgstr "LumeNote nou"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:283
 msgid "Export as PDF"
@@ -2289,8 +2289,8 @@ msgstr "S'ha produït un error al llegir «{1}»:\n"
 
 #: ../src/util/PathUtil.cpp:449
 #, c++-format
-msgid "xournalpp-{1}"
-msgstr "xournalpp-{1}"
+msgid "lumenote-{1}"
+msgstr "lumenote-{1}"
 
 #: ../src/util/PathUtil.cpp:458
 #, c++-format
@@ -2330,51 +2330,51 @@ msgid "Error opening file \"{1}\" in zip archive:\n"
 msgstr "S'ha produït un error a l'obrir el fitxer zip «{1}»:\n"
 "{2}"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:127
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:127
 msgid "xoj-preview-extractor: call with INPUT.xoj OUTPUT.png"
 msgstr "xoj-preview-extractor: executar amb INPUT.xoj OUTPUT.png"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:140
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:140
 #, c++-format
 msgid "xoj-preview-extractor: file \"{1}\" is not .xoj file"
 msgstr "xoj-preview-extractor: el fitxer «{1}» no és del tipus .xoj"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:144
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:144
 #, c++-format
 msgid "xoj-preview-extractor: opening input file \"{1}\" failed"
 msgstr "xoj-preview-extractor: no s'ha pogut obrir el fitxer d'entrada «{1}»."
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:148
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:148
 #, c++-format
 msgid "xoj-preview-extractor: file \"{1}\" contains no preview"
 msgstr "xoj-preview-extractor: el fitxer «{1}» no conté cap previsualització."
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:153
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:153
 msgid "xoj-preview-extractor: no preview and page found, maybe an invalid file?"
 msgstr "xoj-preview-extractor: no s'ha trobat cap previsualització ni pàgina; potser es tracta d'un fitxer no vàlid."
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:193
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:193
 #, c++-format
 msgid "xoj-preview-extractor: could not find icon \"{1}\""
 msgstr "xoj-preview-extractor: la icona «{1}» no s'ha trobat."
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:211
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:211
 #, c++-format
 msgid "xoj-preview-extractor: opening output file \"{1}\" failed"
 msgstr "xoj-preview-extractor: no s'ha pogut obrir el fitxer de sortida «{1}»."
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:218
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:218
 msgid "xoj-preview-extractor: successfully extracted"
 msgstr "xoj-preview-extractor: extracció correcta"
 
 #: ../ui/about.glade:12
-msgid "About Xournal++"
-msgstr "Quant al Xournal++"
+msgid "About LumeNote"
+msgstr "Quant al LumeNote"
 
 #: ../ui/about.glade:93
-msgid "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgid "<span size=\"xx-large\" weight=\"bold\">LumeNote</span>\n"
 "<i>The next generation</i>"
-msgstr "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgstr "<span size=\"xx-large\" weight=\"bold\">LumeNote</span>\n"
 "La propera generació"
 
 #: ../ui/about.glade:133
@@ -2382,9 +2382,9 @@ msgid "Icon Designers"
 msgstr "Dissenyadors de les icones"
 
 #: ../ui/about.glade:186
-msgid "Partially based on Xournal\n"
+msgid "Partially based on LumeNote\n"
 "by Denis Auroux"
-msgstr "Basat en part en el Xournal\n"
+msgstr "Basat en part en el LumeNote\n"
 "de Denis Auroux"
 
 #: ../ui/about.glade:218
@@ -2427,8 +2427,8 @@ msgid "Crash report"
 msgstr "Informe de fallada"
 
 #: ../ui/crashDialog.glade:23
-msgid "Oops... Xournal++ encountered a fatal error"
-msgstr "Ui… El Xournal++ ha produït un error fatal."
+msgid "Oops... LumeNote encountered a fatal error"
+msgstr "Ui… El LumeNote ha produït un error fatal."
 
 #: ../ui/crashDialog.glade:39
 msgid "Please consider filling a bug report (see button below). Attach the following log to your report."
@@ -2953,8 +2953,8 @@ msgid "Plugins"
 msgstr "Complements"
 
 #: ../ui/plugin.glade:81
-msgid "Plugin changes are only applied after Xournal++ is restarted"
-msgstr "Els canvis dels complements s'apliquen quan es reiniciï el Xournal++."
+msgid "Plugin changes are only applied after LumeNote is restarted"
+msgstr "Els canvis dels complements s'apliquen quan es reiniciï el LumeNote."
 
 #: ../ui/pluginEntry.glade:59
 msgid "Author: "
@@ -3001,14 +3001,14 @@ msgid "Inertia"
 msgstr "Inèrcia"
 
 #: ../ui/settings.glade:291
-msgid "Xournal++ Preferences"
-msgstr "Configuració de Xournal++"
+msgid "LumeNote Preferences"
+msgstr "Configuració de LumeNote"
 
 #: ../ui/settings.glade:352
 msgid "<i>If the document already was saved you can find it in the same folder with the extension .autosave.xopp\n"
-"If the file was not yet saved you can find it in ~/.cache/xournalpp/autosaves</i>"
+"If the file was not yet saved you can find it in ~/.cache/lumenote/autosaves</i>"
 msgstr "<i>Si el document ja s'ha desat, el podeu trobar a la mateixa carpeta amb l'extensió .autosave.xopp\n"
-"Si el fitxer encara no s'ha desat, el podeu trobar a ~/.cache/xournalpp/autosaves</i>"
+"Si el fitxer encara no s'ha desat, el podeu trobar a ~/.cache/lumenote/autosaves</i>"
 
 #: ../ui/settings.glade:371
 msgid "Enable Autosaving"
@@ -3158,16 +3158,16 @@ msgid "Enable Autoloading of Journals"
 msgstr "Activa la càrrega automàtica de quaderns"
 
 #: ../ui/settings.glade:818
-msgid "If you open a PDF and there is a Xournal file with the same name it will open the xoj file."
-msgstr "Si obriu un PDF i hi ha un fitxer Xournal amb el mateix nom, s'obrirà el fitxer .xoj."
+msgid "If you open a PDF and there is a LumeNote file with the same name it will open the xoj file."
+msgstr "Si obriu un PDF i hi ha un fitxer LumeNote amb el mateix nom, s'obrirà el fitxer .xoj."
 
 #: ../ui/settings.glade:829
 msgid "Enable autoloading of most recent file on application startup"
 msgstr "Activa la càrrega automàtica del fitxer més recent quan s'inicia l'aplicació"
 
 #: ../ui/settings.glade:834
-msgid "If enabled Xournal++ will open the most recent document automatically that you can continue editing your last saved document."
-msgstr "Si s'activa, el Xournal++ obrirà el document que s'hagi desat més recentment de manera automàtica i el podreu continuar editant."
+msgid "If enabled LumeNote will open the most recent document automatically that you can continue editing your last saved document."
+msgstr "Si s'activa, el LumeNote obrirà el document que s'hagi desat més recentment de manera automàtica i el podreu continuar editant."
 
 #: ../ui/settings.glade:849
 msgid "Autoloading"
@@ -3420,8 +3420,8 @@ msgid "<i>You can configure devices, not identified by GTK as touchscreen, to be
 msgstr "<i>Podeu configurar dispositius no identificats pel GTK, com ara pantalles tàctils, i establir quin ha de ser el seu comportament.</i>"
 
 #: ../ui/settings.glade:2341
-msgid "<i>If your hardware does not support hand recognition, Xournal++ can disable your touchscreen when your pen is near the screen.</i>"
-msgstr "<i>Si el vostre programari no suporta el reconeixement de mà, el Xournal++ pot desactivar la vostra pantalla tàctil quan el llapis estigui a prop de la pantalla.</i>"
+msgid "<i>If your hardware does not support hand recognition, LumeNote can disable your touchscreen when your pen is near the screen.</i>"
+msgstr "<i>Si el vostre programari no suporta el reconeixement de mà, el LumeNote pot desactivar la vostra pantalla tàctil quan el llapis estigui a prop de la pantalla.</i>"
 
 #: ../ui/settings.glade:2355
 msgid "Enable internal Hand Recognition"
@@ -4780,8 +4780,8 @@ msgid "Minimal Top"
 msgstr "Mínima a dalt"
 
 #: ../resources-templates/toolbar.ini.in:69
-msgid "Xournal++"
-msgstr "Xournal++"
+msgid "LumeNote"
+msgstr "LumeNote"
 
 #: ../resources-templates/toolbar.ini.in:77
 msgid "Tablet mode"
@@ -4803,155 +4803,155 @@ msgstr "Barra d'eines a la dreta"
 msgid "Empty Toolbar"
 msgstr "Barra d'eines buida"
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:5
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:5
 msgid "Note-taking application"
 msgstr "Aplicació de presa de notes"
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:6
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:6
 msgid "Take handwritten notes"
 msgstr "Pren notes a mà"
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:7
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:7
 msgid "tablet;Wacom;pen input;PDF Annotation;markup;journal;handwriting;diary;notes;"
 msgstr "tauleta;Wacom;llapis;anotació de PDF;subratllador;diari;escriptura a mà;escriptura;notes;"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:8
-msgid "Xournalpp Developers"
-msgstr "Desenvolupadors del Xournalpp"
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:8
+msgid "LumeNote Developers"
+msgstr "Desenvolupadors del LumeNote"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:10
-msgid "Xournal++ is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on Xournal Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
-msgstr "El Xournal++ és un programari per a prendre notes a mà escrit en C++ i que pretén ser ràpid, flexible i funcional. El reconeixedor de traços i altres parts es basen en el codi del Xournal, que podeu trobar al sourceforge. Suporta GNU/Linux (Ubuntu, Debian, Arch i SUSE), macOS i Windows. Admet entrades a través de llapis òptics, com ara els de les tauletes Wacom."
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:10
+msgid "LumeNote is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on LumeNote Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
+msgstr "El LumeNote és un programari per a prendre notes a mà escrit en C++ i que pretén ser ràpid, flexible i funcional. El reconeixedor de traços i altres parts es basen en el codi del LumeNote, que podeu trobar al sourceforge. Suporta GNU/Linux (Ubuntu, Debian, Arch i SUSE), macOS i Windows. Admet entrades a través de llapis òptics, com ara els de les tauletes Wacom."
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:17
-msgid "Xournal++ features:"
-msgstr "Característiques i funcions del Xournal++:"
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:17
+msgid "LumeNote features:"
+msgstr "Característiques i funcions del LumeNote:"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:21
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:21
 msgid "Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)"
 msgstr "Suporta llapis sensibles a la pressió i llapis de tauletes digitals (com ara les tauletes Wacom, Huion, XP Pen, etc.)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:22
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:22
 msgid "Paper backgrounds for note-taking, scratch paper, or whiteboarding"
 msgstr "Fons de paper amb guies per a prendre notes o fer esbossos"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:23
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:23
 msgid "Annotate on top of PDFs"
 msgstr "Permet escriure comentaris a sobre de fitxers PDF"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:24
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:24
 msgid "Select text from the background PDF, copy, highlight or underline it or strike it through"
 msgstr "Permet seleccionar, copiar, tatxar, ressaltar o subratllar text del PDF de fons"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:25
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:25
 msgid "Follow links from the background PDF"
 msgstr "Permet obrir els enllaços del PDF de fons"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:26
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:26
 msgid "Export to a variety of formats including SVG, PNG and PDF, both from the GUI and command line"
 msgstr "Conversió a diversos formats com ara SVG, PNG i PDF, tant des de la interfície gràfica com de la línia de comandes"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:27
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:27
 msgid "Different drawing tools (e.g. pen, highlighter) and stroke styles (e.g. solid, dotted)"
 msgstr "Eines de dibuix (llapis, subratllador...) i estils de traç (línia contínua, puntejada...)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:28
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:28
 msgid "Shape drawing (line, arrow, circle, rectangle, spline)"
 msgstr "Eines per a dibuixar formes (línies, fletxes, cercles, rectangles o corbes spline)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:29
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:29
 msgid "Use the set-square and compass tools for measurements or as a guide for drawing straight lines, circular arcs and radii"
 msgstr "Transportadors i cartabons per a mesurar o per a dibuixar línies rectes, radis i arcs circulars"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:30
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:30
 msgid "Fill shape functionality"
 msgstr "Funció per a omplir les formes"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:31
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:31
 msgid "Shape resizing and rotation"
 msgstr "Redimensionament i gir de les formes"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:32
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:32
 msgid "Rotation and grid snapping for precise alignment of objects"
 msgstr "Ajust a la rotació i la graella per a alineació precisa d'objectes"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:33
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:33
 msgid "Input stabilization for smoother writing/drawing"
 msgstr "Estabilització de l'entrada per a dibuixar i escriure millor"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:34
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:34
 msgid "Text tool for adding text in different fonts, colors, and sizes"
 msgstr "Eina de text per a afegir-ne amb diferents tipus de lletres, mides i colors"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:35
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:35
 msgid "Enhanced support for image insertion"
 msgstr "Suport millorat per a afegir imatges"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:36
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:36
 msgid "Eraser with multiple configurations"
 msgstr "Goma d'esborrar amb diferents opcions"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:37
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:37
 msgid "LaTeX support (requires a working LaTeX installation) with customizable template and a resizable editor with syntax highlighting"
 msgstr "Suport LaTeX (cal una instal·lació de LaTeX funcional) amb plantilles personalitzables i un editor amb ressaltat de sintaxi"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:38
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:38
 msgid "Sidebar containing page previews with advanced page sorting, PDF bookmarks and layers (can be individually hidden/edited)"
 msgstr "Barra lateral amb previsualitzacions de les pàgines i ordenació avançada de les pàgines, marcadors PDF i capes (que es poden editar o amagar una a una)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:39
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:39
 msgid "Allows mapping different tools/colors etc. to stylus/mouse buttons"
 msgstr "Permet establir el comportament dels diferents botons del ratolí/llapis i associar-los a eines o colors"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:40
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:40
 msgid "Customizable toolbar with multiple configurations, e.g. to optimize toolbar for portrait/landscape"
 msgstr "Barra d'eines personalitzable amb diferents configuracions per tal d'optimitzar la barra si es treballa amb pàgines en vertical o apaïsades"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:41
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:41
 msgid "Custom color palette support using the .gpl format"
 msgstr "Suport per a paletes de color personalitzades amb el format de fitxer .gpl"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:42
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:42
 msgid "Page template definitions"
 msgstr "Definicions de plantilles de pàgina"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:43
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:43
 msgid "Bug reporting, autosave, and auto backup tools"
 msgstr "Eines d'informes d'error, autodesades i recuperació automàtica"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:44
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:44
 msgid "Audio recording and playback alongside with handwritten notes"
 msgstr "Gravació i reproducció d'àudio juntament amb notes escrites"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:45
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:45
 msgid "Multi language support (over 20 languages supported)"
 msgstr "Suport per a més de 20 idiomes (i podeu afegir-hi el vostre)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:46
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:46
 msgid "Plugins using Lua scripting"
 msgstr "Complements que fan servir scripts LUA"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:57
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:57
 msgid "Note taking"
 msgstr "Prendre notes"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:61
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:61
 msgid "PDF annotation"
 msgstr "Anotació de PDF"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:65
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:65
 msgid "LaTeX with customized preamble"
 msgstr "LaTeX amb preàmbul personalitzat"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:4
-msgid "Xournal note file"
-msgstr "Fitxer de notes Xournal"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:4
+msgid "LumeNote note file"
+msgstr "Fitxer de notes LumeNote"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:8
-msgid "Xournal++ note file"
-msgstr "Fitxer de notes Xournal++"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:8
+msgid "LumeNote note file"
+msgstr "Fitxer de notes LumeNote"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:12
-msgid "Xournal++ page template file"
-msgstr "Fitxer de plantilla de pàgina Xournal++"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:12
+msgid "LumeNote page template file"
+msgstr "Fitxer de plantilla de pàgina LumeNote"
 

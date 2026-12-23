@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Input handler for the compass.
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,7 @@ struct InputEvent;
 class CompassInputHandler: public GeometryToolInputHandler {
 
 public:
-    explicit CompassInputHandler(XournalView* xournalView, GeometryToolController* controller);
+    explicit CompassInputHandler(LumeNoteView* lumenoteView, GeometryToolController* controller);
     ~CompassInputHandler() noexcept override;
 
 private:

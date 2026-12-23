@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A stroke which is temporary used if you erase a part
  * This class remembers which sections of a stroke have not yet been erased, until the eraser sequence is concluded
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

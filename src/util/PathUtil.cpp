@@ -43,10 +43,10 @@
 
 #ifdef GHC_FILESYSTEM
 // Fix of ghc::filesystem bug (path::operator/=() won't support string_views)
-constexpr auto const* CONFIG_FOLDER_NAME = "xournalpp";
+constexpr auto const* CONFIG_FOLDER_NAME = "lumenote";
 #else
 using namespace std::string_view_literals;
-constexpr auto CONFIG_FOLDER_NAME = "xournalpp"sv;
+constexpr auto CONFIG_FOLDER_NAME = "lumenote"sv;
 #endif
 
 #ifdef _WIN32
@@ -158,7 +158,7 @@ auto Util::getEscapedPath(const fs::path& path) -> std::string {
     return escaped;
 }
 
-auto Util::hasXournalFileExt(const fs::path& path) -> bool {
+auto Util::hasLumeNoteFileExt(const fs::path& path) -> bool {
     auto extension = StringUtils::toLowerCase(path.extension().string());
     return extension == ".xoj" || extension == ".xopp";
 }
@@ -463,7 +463,7 @@ auto Util::getCacheFile(const fs::path& relativeFileName) -> fs::path {
 
 auto Util::getTmpDirSubfolder(const fs::path& subfolder) -> fs::path {
     auto p = GFilename(g_get_tmp_dir()).toPath().value_or(fs::path());
-    p /= FS(_F("xournalpp-{1}") % Util::getPid());
+    p /= FS(_F("lumenote-{1}") % Util::getPid());
     p /= subfolder;
     return Util::ensureFolderExists(p);
 }
@@ -514,7 +514,7 @@ bool Util::safeRenameFile(fs::path const& from, fs::path const& to) {
         return false;
     }
 
-    // Due to https://github.com/xournalpp/xournalpp/issues/1122,
+    // Due to https://github.com/plumbyte-dev/LumeNote/issues/1122,
     // we first attempt to move the file with fs::rename.
     // If this fails, we then copy and delete the source, as
     // discussed in the issue

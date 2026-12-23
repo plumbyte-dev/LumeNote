@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
- * Export a document for as .xoj compatible for Xournal,
+ * Export a document for as .xoj compatible for LumeNote,
  * remove all additional features which break the compatibility
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

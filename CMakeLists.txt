@@ -20,18 +20,18 @@ endif()
 
 ## Project related Variables
 ## Also update changelog in debian folder!
-project(xournalpp
+project(lumenote
         VERSION 1.3.8
-        DESCRIPTION "Xournal++ - Open source hand note-taking program"
-        HOMEPAGE_URL "https://xournalpp.github.io/"
+        DESCRIPTION "LumeNote - Open source hand note-taking program"
+        HOMEPAGE_URL "https://github.com/plumbyte-dev/LumeNote/"
         LANGUAGES CXX C)
 # according to https://cmake.org/cmake/help/latest/command/project.html we must fix the suffix:
 # And https://gitlab.kitware.com/cmake/cmake/-/issues/16716 is still open:
 set(VERSION_SUFFIX "+dev")
 set(PROJECT_VERSION "${PROJECT_VERSION}${VERSION_SUFFIX}")
-set(xournalpp_VERSION ${PROJECT_VERSION})
+set(lumenote_VERSION ${PROJECT_VERSION})
 set(CMAKE_PROJECT_VERSION ${PROJECT_VERSION})
-set(PROJECT_CONTACT "core.xournalpp@github.com")
+set(PROJECT_CONTACT "plumbyte-dev@users.noreply.github.com")
 
 ## CMAKE_Variables
 set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake/find" "${PROJECT_SOURCE_DIR}/cmake/include")
@@ -186,14 +186,14 @@ endif ()
 
 option(ENABLE_PLUGINS "Compile with plugin support" ON)
 if (ENABLE_PLUGINS)
-    message(STATUS "Enable Xournal++ Plugins")
+    message(STATUS "Enable LumeNote Plugins")
     find_package(Lua REQUIRED)
     add_library(lua INTERFACE)
     target_link_libraries(lua INTERFACE ${LUA_LIBRARIES})
     target_include_directories(lua INTERFACE ${LUA_INCLUDE_DIR})
     add_library(Lua::lua ALIAS lua)
 else ()
-    message(STATUS "Disable Xournal++ Plugins")
+    message(STATUS "Disable LumeNote Plugins")
 endif ()
 
 option(ENABLE_GTK_SOURCEVIEW "Enable syntax highlighting in TeX editor" ON)
@@ -316,7 +316,7 @@ mark_as_advanced(FORCE
 # Advanced development config
 set(DEV_TOOLBAR_CONFIG "toolbar.ini" CACHE STRING "Toolbar config file name")
 set(DEV_SETTINGS_XML_FILE "settings.xml" CACHE STRING "Settings file name")
-set(DEV_DEFAULT_PALETTE_FILE "xournal.gpl" CACHE STRING "Default Color Palette")
+set(DEV_DEFAULT_PALETTE_FILE "lumenote.gpl" CACHE STRING "Default Color Palette")
 set(DEV_PRINT_CONFIG_FILE "print-config.ini" CACHE STRING "Print config file name")
 set(DEV_METADATA_FILE "metadata.ini" CACHE STRING "Metadata file name")
 set(DEV_ERRORLOG_DIR "errorlogs" CACHE STRING "Directory where errorlogfiles will be placed")
@@ -353,8 +353,8 @@ configure_file(
         ESCAPE_QUOTES @ONLY
 )
 
-option(xournalpp_LINT "enable lint (clang-tidy) target" OFF)
-if (xournalpp_LINT)
+option(lumenote_LINT "enable lint (clang-tidy) target" OFF)
+if (lumenote_LINT)
     include(clang-tidy)
 endif ()
 
@@ -362,7 +362,7 @@ endif ()
 add_subdirectory(src)
 
 ## Tests ##
-option (ENABLE_GTEST "Enable gtest build for xournalpp application" OFF)
+option (ENABLE_GTEST "Enable gtest build for lumenote application" OFF)
 if (ENABLE_GTEST)
   enable_testing()
   add_subdirectory (test ${CMAKE_BINARY_DIR}/test EXCLUDE_FROM_ALL)
@@ -378,20 +378,20 @@ add_subdirectory (man)
 
 # Install resources
 install(DIRECTORY ui
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/lumenote"
+        COMPONENT lumenote
         )
 install(DIRECTORY plugins
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/lumenote"
+        COMPONENT lumenote
         )
 install(DIRECTORY resources
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/lumenote"
+        COMPONENT lumenote
         )
 install(DIRECTORY palettes
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/lumenote"
+        COMPONENT lumenote
         )
 
 # Install desktop shortcuts for Linux
@@ -399,7 +399,7 @@ if (${INSTALL_DESKTOP_FILES})
     message("Installing desktop files")
 
     # Install icons
-    install(FILES ui/pixmaps/com.github.xournalpp.xournalpp.svg
+    install(FILES ui/pixmaps/com.github.lumenote.lumenote.svg
             DESTINATION share/icons/hicolor/scalable/apps)
     install(FILES ui/pixmaps/application-x-xopp.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
@@ -411,11 +411,11 @@ if (${INSTALL_DESKTOP_FILES})
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/gnome-mime-application-x-xopt.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.xournalpp.xournalpp.xml
+    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.lumenote.lumenote.xml
             DESTINATION share/mime/packages)
-    install(FILES desktop/com.github.xournalpp.xournalpp.thumbnailer
+    install(FILES desktop/com.github.lumenote.lumenote.thumbnailer
             DESTINATION share/thumbnailers)
-    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.xournalpp.xournalpp.appdata.xml
+    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.lumenote.lumenote.appdata.xml
             DESTINATION share/metainfo)
 endif ()
 
@@ -429,7 +429,7 @@ configure_file(
 add_custom_target(uninstall
         COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake/cmake_uninstall.cmake
 
-        COMMENT "Uninstall entire Xournal++"
+        COMMENT "Uninstall entire LumeNote"
         )
 
 message("
@@ -456,8 +456,8 @@ set(CPACK_PACKAGE_NAME ${PROJECT_NAME})
 set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION}~git${PACKAGE_TIMESTAMP}-${RELEASE_IDENTIFIER}-${DISTRO_CODENAME})
 set(CPACK_PACKAGE_DESCRIPTION_FILE "${PROJECT_SOURCE_DIR}/package_description")
 set(CPACK_PACKAGE_CONTACT "${PROJECT_CONTACT}")
-set(CPACK_PACKAGE_INSTALL_DIRECTORY "Xournal++")
-set(CPACK_PACKAGE_FILE_NAME "xournalpp-${PROJECT_VERSION}-${DISTRO_NAME}-${DISTRO_CODENAME}-${PACKAGE_ARCH}")
+set(CPACK_PACKAGE_INSTALL_DIRECTORY "LumeNote")
+set(CPACK_PACKAGE_FILE_NAME "lumenote-${PROJECT_VERSION}-${DISTRO_NAME}-${DISTRO_CODENAME}-${PACKAGE_ARCH}")
 set(CPACK_OUTPUT_FILE_PREFIX packages)
 set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE")
 set(CPACK_STRIP_FILES ON) # Debian packages must be stripped from debug messages, so lintian doesn't complain
@@ -485,14 +485,14 @@ if (CPACK_GENERATOR MATCHES "DEB")
     message("Preparing documentation for DEB package")
     add_custom_target(package_documentation ALL)
 
-    #Compress changelog and save it as share/doc/xournalpp/changelog.Debian.gz
+    #Compress changelog and save it as share/doc/lumenote/changelog.Debian.gz
     add_custom_command(TARGET package_documentation PRE_BUILD
             COMMAND gzip -c -9 -n "${PROJECT_SOURCE_DIR}/debian/changelog" > "changelog.Debian.gz" VERBATIM)
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/changelog.Debian.gz" DESTINATION "share/doc/xournalpp/")
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/changelog.Debian.gz" DESTINATION "share/doc/lumenote/")
 
     message("Install copyright for DEB package")
-    #Copy copyright to share/doc/xournalpp/copyright
-    install(FILES "${PROJECT_SOURCE_DIR}/debian/copyright" DESTINATION "share/doc/xournalpp/")
+    #Copy copyright to share/doc/lumenote/copyright
+    install(FILES "${PROJECT_SOURCE_DIR}/debian/copyright" DESTINATION "share/doc/lumenote/")
 endif ()
 
 if (NOT DEFINED CPACK_GENERATOR)

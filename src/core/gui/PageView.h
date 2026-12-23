@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Displays a single page
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -44,7 +44,7 @@ class Text;
 class TextEditor;
 class LinkHandler;
 class VerticalToolHandler;
-class XournalView;
+class LumeNoteView;
 class Element;
 class PositionInputData;
 class Range;
@@ -59,7 +59,7 @@ class ToolView;
 
 class XojPageView: public LegacyRedrawable, public PageListener, public xoj::view::Repaintable {
 public:
-    XojPageView(XournalView* xournal, const PageRef& page);
+    XojPageView(LumeNoteView* lumenote, const PageRef& page);
     ~XojPageView() override;
 
 public:
@@ -140,7 +140,7 @@ public:
      */
     const PageRef getPage() const;
 
-    XournalView* getXournal() const;
+    LumeNoteView* getLumeNote() const;
 
     /**
      * Returns the width of this XojPageView as displayed
@@ -238,7 +238,7 @@ private:
 
 private:
     PageRef page;
-    XournalView* xournal = nullptr;
+    LumeNoteView* lumenote = nullptr;
     Settings* settings = nullptr;
     std::unique_ptr<EraseHandler> eraser;
     std::unique_ptr<InputHandler> inputHandler;

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Class to save audio data in an opus file
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

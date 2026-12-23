@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xournalpp\n"
+"Project-Id-Version: lumenote\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 17:25+0000\n"
 "PO-Revision-Date: 2026-11-29 04:22\n"
@@ -11,10 +11,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Crowdin-Project: xournalpp\n"
+"X-Crowdin-Project: lumenote\n"
 "X-Crowdin-Project-ID: 363247\n"
 "X-Crowdin-Language: tr\n"
-"X-Crowdin-File: /master/xournalpp.pot\n"
+"X-Crowdin-File: /master/lumenote.pot\n"
 "X-Crowdin-File-ID: 38\n"
 
 #: ../src/core/control/AudioController.cpp:120
@@ -144,8 +144,8 @@ msgid "File version mismatch"
 msgstr "Dosya sürümü uyuşmuyor"
 
 #: ../src/core/control/Control.cpp:1680
-msgid "The file being loaded has a file format version newer than the one currently supported by this version of Xournal++, so it may not load properly. Open anyways?"
-msgstr "Açılmakta olan dosya şu anki Xournal++ sürümünden daha yeni bir sürüme sahip, bu nedenle düzgün yüklenmeyebilir. Yine de aç?"
+msgid "The file being loaded has a file format version newer than the one currently supported by this version of LumeNote, so it may not load properly. Open anyways?"
+msgstr "Açılmakta olan dosya şu anki LumeNote sürümünden daha yeni bir sürüme sahip, bu nedenle düzgün yüklenmeyebilir. Yine de aç?"
 
 #: ../src/core/control/Control.cpp:1703
 #, c++-format
@@ -332,7 +332,7 @@ msgid "Could not load LaTeX PDF file"
 msgstr "LaTeX PDF dosyası yüklenemedi"
 
 #: ../src/core/control/PageBackgroundChangeController.cpp:111
-#: ../src/core/control/XournalMain.cpp:231
+#: ../src/core/control/LumeNoteMain.cpp:231
 #: ../src/core/control/xojfile/LoadHandler.cpp:262
 #: ../src/core/control/xojfile/LoadHandler.cpp:281
 #, c++-format
@@ -354,57 +354,57 @@ msgstr "PDF arka planı eksik"
 msgid "Running print operation failed with {1}"
 msgstr "Yazdırma işlemi çalıştırılırken hata: {1}"
 
-#: ../src/core/control/XournalMain.cpp:124
+#: ../src/core/control/LumeNoteMain.cpp:124
 #, c++-format
 msgid "Failed to delete file: {1}"
 msgstr "Bu dosya silinemedi: {1}"
 
-#: ../src/core/control/XournalMain.cpp:126
+#: ../src/core/control/LumeNoteMain.cpp:126
 msgid "Please delete the file manually"
 msgstr "Lütfen dosyayı manuel olarak silin"
 
-#: ../src/core/control/XournalMain.cpp:138
-msgid "Xournal++ crashed last time. Would you like to restore the last edited file?"
-msgstr "Xournal++ son kez çöktü. Son düzenlenen dosyayı geri yüklemek ister misiniz?"
+#: ../src/core/control/LumeNoteMain.cpp:138
+msgid "LumeNote crashed last time. Would you like to restore the last edited file?"
+msgstr "LumeNote son kez çöktü. Son düzenlenen dosyayı geri yüklemek ister misiniz?"
 
-#: ../src/core/control/XournalMain.cpp:141
+#: ../src/core/control/LumeNoteMain.cpp:141
 msgid "Recovery file detected"
 msgstr "Kurtarma dosyası algılandı"
 
-#: ../src/core/control/XournalMain.cpp:142
+#: ../src/core/control/LumeNoteMain.cpp:142
 msgid "Delete file"
 msgstr "Dosyayı sil"
 
-#: ../src/core/control/XournalMain.cpp:142
+#: ../src/core/control/LumeNoteMain.cpp:142
 msgid "Restore file"
 msgstr "Dosyayı geri yükle"
 
-#: ../src/core/control/XournalMain.cpp:162
+#: ../src/core/control/LumeNoteMain.cpp:162
 #, c++-format
 msgid "The background file \"{1}\" could not be found. It might have been moved, renamed or deleted."
 msgstr "Arka plan dosyası “{1}” bulunamadı. Taşınmış, yeniden adlandırılmış veya silinmiş olabilir."
 
-#: ../src/core/control/XournalMain.cpp:177
+#: ../src/core/control/LumeNoteMain.cpp:177
 #, c++-format
 msgid "Error loading document: {1}"
 msgstr "Belge okunurken hata oluştu: {1}"
 
-#: ../src/core/control/XournalMain.cpp:210
+#: ../src/core/control/LumeNoteMain.cpp:210
 #, c++-format
 msgid "Error exporting image: {1}"
 msgstr "Görsel dışa aktarılırken hata oluştu: {1}"
 
-#: ../src/core/control/XournalMain.cpp:239
+#: ../src/core/control/LumeNoteMain.cpp:239
 #, c++-format
 msgid "Error saving document: {1}"
 msgstr "Belge kaydedilirken hata oluştu: {1}"
 
-#: ../src/core/control/XournalMain.cpp:269
+#: ../src/core/control/LumeNoteMain.cpp:269
 #, c++-format
 msgid "Error exporting PDF: {1}"
 msgstr "PDF dışa aktarılırken hata oluştu: {1}"
 
-#: ../src/core/control/XournalMain.cpp:375
+#: ../src/core/control/LumeNoteMain.cpp:375
 #, c++-format
 msgid "<span foreground='red' size='x-large'>Missing the needed UI file:\n"
 "<b>{1}</b></span>\n"
@@ -419,56 +419,56 @@ msgstr "<span foreground='red' size='x-large'>Gerekli kullanıcı arayüzü dosy
 "  Çalışma Dizininde değil\n"
 "  {2} içinde değil"
 
-#: ../src/core/control/XournalMain.cpp:380
+#: ../src/core/control/LumeNoteMain.cpp:380
 msgid "\n\n"
 "Will now attempt to run without this file."
 msgstr "\n\n"
 "Şimdi bu dosya olmadan çalıştırma denenecek."
 
-#: ../src/core/control/XournalMain.cpp:402
-#: ../src/core/control/XournalMain.cpp:463
-msgid "Sorry, Xournal++ can only open one file at once.\n"
+#: ../src/core/control/LumeNoteMain.cpp:402
+#: ../src/core/control/LumeNoteMain.cpp:463
+msgid "Sorry, LumeNote can only open one file at once.\n"
 "Others are ignored."
-msgstr "Üzgünüz, Xournal++ bir kerede yalnızca bir dosyayı açabilir.\n"
+msgstr "Üzgünüz, LumeNote bir kerede yalnızca bir dosyayı açabilir.\n"
 "Diğerleri yok sayılır."
 
-#: ../src/core/control/XournalMain.cpp:413
+#: ../src/core/control/LumeNoteMain.cpp:413
 #, c++-format
 msgid "File {1} does not exist."
 msgstr "{1} dosyası yok."
 
-#: ../src/core/control/XournalMain.cpp:417
+#: ../src/core/control/LumeNoteMain.cpp:417
 #, c++-format
 msgid "Filesystem error: {1}\n"
-"Sorry, Xournal++ cannot open the file: {2}\n"
+"Sorry, LumeNote cannot open the file: {2}\n"
 "Consider copying the file to a local directory."
 msgstr "Dosya sistemi hatası: {1}\n"
-"Xournal++ dosyayı açamadı: {2}\n"
+"LumeNote dosyayı açamadı: {2}\n"
 "Dosyayı yerel dizine kopyalamayı düşünün."
 
-#: ../src/core/control/XournalMain.cpp:619
+#: ../src/core/control/LumeNoteMain.cpp:619
 msgid "Jump to Page (first Page: 1)"
 msgstr "Sayfaya Git (ilk Sayfa: 1)"
 
-#: ../src/core/control/XournalMain.cpp:623
-msgid "Get version of xournalpp"
-msgstr "Xournalpp sürümünü edinin"
+#: ../src/core/control/LumeNoteMain.cpp:623
+msgid "Get version of lumenote"
+msgstr "LumeNote sürümünü edinin"
 
-#: ../src/core/control/XournalMain.cpp:625
+#: ../src/core/control/LumeNoteMain.cpp:625
 msgid "Disable audio for this session"
 msgstr "Bu oturum için sesi devre dışı bırak"
 
-#: ../src/core/control/XournalMain.cpp:627
+#: ../src/core/control/LumeNoteMain.cpp:627
 msgid "Open PDF in attach mode\n"
 "                                       Ignored if no PDF file is specified."
 msgstr "PDF'yi ekleme modunda aç\n"
 "                                 PDF dosyası belirtilmemişse yoksay."
 
-#: ../src/core/control/XournalMain.cpp:631
+#: ../src/core/control/LumeNoteMain.cpp:631
 msgid "Save xopp-file with the background PDF specified as FILE"
 msgstr "Belirtilen arka plan PDF’siyle xopp dosyasını DOSYA olarak kaydedin"
 
-#: ../src/core/control/XournalMain.cpp:636
+#: ../src/core/control/LumeNoteMain.cpp:636
 #, c++-format
 msgid "Use the provided backend for PDF exports.\n"
 "                                       Available backends: {1}\n"
@@ -477,28 +477,28 @@ msgstr "PDF dışa aktarma için sağlanan arka ucu kullanın.\n"
 "                                       Kullanılabilir arka uçlar: {1}\n"
 "                                       -p/--create-pdf=foo.pdf olmadan etkisi yoktur"
 
-#: ../src/core/control/XournalMain.cpp:645
+#: ../src/core/control/LumeNoteMain.cpp:645
 msgid "Export FILE as PDF"
 msgstr "Dosyayı PDF Olarak Dışa Aktar"
 
-#: ../src/core/control/XournalMain.cpp:648
+#: ../src/core/control/LumeNoteMain.cpp:648
 msgid "Export FILE as image files (one per page)\n"
 "                                       Guess the output format from the extension of IMGFILE\n"
 "                                       Supported formats: .png, .svg"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:654
+#: ../src/core/control/LumeNoteMain.cpp:654
 msgid "Export without background\n"
 "                                       The exported file has transparent or white background,\n"
 "                                       depending on what its format supports\n"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:659
+#: ../src/core/control/LumeNoteMain.cpp:659
 msgid "Export without ruling\n"
 "                                       The exported file has no paper ruling\n"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:664
+#: ../src/core/control/LumeNoteMain.cpp:664
 msgid "Export layers progressively\n"
 "                                       In PDF export, Render layers progressively one by one.\n"
 "                                       This results in N export pages per page with N layers,\n"
@@ -506,40 +506,40 @@ msgid "Export layers progressively\n"
 "                                       The resulting PDF file can be used for a presentation.\n"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:673
+#: ../src/core/control/LumeNoteMain.cpp:673
 msgid "Only export the pages specified by RANGE (e.g. \"2-3,5,7-\")\n"
 "                                       No effect without -p/--create-pdf or -i/--create-img"
 msgstr "Yalnızca ARALIK ile belirtilen sayfaları dışa aktar (örn. \"2-3,5,7-\")  \n"
 "                                 -p/--create-pdf veya -i/--create-img kullanılmadıkça etkili değildir"
 
-#: ../src/core/control/XournalMain.cpp:678
+#: ../src/core/control/LumeNoteMain.cpp:678
 msgid "Only export the layers specified by RANGE (e.g. \"2-3,5,7-\")\n"
 "                                       No effect without -p/--create-pdf or -i/--create-img"
 msgstr "Yalnızca ARALIK ile belirtilen katmanları dışa aktar (örn. \"2-3,5,7-\")  \n"
 "                                 -p/--create-pdf veya -i/--create-img kullanılmadıkça etkili değildir"
 
-#: ../src/core/control/XournalMain.cpp:682
+#: ../src/core/control/LumeNoteMain.cpp:682
 msgid "Set DPI for PNG exports. Default is 300\n"
 "                                       No effect without -i/--create-img=foo.png"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:686
+#: ../src/core/control/LumeNoteMain.cpp:686
 msgid "Set page width for PNG exports\n"
 "                                       No effect without -i/--create-img=foo.png\n"
 "                                       Ignored if --export-png-dpi is used"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:691
+#: ../src/core/control/LumeNoteMain.cpp:691
 msgid "Set page height for PNG exports\n"
 "                                       No effect without -i/--create-img=foo.png\n"
 "                                       Ignored if --export-png-dpi or --export-png-width is used"
 msgstr ""
 
-#: ../src/core/control/XournalMain.cpp:699
+#: ../src/core/control/LumeNoteMain.cpp:699
 msgid "Advanced export options"
 msgstr "Gelişmiş dışa aktarma seçenekleri"
 
-#: ../src/core/control/XournalMain.cpp:700
+#: ../src/core/control/LumeNoteMain.cpp:700
 msgid "Display advanced export options"
 msgstr "Gelişmiş dışa aktarma seçeneklerini görüntüle"
 
@@ -1183,8 +1183,8 @@ msgid "LaTeX editor theme:"
 msgstr "LaTeX düzenleyici teması:"
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:75
-msgid "GtkSourceView was disabled when building Xournal++! Some options will not be available."
-msgstr "Xournal++ derlenirken GtkSourceView devre dışıydı! Bazı seçenekler kullanılamayacak."
+msgid "GtkSourceView was disabled when building LumeNote! Some options will not be available."
+msgstr "LumeNote derlenirken GtkSourceView devre dışıydı! Bazı seçenekler kullanılamayacak."
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:164
 #, c++-format
@@ -1490,12 +1490,12 @@ msgid "Clear list"
 msgstr "Listeyi temizle"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:190
-msgctxt "In the submenu for removing recent documents, this will display on top of the list xournal++ files to separate them from PDF files"
-msgid "Xournal++ Files"
-msgstr "Xournal++ dosyaları"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list lumenote++ files to separate them from PDF files"
+msgid "LumeNote Files"
+msgstr "LumeNote dosyaları"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:199
-msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from xournal++ files"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from lumenote++ files"
 msgid "PDF Files"
 msgstr "PDF dosyaları"
 
@@ -1571,8 +1571,8 @@ msgstr "Özel toolbar.ini dosyası ayrıştırılamadı: {1}\n"
 "Araç çubukları kullanılamayacak"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:280
-msgid "New Xournal"
-msgstr "Yeni Xournal"
+msgid "New LumeNote"
+msgstr "Yeni LumeNote"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:283
 msgid "Export as PDF"
@@ -2276,8 +2276,8 @@ msgstr "\"{1}\" dosyası okunurken hata oluştu:\n"
 
 #: ../src/util/PathUtil.cpp:449
 #, c++-format
-msgid "xournalpp-{1}"
-msgstr "xournalpp-{1}"
+msgid "lumenote-{1}"
+msgstr "lumenote-{1}"
 
 #: ../src/util/PathUtil.cpp:458
 #, c++-format
@@ -2316,51 +2316,51 @@ msgid "Error opening file \"{1}\" in zip archive:\n"
 "{2}"
 msgstr ""
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:127
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:127
 msgid "xoj-preview-extractor: call with INPUT.xoj OUTPUT.png"
 msgstr "xoj-preview-extractor: GİRDİ.xoj ÇIKTI.png ile çağırın"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:140
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:140
 #, c++-format
 msgid "xoj-preview-extractor: file \"{1}\" is not .xoj file"
 msgstr "xoj-preview-extractor: “{1}” dosyası .xoj dosyası değil"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:144
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:144
 #, c++-format
 msgid "xoj-preview-extractor: opening input file \"{1}\" failed"
 msgstr "xoj-preview-extractor: “{1}” girdi dosyası açılamadı"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:148
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:148
 #, c++-format
 msgid "xoj-preview-extractor: file \"{1}\" contains no preview"
 msgstr "xoj-preview-extractor: “{1}” dosyası önizleme içermiyor"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:153
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:153
 msgid "xoj-preview-extractor: no preview and page found, maybe an invalid file?"
 msgstr "xoj-preview-extractor: önizleme ve sayfa bulunamadı, geçersiz bir dosya olabilir mi?"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:193
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:193
 #, c++-format
 msgid "xoj-preview-extractor: could not find icon \"{1}\""
 msgstr "xoj-preview-extractor: “{1}” simgesi bulunamadı"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:211
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:211
 #, c++-format
 msgid "xoj-preview-extractor: opening output file \"{1}\" failed"
 msgstr "xoj-preview-extractor: “{1}” çıktı dosyası açılamadı"
 
-#: ../src/xoj-preview-extractor/xournalpp-thumbnailer.cpp:218
+#: ../src/xoj-preview-extractor/lumenote-thumbnailer.cpp:218
 msgid "xoj-preview-extractor: successfully extracted"
 msgstr "xoj-preview-extractor: başarıyla çıkarıldı"
 
 #: ../ui/about.glade:12
-msgid "About Xournal++"
-msgstr "Xournal++ Hakkında"
+msgid "About LumeNote"
+msgstr "LumeNote Hakkında"
 
 #: ../ui/about.glade:93
-msgid "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgid "<span size=\"xx-large\" weight=\"bold\">LumeNote</span>\n"
 "<i>The next generation</i>"
-msgstr "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgstr "<span size=\"xx-large\" weight=\"bold\">LumeNote</span>\n"
 "<i>Bir sonraki nesil</i>"
 
 #: ../ui/about.glade:133
@@ -2368,10 +2368,10 @@ msgid "Icon Designers"
 msgstr "Simge Tasarımcısı"
 
 #: ../ui/about.glade:186
-msgid "Partially based on Xournal\n"
+msgid "Partially based on LumeNote\n"
 "by Denis Auroux"
 msgstr "Kısmen Denis Auroux tarafından\n"
-"Xournal'e dayanıyor"
+"LumeNote'e dayanıyor"
 
 #: ../ui/about.glade:218
 msgid "Website"
@@ -2413,7 +2413,7 @@ msgid "Crash report"
 msgstr ""
 
 #: ../ui/crashDialog.glade:23
-msgid "Oops... Xournal++ encountered a fatal error"
+msgid "Oops... LumeNote encountered a fatal error"
 msgstr ""
 
 #: ../ui/crashDialog.glade:39
@@ -2938,8 +2938,8 @@ msgid "Plugins"
 msgstr "Eklentiler"
 
 #: ../ui/plugin.glade:81
-msgid "Plugin changes are only applied after Xournal++ is restarted"
-msgstr "Eklenti değişiklikleri yalnızca Xournal++ yeniden başlatıldıktan sonra uygulanır"
+msgid "Plugin changes are only applied after LumeNote is restarted"
+msgstr "Eklenti değişiklikleri yalnızca LumeNote yeniden başlatıldıktan sonra uygulanır"
 
 #: ../ui/pluginEntry.glade:59
 msgid "Author: "
@@ -2986,14 +2986,14 @@ msgid "Inertia"
 msgstr "Eylemsizlik"
 
 #: ../ui/settings.glade:291
-msgid "Xournal++ Preferences"
-msgstr "Xournal++ Tercihleri"
+msgid "LumeNote Preferences"
+msgstr "LumeNote Tercihleri"
 
 #: ../ui/settings.glade:352
 msgid "<i>If the document already was saved you can find it in the same folder with the extension .autosave.xopp\n"
-"If the file was not yet saved you can find it in ~/.cache/xournalpp/autosaves</i>"
+"If the file was not yet saved you can find it in ~/.cache/lumenote/autosaves</i>"
 msgstr "<i>Belge önceden kaydedilmişse, belgeyi .autosave.xopp uzantısıyla aynı klasörde bulabilirsiniz.\n"
-"Dosya henüz kaydedilmemişse, ev dizini içinde ~/.cache/xournalpp/autosaves adıyla bulabilirsiniz.</i>"
+"Dosya henüz kaydedilmemişse, ev dizini içinde ~/.cache/lumenote/autosaves adıyla bulabilirsiniz.</i>"
 
 #: ../ui/settings.glade:371
 msgid "Enable Autosaving"
@@ -3119,16 +3119,16 @@ msgid "Enable Autoloading of Journals"
 msgstr "Günlüklerin Otomatik Yüklenmesini Etkinleştir"
 
 #: ../ui/settings.glade:818
-msgid "If you open a PDF and there is a Xournal file with the same name it will open the xoj file."
-msgstr "Bir PDF açarsanız ve aynı ada sahip bir Xournal dosyası varsa, xoj dosyasını açar."
+msgid "If you open a PDF and there is a LumeNote file with the same name it will open the xoj file."
+msgstr "Bir PDF açarsanız ve aynı ada sahip bir LumeNote dosyası varsa, xoj dosyasını açar."
 
 #: ../ui/settings.glade:829
 msgid "Enable autoloading of most recent file on application startup"
 msgstr "Uygulama başlangıcında en son dosyanın otomatik açılmasını etkinleştir"
 
 #: ../ui/settings.glade:834
-msgid "If enabled Xournal++ will open the most recent document automatically that you can continue editing your last saved document."
-msgstr "Eğer etkinleştirilirse Xournal++, düzenlemeyi sürdürebileceğiniz en son kaydedilen belgeyi otomatik olarak açacaktır."
+msgid "If enabled LumeNote will open the most recent document automatically that you can continue editing your last saved document."
+msgstr "Eğer etkinleştirilirse LumeNote, düzenlemeyi sürdürebileceğiniz en son kaydedilen belgeyi otomatik olarak açacaktır."
 
 #: ../ui/settings.glade:849
 msgid "Autoloading"
@@ -3381,8 +3381,8 @@ msgid "<i>You can configure devices, not identified by GTK as touchscreen, to be
 msgstr "<i>GTK tarafından dokunmatik ekran olarak tanımlanmayan aygıtları, sanki onlardan biriymiş gibi davranacak şekilde yapılandırabilirsiniz.</i>"
 
 #: ../ui/settings.glade:2341
-msgid "<i>If your hardware does not support hand recognition, Xournal++ can disable your touchscreen when your pen is near the screen.</i>"
-msgstr "<i>Donanımınız el tanımayı desteklemiyorsa, kaleminiz ekrana yakın olduğunda Xournal++ dokunmatik ekranınızı devre dışı bırakabilir.</i>"
+msgid "<i>If your hardware does not support hand recognition, LumeNote can disable your touchscreen when your pen is near the screen.</i>"
+msgstr "<i>Donanımınız el tanımayı desteklemiyorsa, kaleminiz ekrana yakın olduğunda LumeNote dokunmatik ekranınızı devre dışı bırakabilir.</i>"
 
 #: ../ui/settings.glade:2355
 msgid "Enable internal Hand Recognition"
@@ -4741,8 +4741,8 @@ msgid "Minimal Top"
 msgstr "Asgari Üst"
 
 #: ../resources-templates/toolbar.ini.in:69
-msgid "Xournal++"
-msgstr "Xournal++"
+msgid "LumeNote"
+msgstr "LumeNote"
 
 #: ../resources-templates/toolbar.ini.in:77
 msgid "Tablet mode"
@@ -4764,155 +4764,155 @@ msgstr "Sağ Araç Çubuğu"
 msgid "Empty Toolbar"
 msgstr "Boş Araç Çubuğu"
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:5
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:5
 msgid "Note-taking application"
 msgstr ""
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:6
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:6
 msgid "Take handwritten notes"
 msgstr "Elle yazılmış notlar al"
 
-#: ../desktop/com.github.xournalpp.xournalpp.desktop.in:7
+#: ../desktop/com.github.lumenote.lumenote.desktop.in:7
 msgid "tablet;Wacom;pen input;PDF Annotation;markup;journal;handwriting;diary;notes;"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:8
-msgid "Xournalpp Developers"
-msgstr "Xournalpp Geliştiricileri"
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:8
+msgid "LumeNote Developers"
+msgstr "LumeNote Geliştiricileri"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:10
-msgid "Xournal++ is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on Xournal Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:10
+msgid "LumeNote is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on LumeNote Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:17
-msgid "Xournal++ features:"
-msgstr "Xournal++ özellikleri:"
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:17
+msgid "LumeNote features:"
+msgstr "LumeNote özellikleri:"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:21
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:21
 msgid "Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:22
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:22
 msgid "Paper backgrounds for note-taking, scratch paper, or whiteboarding"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:23
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:23
 msgid "Annotate on top of PDFs"
 msgstr "PDF’ler üzerine açıklama ve notlar ekle"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:24
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:24
 msgid "Select text from the background PDF, copy, highlight or underline it or strike it through"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:25
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:25
 msgid "Follow links from the background PDF"
 msgstr "Arka plan PDF’deki bağlantıları izle"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:26
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:26
 msgid "Export to a variety of formats including SVG, PNG and PDF, both from the GUI and command line"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:27
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:27
 msgid "Different drawing tools (e.g. pen, highlighter) and stroke styles (e.g. solid, dotted)"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:28
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:28
 msgid "Shape drawing (line, arrow, circle, rectangle, spline)"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:29
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:29
 msgid "Use the set-square and compass tools for measurements or as a guide for drawing straight lines, circular arcs and radii"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:30
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:30
 msgid "Fill shape functionality"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:31
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:31
 msgid "Shape resizing and rotation"
 msgstr "Şekil yeniden boyutlandırma ve döndürme"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:32
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:32
 msgid "Rotation and grid snapping for precise alignment of objects"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:33
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:33
 msgid "Input stabilization for smoother writing/drawing"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:34
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:34
 msgid "Text tool for adding text in different fonts, colors, and sizes"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:35
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:35
 msgid "Enhanced support for image insertion"
 msgstr "Resim ekleme için iyileştirilmiş destek"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:36
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:36
 msgid "Eraser with multiple configurations"
 msgstr "Birden çok yapılandırma ile silgi"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:37
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:37
 msgid "LaTeX support (requires a working LaTeX installation) with customizable template and a resizable editor with syntax highlighting"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:38
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:38
 msgid "Sidebar containing page previews with advanced page sorting, PDF bookmarks and layers (can be individually hidden/edited)"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:39
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:39
 msgid "Allows mapping different tools/colors etc. to stylus/mouse buttons"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:40
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:40
 msgid "Customizable toolbar with multiple configurations, e.g. to optimize toolbar for portrait/landscape"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:41
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:41
 msgid "Custom color palette support using the .gpl format"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:42
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:42
 msgid "Page template definitions"
 msgstr "Sayfa şablon tanımları"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:43
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:43
 msgid "Bug reporting, autosave, and auto backup tools"
 msgstr "Hata raporlama, otomatik kayıt ve otomatik yedekleme araçları"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:44
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:44
 msgid "Audio recording and playback alongside with handwritten notes"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:45
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:45
 msgid "Multi language support (over 20 languages supported)"
 msgstr "Çoklu dil desteği (20+ dil destekleniyor)"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:46
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:46
 msgid "Plugins using Lua scripting"
 msgstr "Lua betiklerini kullanan eklentiler"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:57
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:57
 msgid "Note taking"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:61
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:61
 msgid "PDF annotation"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:65
+#: ../resources-templates/com.github.lumenote.lumenote.appdata.xml.in:65
 msgid "LaTeX with customized preamble"
 msgstr ""
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:4
-msgid "Xournal note file"
-msgstr "Xournal not dosyası"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:4
+msgid "LumeNote note file"
+msgstr "LumeNote not dosyası"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:8
-msgid "Xournal++ note file"
-msgstr "Xournal++ not dosyası"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:8
+msgid "LumeNote note file"
+msgstr "LumeNote not dosyası"
 
-#: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:12
-msgid "Xournal++ page template file"
-msgstr "Xournal++ sayfa şablon dosyası"
+#: ../resources-templates/com.github.lumenote.lumenote.xml.in:12
+msgid "LumeNote page template file"
+msgstr "LumeNote sayfa şablon dosyası"
 

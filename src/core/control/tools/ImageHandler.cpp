@@ -14,7 +14,7 @@
 #include "control/tools/EditSelection.h"  // for EditSelection
 #include "gui/MainWindow.h"               // for MainWindow
 #include "gui/PageView.h"                 // for XojPageView
-#include "gui/XournalView.h"              // for XournalView
+#include "gui/LumeNoteView.h"              // for LumeNoteView
 #include "gui/dialog/XojOpenDlg.h"        // for showOpenImageDialog
 #include "model/Image.h"
 #include "model/Layer.h"            // for Layer
@@ -89,9 +89,9 @@ bool ImageHandler::addImageToDocument(std::unique_ptr<Image> img, PageRef page, 
         control->getUndoRedoHandler()->addUndoAction(std::make_unique<InsertUndoAction>(page, layer, img.get()));
     }
 
-    XournalView* xournal = control->getWindow()->getXournal();
-    auto pageNr = xournal->getCurrentPage();
-    auto* view = xournal->getViewFor(pageNr);
+    LumeNoteView* lumenote = control->getWindow()->getLumeNote();
+    auto pageNr = lumenote->getCurrentPage();
+    auto* view = lumenote->getViewFor(pageNr);
 
     if (view->getPage() != page) {
         g_warning("Active page changed while you selected the image. Aborting.");
@@ -99,7 +99,7 @@ bool ImageHandler::addImageToDocument(std::unique_ptr<Image> img, PageRef page, 
     }
 
     auto sel = SelectionFactory::createFromFloatingElement(control, page, layer, view, std::move(img));
-    control->getWindow()->getXournal()->setSelection(sel.release());
+    control->getWindow()->getLumeNote()->setSelection(sel.release());
     return true;
 }
 

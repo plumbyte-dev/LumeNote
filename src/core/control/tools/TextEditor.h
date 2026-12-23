@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Text editor gui (for Text Tool)
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -48,7 +48,7 @@ class TextEditionView;
 
 class TextEditor: public OverlayBase {
 public:
-    TextEditor(Control* control, const PageRef& page, GtkWidget* xournalWidget, double x, double y);
+    TextEditor(Control* control, const PageRef& page, GtkWidget* lumenoteWidget, double x, double y);
     virtual ~TextEditor();
 
     /** Represents the different kinds of text selection */
@@ -168,7 +168,7 @@ private:
     /**
      * @brief Pointer to the main window's widget. Used for fetching settings and clipboards, and ringing the bell.
      */
-    GtkWidget* xournalWidget;
+    GtkWidget* lumenoteWidget;
 
     /**
      * @brief Text element under edition, clone of the original Text element (if any)

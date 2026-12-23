@@ -6,7 +6,7 @@
 #include "util/gtk4_helper.h"
 #include "util/i18n.h"
 
-static const char* const G_OBJECT_PALETTE_PATH = "xournalpp.palettePath";
+static const char* const G_OBJECT_PALETTE_PATH = "lumenote.palettePath";
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

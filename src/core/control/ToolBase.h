@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Base class for a tool, which contains the tool configuration,
  * this is also used for other classes, e.g. to store current tool configuration
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

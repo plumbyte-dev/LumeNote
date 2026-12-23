@@ -1,4 +1,4 @@
-## xournalpp-thumbnailer executable ##
+## lumenote-thumbnailer executable ##
 
 if (WIN32)
   # Windows does not support the thumbnailer like this
@@ -12,8 +12,8 @@ if (DEV_ENABLE_GCOV)
   add_link_options("--coverage")
 endif (DEV_ENABLE_GCOV)
 
-add_executable (xournalpp-thumbnailer
-        xournalpp-thumbnailer.cpp
+add_executable (lumenote-thumbnailer
+        lumenote-thumbnailer.cpp
         "${PROJECT_SOURCE_DIR}/src/util/GzUtil.cpp"
         "${PROJECT_SOURCE_DIR}/src/util/PlaceholderString.cpp"
         "${PROJECT_SOURCE_DIR}/src/util/StringUtils.cpp"
@@ -22,8 +22,8 @@ add_executable (xournalpp-thumbnailer
         "${PROJECT_SOURCE_DIR}/src/util/XojPreviewExtractor.cpp"
         )
 
-target_compile_features (xournalpp-thumbnailer PRIVATE cxx_std_20)
-target_link_libraries (xournalpp-thumbnailer
+target_compile_features (lumenote-thumbnailer PRIVATE cxx_std_20)
+target_link_libraries (lumenote-thumbnailer
   util
   ${ZLIB_LIBRARIES}
   ${librsvg_LDFLAGS}
@@ -31,29 +31,29 @@ target_link_libraries (xournalpp-thumbnailer
   ${ZIP_LDFLAGS}
   )
 
-target_include_directories (xournalpp-thumbnailer PRIVATE ${librsvg_INCLUDE_DIRS})
+target_include_directories (lumenote-thumbnailer PRIVATE ${librsvg_INCLUDE_DIRS})
 
 ## Install ##
 
-install (TARGETS xournalpp-thumbnailer
+install (TARGETS lumenote-thumbnailer
   RUNTIME DESTINATION bin
-  COMPONENT xournalpp-thumbnailer
+  COMPONENT lumenote-thumbnailer
 )
 
 ## Desktop install targets ##
 
-configure_file (xournalpp-thumbnailer-xoj.schemas xournalpp-thumbnailer-xoj.schemas COPYONLY)
+configure_file (lumenote-thumbnailer-xoj.schemas lumenote-thumbnailer-xoj.schemas COPYONLY)
 
 add_custom_target (desktop-install-thumbnailer
   COMMAND "${PROJECT_SOURCE_DIR}/src/xoj-preview-extractor/desktop-install.sh" install
 
-  COMMENT "Install xournalpp-thumbnailer as xoj file thumbnail generator"
-  SOURCES xournalpp-thumbnailer xournalpp-thumbnailer-xoj.schemas desktop-install.sh
+  COMMENT "Install lumenote-thumbnailer as xoj file thumbnail generator"
+  SOURCES lumenote-thumbnailer lumenote-thumbnailer-xoj.schemas desktop-install.sh
 )
 
 add_custom_target (desktop-uninstall-thumbnailer
   COMMAND "${PROJECT_SOURCE_DIR}/src/xoj-preview-extractor/desktop-install.sh" uninstall
 
-  COMMENT "Uninstall xournalpp-thumbnailer as xoj file thumbnail generator"
-  SOURCES xournalpp-thumbnailer xournalpp-thumbnailer-xoj.schemas desktop-install.sh
+  COMMENT "Uninstall lumenote-thumbnailer as xoj file thumbnail generator"
+  SOURCES lumenote-thumbnailer lumenote-thumbnailer-xoj.schemas desktop-install.sh
 )

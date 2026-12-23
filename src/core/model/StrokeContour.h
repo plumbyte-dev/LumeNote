@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Helper class to add the contour of a stroke to a cairo context
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

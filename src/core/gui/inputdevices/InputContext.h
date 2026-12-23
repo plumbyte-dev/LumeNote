@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * [Header description]
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -21,7 +21,7 @@
 #include <glib.h>     // for gulong
 #include <gtk/gtk.h>  // for GtkWidget
 
-#include "gui/widgets/XournalWidget.h"  // for GtkXournal
+#include "gui/widgets/LumeNoteWidget.h"  // for GtkLumeNote
 
 class GeometryToolInputHandler;
 class KeyboardInputHandler;
@@ -32,14 +32,14 @@ class StylusInputHandler;
 class ToolHandler;
 class TouchDrawingInputHandler;
 class TouchInputHandler;
-class XournalView;
+class LumeNoteView;
 class DeviceTestingArea;
 class HandRecognition;
 
 class InputContext final {
 
 private:
-    XournalView* view;
+    LumeNoteView* view;
     ScrollHandling* scrollHandling;
     Settings* settings;
 
@@ -69,7 +69,7 @@ public:
     };
 
 public:
-    InputContext(XournalView* view, ScrollHandling* scrollHandling);
+    InputContext(LumeNoteView* view, ScrollHandling* scrollHandling);
     ~InputContext();
 
     /// Make an input context for testing purposes
@@ -97,8 +97,8 @@ public:
     void connect(GtkWidget* widget, bool connectKeyboardHandler = true,
                  std::optional<std::function<void(GdkEvent*)>> logfunction = std::nullopt);
 
-    GtkXournal* getXournal() const;
-    XournalView* getView() const;
+    GtkLumeNote* getLumeNote() const;
+    LumeNoteView* getView() const;
     ToolHandler* getToolHandler() const;
     Settings* getSettings() const;
     HandRecognition* getHandRecognition() const;

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Link Dialog
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -78,12 +78,12 @@ public:
     static constexpr float MAX_HEIGHT_RATIO = 0.75;
     static constexpr int INITIAL_NUMBER_OF_LINES = 2;
 
-    static constexpr char PLACEHOLDER_HTTPS[] = "xournalpp.github.io";
+    static constexpr char PLACEHOLDER_HTTPS[] = "github.com/plumbyte-dev/LumeNote";
     static constexpr char PLACEHOLDER_MAIL[] = "email-address@provider.domain";
 #if defined(_WIN32)
     static constexpr char PLACEHOLDER_FILE[] = "/C:/foo/bar";
 #else
     static constexpr char PLACEHOLDER_FILE[] = "/absolute/path/to/file";
 #endif
-    static constexpr char PLACEHOLDER_OTHER[] = "https://www.xournalpp.github.io";
+    static constexpr char PLACEHOLDER_OTHER[] = "https://www.github.com/plumbyte-dev/LumeNote";
 };

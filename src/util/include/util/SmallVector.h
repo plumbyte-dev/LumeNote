@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * A small-vector-optimized data structure, with data in the stack when it's small enough, in the heap otherwise
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * The Main window
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -35,7 +35,7 @@ class ScrollHandling;
 class ToolMenuHandler;
 class ToolbarData;
 class ToolbarModel;
-class XournalView;
+class LumeNoteView;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
@@ -81,7 +81,7 @@ public:
 
     bool isDarkTheme() const;
 
-    XournalView* getXournal() const;
+    LumeNoteView* getLumeNote() const;
 
     void setMenubarVisible(bool visible);
     void setSidebarVisible(bool visible);
@@ -123,7 +123,7 @@ public:
     void setDPI() const;
 
 private:
-    void initXournalWidget();
+    void initLumeNoteWidget();
 
     void createToolbar();
 
@@ -158,8 +158,8 @@ private:
 private:
     Control* control;
 
-    std::unique_ptr<XournalView> xournal;
-    GtkWidget* winXournal = nullptr;
+    std::unique_ptr<LumeNoteView> lumenote;
+    GtkWidget* winLumeNote = nullptr;
     std::unique_ptr<ScrollHandling> scrollHandling;
 
     std::atomic_bool gtkTouchscreenScrollingEnabled{true};

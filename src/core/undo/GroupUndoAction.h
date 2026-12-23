@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Undo action to group a list of undo actions of the same type
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

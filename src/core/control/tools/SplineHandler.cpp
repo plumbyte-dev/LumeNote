@@ -15,7 +15,7 @@
 #include "control/tools/InputHandler.h"            // for InputHandler
 #include "control/tools/SnapToGridInputHandler.h"  // for SnapToGridInputHan...
 #include "control/zoom/ZoomControl.h"
-#include "gui/XournalppCursor.h"                 // for XournalppCursor
+#include "gui/LumeNoteCursor.h"                 // for LumeNoteCursor
 #include "gui/inputdevices/InputEvents.h"        // for KeyEvent
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
 #include "model/Document.h"                      // for Document

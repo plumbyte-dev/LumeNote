@@ -1,12 +1,12 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Latex implementation
  *
  * @author W Brenna
  * http://wbrenna.ca
  *
- * https://github.com/xournalpp/xournalpp
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

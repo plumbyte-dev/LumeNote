@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Input handler for the geometry tool.
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -39,9 +39,9 @@ class GeometryToolInputHandler {
 
 protected:
     /**
-     * @brief the XournalView attached to this handler
+     * @brief the LumeNoteView attached to this handler
      */
-    XournalView* xournal;
+    LumeNoteView* lumenote;
 
     /**
      * @brief the geometry tool controller
@@ -152,7 +152,7 @@ protected:
     virtual double getMaxHeight() const = 0;
 
 public:
-    explicit GeometryToolInputHandler(XournalView* xournalView, GeometryToolController* controller);
+    explicit GeometryToolInputHandler(LumeNoteView* lumenoteView, GeometryToolController* controller);
     virtual ~GeometryToolInputHandler();
 
     bool handle(InputEvent const& event);

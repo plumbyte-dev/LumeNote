@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * GTK Open dialog to select XOJ (or PDF) file with preview
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

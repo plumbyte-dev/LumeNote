@@ -186,8 +186,8 @@ void RecentDocumentsSubmenu::updateMenu() {
             auto removeXoppMenu = createRemoveSubmenu(fileList.recentXoppFiles, 0);
             g_menu_append_section(removeSubmenu,
                                   C_("In the submenu for removing recent documents, this will display on top of the "
-                                     "list xournal++ files to separate them from PDF files",
-                                     "Xournal++ Files"),
+                                     "list lumenote++ files to separate them from PDF files",
+                                     "LumeNote Files"),
                                   G_MENU_MODEL(removeXoppMenu.get()));
         }
 
@@ -195,7 +195,7 @@ void RecentDocumentsSubmenu::updateMenu() {
             auto removePdfMenu = createRemoveSubmenu(fileList.recentPdfFiles, fileList.recentXoppFiles.size());
             g_menu_append_section(removeSubmenu,
                                   C_("In the submenu for removing recent documents, this will display on top of the "
-                                     "list PDF files to separate them from xournal++ files",
+                                     "list PDF files to separate them from lumenote++ files",
                                      "PDF Files"),
                                   G_MENU_MODEL(removePdfMenu.get()));
         }

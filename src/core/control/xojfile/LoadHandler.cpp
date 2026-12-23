@@ -145,7 +145,7 @@ void LoadHandler::addAudioAttachment(const fs::path& filename) {
 
     // Extract audio to temporary file
     GFileIOStream* fileStream = nullptr;
-    const xoj::util::GObjectSPtr<GFile> tmpFile(g_file_new_tmp("xournal_audio_XXXXXX.tmp", &fileStream, nullptr),
+    const xoj::util::GObjectSPtr<GFile> tmpFile(g_file_new_tmp("lumenote_audio_XXXXXX.tmp", &fileStream, nullptr),
                                                 xoj::util::adopt);
     if (!tmpFile) {
         logError(_("Unable to create temporary file for audio attachment"));
@@ -536,7 +536,7 @@ void LoadHandler::logError(const std::string& error) {
 
 
 auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<xoj::util::InputStream> {
-    this->xournalFilepath = filepath;
+    this->lumenoteFilepath = filepath;
     int zipError = 0;
     this->zipFp = zip_wrapper{zip_open(char_cast(filepath.u8string().c_str()), ZIP_RDONLY, &zipError)};
 
@@ -558,7 +558,7 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<xoj::uti
         std::array<char, MAX_MIMETYPE_LENGTH + 1> mimetype = {};
         // read the mimetype and a few more bytes to make sure we do not only read a subset
         zip_fread(mimetypeFp.get(), mimetype.data(), MAX_MIMETYPE_LENGTH);
-        if (!strcmp(mimetype.data(), "application/xournal++")) {
+        if (!strcmp(mimetype.data(), "application/lumenote++")) {
             throw std::runtime_error{FS(_F("The file \"{1}\" is no valid .xopp file (Mimetype wrong): \"{2}\"") %
                                         filepath.u8string() % mimetype.data())};
         }
@@ -662,12 +662,12 @@ auto LoadHandler::loadDocument(fs::path const& filepath) -> std::unique_ptr<Docu
     this->doc->setCreateBackupOnSave(true);
 
     if (this->fileVersion == 1 || (this->errorMessages && !this->errorMessages->empty())) {
-        // Either, this file was created by Xournal, not Xournal++, or loading
+        // Either, this file was created by LumeNote, not LumeNote, or loading
         // the file failed to some extent (i.e. file is corrupt or uses unknown
         // features). In all cases, do not set the doc's filename, in order to
         // prompt a "Save as" dialog when the user saves the document. In this
         // way, we do not silently make the file will become incompatible with
-        // Xournal, nor erase data that we couldn't parse.
+        // LumeNote, nor erase data that we couldn't parse.
 
         this->doc->setFilepath("");
     } else {
@@ -680,7 +680,7 @@ auto LoadHandler::loadDocument(fs::path const& filepath) -> std::unique_ptr<Docu
 
 void LoadHandler::fixNullPressureValues(std::vector<Point> pts) {
     /*
-     * Due to various bugs (see e.g. https://github.com/xournalpp/xournalpp/issues/3643), old files may contain strokes
+     * Due to various bugs (see e.g. https://github.com/plumbyte-dev/LumeNote/issues/3643), old files may contain strokes
      * with non-positive pressure values.
      *
      * Those strokes thus fail the somewhat reasonable assumption that pressure values should be positive.
@@ -801,13 +801,13 @@ auto LoadHandler::getAbsoluteFilepath(const fs::path& filename, bool attach) con
     if (attach) {
         // For a file xyz.xopp, the PDF background is saved in the same
         // directory as xyz.xopp.[filename]
-        absolutePath = (fs::path{this->xournalFilepath} += ".") += filename;
+        absolutePath = (fs::path{this->lumenoteFilepath} += ".") += filename;
     } else {
         // domain = "absolute" doesn't forcefully mean an absolute path
         if (filename.is_relative()) {
             // The path is relative to the .xopp file's location
             this->doc->setPathStorageMode(Util::PathStorageMode::AS_RELATIVE_PATH);
-            absolutePath = fs::path{this->xournalFilepath}.remove_filename() / filename;
+            absolutePath = fs::path{this->lumenoteFilepath}.remove_filename() / filename;
         } else {
             this->doc->setPathStorageMode(Util::PathStorageMode::AS_ABSOLUTE_PATH);
             absolutePath = filename;

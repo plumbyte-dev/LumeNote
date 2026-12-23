@@ -36,11 +36,11 @@ void XojExportHandler::visitStrokeExtended(XmlPointNode* stroke, const Stroke* s
 
 void XojExportHandler::writeHeader() {
     this->root->setAttrib(xoj::xml_attrs::CREATOR_STR, PROJECT_STRING);
-    // Keep this version on 2, as this is anyway not read by Xournal
+    // Keep this version on 2, as this is anyway not read by LumeNote
     this->root->setAttrib(xoj::xml_attrs::FILEVERSION_STR, "2");
     this->root->addChild(
             new XmlTextNode(xoj::xml_tags::NAMES[xoj::xml_tags::Type::TITLE],
-                            std::string{"Xournal document (Compatibility) - see "} + PROJECT_HOMEPAGE_URL));
+                            std::string{"LumeNote document (Compatibility) - see "} + PROJECT_HOMEPAGE_URL));
 }
 
 void XojExportHandler::writeSolidBackground(XmlNode* background, ConstPageRef p) {
@@ -61,9 +61,9 @@ void XojExportHandler::writeSolidBackground(XmlNode* background, ConstPageRef p)
 }
 
 void XojExportHandler::writeAudio(XmlNode* node, const AudioContent& audio) {
-    // Do nothing since audio is not supported by Xournal
+    // Do nothing since audio is not supported by LumeNote
 }
 
 void XojExportHandler::writeBackgroundName(XmlNode* background, ConstPageRef p) {
-    // Do nothing since background name is not supported by Xournal
+    // Do nothing since background name is not supported by LumeNote
 }

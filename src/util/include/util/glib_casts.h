@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * header for casting c++ callbacks into gtk callbacks
  * will be removed later
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

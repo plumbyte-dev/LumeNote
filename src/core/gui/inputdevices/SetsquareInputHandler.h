@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Input handler for the setsquare.
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,7 @@ struct InputEvent;
 class SetsquareInputHandler: public GeometryToolInputHandler {
 
 public:
-    explicit SetsquareInputHandler(XournalView* xournalView, GeometryToolController* controller);
+    explicit SetsquareInputHandler(LumeNoteView* lumenoteView, GeometryToolController* controller);
     ~SetsquareInputHandler() noexcept override;
 
 private:

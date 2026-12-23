@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * An element with a somewhat intrinsic rectangular shape
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */

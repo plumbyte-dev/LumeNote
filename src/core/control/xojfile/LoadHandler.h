@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * LumeNote
  *
  * Loads a .xoj / .xopp document
  *
- * @author Xournal++ Team
- * https://github.com/xournalpp/xournalpp
+ * @author LumeNote Team
+ * https://github.com/plumbyte-dev/LumeNote
  *
  * @license GNU GPLv2 or later
  */
@@ -179,7 +179,7 @@ private:
     fs::path getAbsoluteFilepath(const fs::path& filename, bool attach) const;
 
 private:
-    fs::path xournalFilepath;
+    fs::path lumenoteFilepath;
 
     bool parsingComplete;
     std::vector<std::string>* errorMessages;
