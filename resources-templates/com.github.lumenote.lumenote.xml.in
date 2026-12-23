@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
 	<mime-type type="application/x-xojpp">
-		<comment>LumeNote note file</comment>
+		<comment>LumeNote note file (.xoj)</comment>
 		<glob pattern="*.xoj"/>
 	</mime-type>
 	<mime-type type="application/x-xopp">
-		<comment>LumeNote note file</comment>
+		<comment>LumeNote note file (.xopp)</comment>
 		<glob pattern="*.xopp"/>
 	</mime-type>
 	<mime-type type="application/x-xopt">

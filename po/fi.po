@@ -1953,11 +1953,6 @@ msgctxt "Color"
 msgid "White"
 msgstr ""
 
-#: ../src/core/gui/toolbarMenubar/model/ToolbarModel.cpp:76
-msgctxt "as a noun: a copy of"
-msgid "Copy"
-msgstr "Kopioi"
-
 #: ../src/core/model/Document.cpp:331 ../src/core/model/Document.cpp:340
 #: ../src/core/model/Document.cpp:343
 #, c++-format
@@ -2892,10 +2887,6 @@ msgstr ""
 msgid "Color Palettes"
 msgstr ""
 
-#: ../ui/plugin.glade:22
-msgid "Plugins"
-msgstr ""
-
 #: ../ui/plugin.glade:81
 msgid "Plugin changes are only applied after LumeNote is restarted"
 msgstr ""
@@ -3495,10 +3486,6 @@ msgstr ""
 msgid "Show shadow behind pages"
 msgstr ""
 
-#: ../ui/settings.glade:3294
-msgid "Colors"
-msgstr "Värit"
-
 #: ../ui/settings.glade:3310
 msgid "Global"
 msgstr ""
@@ -3992,10 +3979,6 @@ msgstr ""
 
 #: ../ui/settings.glade:5924
 msgid "<b>Laser pointer</b>"
-msgstr ""
-
-#: ../ui/settings.glade:5964
-msgid "Tools"
 msgstr ""
 
 #: ../ui/settings.glade:6017
@@ -4828,11 +4811,6 @@ msgstr ""
 msgid "LumeNote note file"
 msgstr ""
 
-#: ../resources-templates/com.github.lumenote.lumenote.xml.in:8
-msgid "LumeNote note file"
-msgstr ""
-
 #: ../resources-templates/com.github.lumenote.lumenote.xml.in:12
 msgid "LumeNote page template file"
 msgstr ""
-
